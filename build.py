@@ -6,7 +6,7 @@
 from pathlib import Path
 
 ROOT = Path(__file__).parent
-FORM_ENDPOINT = ""  # お問い合わせの送信先（Google Apps Script のURL）。空のままだと送信できない
+FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbwxYkC1hTIl6_Ny5FXvckbsNvi-RZknO8Nn7pEBw70UQ34uW41YE83n-245DgCl0kS1/exec"  # お問い合わせの送信先（Google Apps Script のURL）。空のままだと送信できない
 
 NAV = [("service.html", "サービス", "SERVICE"), ("works.html", "実績", "WORKS"),
        ("company.html", "会社案内", "COMPANY")]
