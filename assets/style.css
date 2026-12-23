@@ -461,16 +461,44 @@ section{position:relative}
 .mask::after{content:"";position:absolute;inset:0;background:var(--grad);transform-origin:right;transition:transform 1.1s var(--ease) .1s;z-index:3}
 .mask.is-in::after{transform:scaleX(0)}
 
+/* ---------- 見出しの下線 ---------- */
+.ul{background:linear-gradient(90deg,#ff9a76,#ffc3a8) no-repeat 0 94%/100% .2em;padding:0 .04em .06em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ul.grad-t{color:var(--o2)}
+.rv .ul{background-size:0 .2em;transition:background-size .9s var(--ease) .35s}
+.rv.is-in .ul{background-size:100% .2em}
+.hero h1 .ul{background-size:0 .16em;animation:uline .9s var(--ease) 1s forwards}
+@keyframes uline{to{background-size:100% .16em}}
+
+/* ---------- トップの動画入りスマホ ---------- */
+.hero .wrap{grid-template-columns:1fr 540px;gap:48px}
+.stage{height:auto;display:flex;justify-content:center;gap:28px}
+.dev{width:256px;flex:none}
+.dev.d2{margin-top:44px}
+.dev .phone{position:relative;width:100%;aspect-ratio:auto;height:466px;border-radius:42px;padding:10px}
+.dev .phone .scr{border-radius:33px;background:#111}
+.dev .phone .scr::before{top:10px;width:78px;height:22px}
+.dev .scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dev iframe{position:absolute;left:50%;top:50%;width:540px;height:960px;border:0;transform:translate(-50%,-50%) scale(.466);pointer-events:none;opacity:0;transition:opacity .6s}
+.dev iframe.is-on{opacity:1}
+.dev figcaption{margin-top:20px;text-align:center;line-height:1.4}
+.dev figcaption span{display:inline-block;font-size:13px;font-weight:700;color:var(--o2);border:1px solid var(--o1);border-radius:99px;padding:3px 14px}
+.dev figcaption small{display:block;font-size:13px;font-weight:700;margin-top:10px}
+.dev figcaption b{display:block;font-family:var(--en);font-weight:800;font-size:38px;line-height:1.15}
+.dev figcaption em{font-family:var(--jp);font-style:normal;font-size:16px;margin-left:3px}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
+  .ul,.rv .ul,.hero h1 .ul{background-size:100% .18em}
   .rv{opacity:1;transform:none}.hero h1 .row>span{transform:none}.fade-in,.badge{opacity:1}
   .mask::after{display:none}
 }
 
 /* ---------- responsive ---------- */
+@media (max-width:1360px){.scroll-cue{display:none}}
 @media (max-width:1080px){
   .hero h1{font-size:60px}
-  .stage{zoom:.85}
+  .hero .wrap{grid-template-columns:1fr 440px;gap:28px}
+  .stage{zoom:.82}
   .phero .en-big{font-size:96px}
 }
 @media (max-width:860px){
@@ -491,14 +519,14 @@ section{position:relative}
   .ttl h2{font-size:30px}
   .ttl.split{flex-direction:column;align-items:flex-start}
   .hero{padding:110px 0 70px;min-height:auto}
-  .hero .wrap{grid-template-columns:1fr;gap:20px}
+  .hero .wrap{grid-template-columns:minmax(0,1fr);gap:20px}
   .hero h1{font-size:40px}
   .hero .lead{font-size:15px}
   .hero .price{gap:14px;flex-wrap:wrap}
   .hero .price .v{font-size:36px}
   .hero .price .incl{border-left:0;padding-left:0;width:100%}
-  .stage{width:560px;height:640px;zoom:.6;transform:none;margin:20px auto 0}
-  .b1{left:2%}.b2{right:0}.b3{left:10%}
+  .stage{zoom:.62;margin:44px auto 0}
+  .dev figcaption span,.dev figcaption small{font-size:19px}
   .scroll-cue{display:none}
   .marquee span{font-size:34px;padding-right:34px;gap:34px}
   .statement{grid-template-columns:1fr;gap:30px}

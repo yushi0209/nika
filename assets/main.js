@@ -29,6 +29,31 @@
   }), { threshold: .18, rootMargin: '0px 0px -6% 0px' });
   document.querySelectorAll('.rv,.mask,.flow,.nums,.kpis,.ph,[data-to]').forEach(el => io.observe(el));
 
+  // トップのスマホ動画：再生が始まったら画像から切り替える（再生できない時は画像のまま）
+  const yts = [...document.querySelectorAll('iframe[data-yt]')];
+  if (yts.length) {
+    addEventListener('message', e => {
+      if (!/youtube(-nocookie)?\.com$/.test(new URL(e.origin).hostname)) return;
+      const f = yts.find(x => x.contentWindow === e.source);
+      if (!f || typeof e.data !== 'string') return;
+      let d; try { d = JSON.parse(e.data); } catch { return; }
+      const st = d.event === 'onStateChange' ? d.info : d.info && d.info.playerState;
+      if (st === 1) [0, 800, 2500].forEach(t => setTimeout(() => ['captions', 'cc'].forEach(m => // 自動字幕を消す
+        f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'unloadModule', args: [m] }), '*')), t));
+      if (st === 1 && !f._t && !f.classList.contains('is-on')) {
+        f.style.width = '542px'; setTimeout(() => { f.style.width = ''; }, 300); // 枠の大きさを読み直させて、動画のずれを防ぐ
+        f._t = setTimeout(() => { f.classList.add('is-on'); f._t = 0; }, 3600); // YouTubeのロゴ表示が消えてから見せる
+      }
+      if (st === 0) { clearTimeout(f._t); f._t = 0; f.classList.remove('is-on'); }
+    });
+    const start = () => yts.forEach(f => {
+      const id = f.dataset.yt;
+      f.addEventListener('load', () => f.contentWindow.postMessage(JSON.stringify({ event: 'listening', id }), '*'));
+      f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&controls=0&loop=1&playlist=${id}&playsinline=1&rel=0&disablekb=1&iv_load_policy=3&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
+    });
+    if (!matchMedia('(prefers-reduced-motion:reduce)').matches) start();
+  }
+
   // お問い合わせフォーム
   const form = document.querySelector('#contact-form');
   if (form) form.addEventListener('submit', async ev => {

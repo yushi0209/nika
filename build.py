@@ -54,7 +54,7 @@ CTA = """
   <div class="cta rv">
     <img class="mark" src="assets/mark.png" alt="">
     <div class="eyebrow">CONTACT</div>
-    <h2>まずは、30分の<br class="sp">無料診断から。</h2>
+    <h2>まずは30分の<br class="sp">無料診断から</h2>
     <p>御社とSNSの相性を、30分で診断します。<br>相性が合わない場合も、正直にお伝えします。</p>
     <a href="contact.html" class="btn white">無料診断を申し込む<span class="arw"></span></a>
   </div>
@@ -98,23 +98,18 @@ def page_hero(en, jp, lead, extra=""):
 
 # ------------------------------------------------------------------ TOP
 def phones():
-    return """
-<div class="stage fade-in" style="animation-delay:.5s">
-  <div class="phone p1"><div class="scr tt"><div class="glow"></div><div class="play"></div>
-    <div class="side"><i></i><i></i><i></i></div>
-    <div class="cap"><b>@your_company</b><span></span><span></span></div></div></div>
-  <div class="phone p2"><div class="scr ig">
-    <div class="top"><i></i>your_company</div>
-    <div class="bar"><div><b>128</b>投稿</div><div><b>4.7万</b>フォロワー</div><div><b>312</b>フォロー中</div></div>
-    <div class="grid"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div></div>
-  <div class="phone p3"><div class="scr yt">
-    <div class="vid"><div class="play"></div></div>
-    <div class="meta"><b>社長が本音で語る、選ばれる会社の条件</b><small>34万 回視聴</small></div>
-    <div class="lst"><div><i></i><span></span></div><div><i></i><span></span></div><div><i></i><span></span></div></div></div></div>
-  <div class="badge b1"><small>TikTok 1本の再生数</small><b>436<em>万回</em></b></div>
-  <div class="badge b2"><small>YouTube経由の累計売上</small><b>3,000<em>万円</em></b></div>
-  <div class="badge b3"><small>担当した企業</small><b>20<em>社以上</em></b></div>
-</div>"""
+    # スマホの中で公開中のYouTubeショートを再生する（音なし・くり返し）。動画を変える時はIDと poster を差し替える
+    items = [("3Encz-hIaYE", "poster-hatamori.jpg", "医療クリニック様", "横動画の再生数", "34", "万回"),
+             ("N2yWZiEtLHM", "poster-adgate.jpg", "Web広告会社様", "YouTube経由の累計売上", "3,000", "万円")]
+    out = ""
+    for i, (vid, poster, who, label, num, unit) in enumerate(items):
+        out += f"""
+  <figure class="dev d{i+1}">
+    <div class="phone"><div class="scr"><img src="assets/{poster}" alt="{who}のYouTubeショート動画">
+      <iframe data-yt="{vid}" title="{who}のYouTubeショート動画" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" tabindex="-1"></iframe></div></div>
+    <figcaption><span>{who}</span><small>{label}</small><b>{num}<em>{unit}</em></b></figcaption>
+  </figure>"""
+    return f'<div class="stage fade-in" style="animation-delay:.5s">{out}\n</div>'
 
 
 def index():
@@ -127,8 +122,8 @@ def index():
   <div class="wrap">
     <div>
       <div class="eyebrow fade-in">SUBSCRIPTION SNS SUPPORT</div>
-      <h1><span class="row"><span>SNSを、</span></span><span class="row"><span><span class="grad">定額</span>で、</span></span><span class="row"><span>まるごと任せる。</span></span></h1>
-      <p class="lead fade-in" style="animation-delay:.5s">TikTok・Instagram・YouTube。<br>企画から台本、編集、投稿まで、<br class="sp">御社の発信をNIKAがまるごと引き受けます。</p>
+      <h1><span class="row"><span>SNSを<span class="ul grad-t">定額</span>で</span></span><span class="row"><span><span class="ul">丸ごと</span>任せる</span></span></h1>
+      <p class="lead fade-in" style="animation-delay:.5s">TikTok・Instagram・YouTubeの<br class="sp">企画から投稿まで<br>すべてNIKAが引き受けます</p>
       <div class="price fade-in" style="animation-delay:.65s">
         <div class="k">月額</div>
         <div class="v en">5<small>万円〜</small></div>
@@ -150,7 +145,7 @@ def index():
 <section class="sec"><div class="wrap statement">
   <div class="rv">
     <div class="ttl" style="margin-bottom:0"><div class="eyebrow">ABOUT</div></div>
-    <h2>発信できる会社が、<br>選ばれる時代へ。</h2>
+    <h2>発信できる会社が<br><span class="ul">選ばれる時代</span>へ</h2>
   </div>
   <div class="body rv d2">
     <p>商品やサービスが良くても、知られなければ選ばれません。いまお客様は、買う前・相談する前に、SNSで会社の顔と中身を確かめています。</p>
@@ -160,7 +155,7 @@ def index():
 </div></section>
 
 <section class="sec warm" style="padding-top:120px;padding-bottom:120px"><div class="wrap">
-  <div class="ttl split rv"><div><div class="eyebrow">RESULTS</div><h2>数字で見る、<br class="sp">NIKAの実績。</h2></div>
+  <div class="ttl split rv"><div><div class="eyebrow">RESULTS</div><h2>数字で見る<br class="sp"><span class="ul">NIKAの実績</span></h2></div>
     <a href="works.html" class="btn line sm">実績をくわしく見る<span class="arw"></span></a></div>
   <div class="nums rv">
     <div class="num"><small>YouTube経由の累計売上<br>（BtoB集客チャンネル）</small><div class="v"><span data-to="3000">0</span><em>万円</em></div><p>動画50本で達成</p></div>
@@ -171,7 +166,7 @@ def index():
 </div></section>
 
 <section class="sec"><div class="wrap">
-  <div class="ttl rv"><div class="eyebrow">SERVICE</div><h2>発信に必要なことを、<br>ひとつの窓口で。</h2></div>
+  <div class="ttl rv"><div class="eyebrow">SERVICE</div><h2>発信に必要なことを<br><span class="ul">ひとつの窓口</span>で</h2></div>
   <div class="svc">
     <a href="service.html#sns" class="main rv">
       <div>
@@ -199,19 +194,19 @@ def index():
 </div></section>
 
 <section class="sec warm"><div class="wrap">
-  <div class="ttl rv"><div class="eyebrow">WHY NIKA</div><h2>少額でも、<br class="sp">成果にこだわれる理由。</h2></div>
+  <div class="ttl rv"><div class="eyebrow">WHY NIKA</div><h2>少額でも<br class="sp"><span class="ul">成果にこだわれる</span>理由</h2></div>
   <div class="reasons">
-    <div class="reason rv"><div class="no grad">01</div><h3>AIで、<br>制作の手間を削る。</h3>
+    <div class="reason rv"><div class="no grad">01</div><h3>AIで<br><span class="ul">制作の手間を削る</span></h3>
       <p>動画編集にAIを取り入れ、制作にかかる時間を大きく短縮しました。浮いたコストはそのまま料金に還元し、毎月続けられる価格を実現しています。</p></div>
-    <div class="reason rv"><div class="no grad">02</div><h3>代表が、<br>直接担当する。</h3>
+    <div class="reason rv"><div class="no grad">02</div><h3>代表が<br><span class="ul">直接担当</span>する</h3>
       <p>営業と制作の間に人を挟みません。代表の田中が企画から振り返りまで直接担当するため、中間マージンがなく、話も早く進みます。</p></div>
-    <div class="reason rv"><div class="no grad">03</div><h3>撮影は、<br>御社のスマホで。</h3>
+    <div class="reason rv"><div class="no grad">03</div><h3>撮影は<br><span class="ul">御社のスマホ</span>で</h3>
       <p>撮影クルーを毎回呼ぶ必要はありません。撮り方は初回にお伝えし、あとは毎月の台本どおりにスマホで撮るだけ。撮影費をかけずに、御社らしさが伝わる動画になります。</p></div>
   </div>
 </div></section>
 
 <section class="sec"><div class="wrap">
-  <div class="ttl split rv"><div><div class="eyebrow">WORKS</div><h2>支援実績</h2></div>
+  <div class="ttl split rv"><div><div class="eyebrow">WORKS</div><h2><span class="ul">支援実績</span></h2></div>
     <a href="works.html" class="btn line sm">実績をくわしく見る<span class="arw"></span></a></div>
   <div class="works">{works_cards()}</div>
 </div></section>
@@ -221,7 +216,7 @@ def index():
     <figcaption><small>代表</small><b>田中 勇士</b><span>YUSHI TANAKA</span></figcaption></figure>
   <div class="rv d2">
     <div class="ttl" style="margin-bottom:28px"><div class="eyebrow">MESSAGE</div></div>
-    <blockquote>太陽のように、<br>御社の発信を照らす。</blockquote>
+    <blockquote>太陽のように<br><span class="ul">御社の発信を照らす</span></blockquote>
     <div class="txt">
       <p>社名のNIKAには、太陽のように周りを明るく照らし、関わる人を笑顔にする存在でありたいという想いを込めました。</p>
       <p>良いものを持っているのに、知られていない。そんな会社の魅力を、SNSでまっすぐ届ける。それが私たちの仕事です。</p>
@@ -231,7 +226,7 @@ def index():
 </div></section>
 
 <section class="sec"><div class="wrap">
-  <div class="ttl rv"><div class="eyebrow">FLOW</div><h2>ご相談から投稿まで</h2></div>
+  <div class="ttl rv"><div class="eyebrow">FLOW</div><h2>ご相談から<span class="ul">投稿まで</span></h2></div>
   <div class="flow">{flow_steps()}</div>
 </div></section>
 {CTA}
@@ -243,17 +238,17 @@ def works_cards():
     <article class="work rv"><div class="vis v1"><span class="chip">YOUTUBE</span>
       <div class="big"><small>YouTube経由の累計売上</small>3,000<em>万円</em></div></div>
       <div class="body"><div class="cat">BtoB｜広告運用ジャンル</div>
-        <h3>集客チャンネルで、<br>累計売上3,000万円</h3>
+        <h3>集客チャンネルで<br>累計売上3,000万円</h3>
         <ul><li>動画本数<b>50<em>本</em></b></li><li>YouTube経由の累計売上<b>3,000<em>万円</em></b></li></ul></div></article>
     <article class="work rv d1"><div class="vis v2"><span class="chip">YOUTUBE</span>
       <div class="big"><small>横動画の再生数</small>34<em>万回</em></div></div>
       <div class="body"><div class="cat">医療クリニック</div>
-        <h3>横動画が34万回再生。<br>集患とブランディングに好影響</h3>
+        <h3>横動画が34万回再生<br>集患とブランディングに好影響</h3>
         <ul><li>横動画の再生数<b>34<em>万回</em></b></li></ul></div></article>
     <article class="work rv d2"><div class="vis v3"><span class="chip">TIKTOK</span>
       <div class="big"><small>1本の動画の再生数</small>436<em>万回</em></div></div>
       <div class="body"><div class="cat">美容系TikTok</div>
-        <h3>フォロワー4.7万人。<br>1本で436万回再生を記録</h3>
+        <h3>フォロワー4.7万人<br>1本で436万回再生を記録</h3>
         <ul><li>フォロワー<b>4.7<em>万人</em></b></li><li>累計いいね<b>13.9<em>万</em></b></li></ul></div></article>"""
 
 
@@ -294,7 +289,7 @@ def service():
         "定額のSNS総合運用を中心に、YouTube、AI検索対策、動画制作、LINE構築まで。集客に必要な発信を、ひとつの窓口でまとめて引き受けます。", anchors) + f"""
 <main>
 <section class="sec" id="sns"><div class="wrap svc-block">
-  <div class="side rv"><div class="no">01 — SNS TOTAL SUPPORT</div><h2>3つのSNSを、<br>定額でまるごと運用。</h2>
+  <div class="side rv"><div class="no">01 — SNS TOTAL SUPPORT</div><h2>3つのSNSを<br><span class="ul">定額で丸ごと</span>運用</h2>
     <p>TikTok・Instagram・YouTubeを、ひとつの定額プランで運用します。媒体ごとに外注先を分ける必要はありません。御社がやることは、台本どおりにスマホで撮ることだけです。</p></div>
   {feat([("企画・台本", "毎月の企画と台本は、NIKAが作成します。何を撮ればいいか迷うことはありません。"),
          ("編集", "AIを取り入れた編集で、テンポよく最後まで見られる動画に仕上げます。"),
@@ -303,7 +298,7 @@ def service():
 </div></section>
 
 <section class="sec warm" id="price"><div class="wrap">
-  <div class="ttl center rv"><div class="eyebrow">PRICE</div><h2>月5万円で、<br class="sp">毎月11本の投稿。</h2>
+  <div class="ttl center rv"><div class="eyebrow">PRICE</div><h2>月5万円で<br class="sp"><span class="ul">毎月11本</span>の投稿</h2>
     <p>企画・台本・編集・投稿まで、すべて込みの定額制です。</p></div>
   <div class="plans3">
     {plan("", "LIGHT", "ライト", 5, 11, R(2, 4, 1, 4))}
@@ -315,7 +310,7 @@ def service():
     <div class="card rv"><div class="lbl">INITIAL</div><h3>初期構築費</h3>
       <div class="big">10<em>万円</em><small>ご契約時の1回のみ（税抜）</small></div>
       <ul><li>アカウントの立ち上げ・設計</li><li>投稿のひな形の作成</li><li>第1回目の撮影対応</li></ul></div>
-    <div class="card rv d1"><div class="lbl">CUSTOMIZE</div><h3>同じ月額で、力を入れるSNSを選べます</h3><p style="font-size:13px;color:var(--mute);margin-top:6px">例：スタンダード（月10万円）の場合</p>
+    <div class="card rv d1"><div class="lbl">CUSTOMIZE</div><h3>同じ月額で力を入れるSNSを選べます</h3><p style="font-size:13px;color:var(--mute);margin-top:6px">例：スタンダード（月10万円）の場合</p>
       <table class="mix"><thead><tr><th></th><th>TikTok</th><th>Instagram</th><th>YouTube横</th></tr></thead>
         <tbody><tr><td>料金表どおり</td><td>4本</td><td>8本</td><td>2本</td></tr>
         <tr><td>TikTok重視</td><td class="hi">12本</td><td>0本</td><td>0本</td></tr>
@@ -338,7 +333,7 @@ def service():
 </div></section>
 
 <section class="sec" id="youtube"><div class="wrap svc-block">
-  <div class="side rv"><div class="no">02 — YOUTUBE PRODUCE</div><h2>売上につながる<br>YouTubeを、本格的に。</h2>
+  <div class="side rv"><div class="no">02 — YOUTUBE PRODUCE</div><h2>売上につながる<br>YouTubeを<span class="ul">本格的に</span></h2>
     <p>チャンネルの設計から、企画・撮影・編集・分析まで一貫して担当します。BtoBの集客チャンネルでは、動画50本でYouTube経由の累計売上3,000万円につながりました。</p>
     <p style="margin-top:16px;font-weight:700;color:var(--ink)">料金：内容に合わせてお見積りします</p></div>
   {feat([("チャンネル設計", "誰に何を届けるかを決め、勝てるテーマを選びます。"),
@@ -348,7 +343,7 @@ def service():
 </div></section>
 
 <section class="sec warm" id="aio"><div class="wrap svc-block">
-  <div class="side rv"><div class="no">03 — AIO / LLMO</div><h2>AIに聞かれたとき、<br>御社が答えになる。</h2>
+  <div class="side rv"><div class="no">03 — AIO / LLMO</div><h2>AIに聞かれたとき<br><span class="ul">御社が答え</span>になる</h2>
     <p>「おすすめの〇〇は？」とAIに聞く人が増えています。ChatGPTやGoogleのAI検索で御社の名前が紹介されるよう、ネット上の情報を整えます。</p>
     <p style="margin-top:16px;font-weight:700;color:var(--ink)">料金：SNS総合運用のオプションとして月1万円（税抜）</p></div>
   {feat([("AI検索対策", "AIが御社を正しく理解し、紹介しやすい情報に整えます。"),
@@ -357,7 +352,7 @@ def service():
 </div></section>
 
 <section class="sec" id="video"><div class="wrap svc-block">
-  <div class="side rv"><div class="no">04 — VIDEO &amp; LINE</div><h2>集めたお客様を、<br>問い合わせにつなげる。</h2>
+  <div class="side rv"><div class="no">04 — VIDEO &amp; LINE</div><h2>集めたお客様を<br><span class="ul">問い合わせ</span>につなげる</h2>
     <p>広告動画や採用動画の制作、LINE公式アカウントの構築まで。SNSで生まれた興味を、問い合わせや応募につなげる仕組みをつくります。</p></div>
   {feat([("広告動画の制作", "SNS広告で使う縦型動画を制作します。料金はお見積りです。"),
          ("採用動画の制作", "会社の雰囲気と働く人の声が伝わる採用動画を制作します。料金はお見積りです。"),
@@ -365,7 +360,7 @@ def service():
 </div></section>
 
 <section class="sec warm" id="faq"><div class="wrap">
-  <div class="ttl center rv"><div class="eyebrow">FAQ</div><h2>よくあるご質問</h2></div>
+  <div class="ttl center rv"><div class="eyebrow">FAQ</div><h2><span class="ul">よくあるご質問</span></h2></div>
   <div class="faq rv">{faq_items()}</div>
 </div></section>
 {CTA}
@@ -394,7 +389,7 @@ def works():
     <div class="case-vis rv" style="background:linear-gradient(140deg,#1d1816,#3b2b24)">{yt}
       <div class="kpi"><small>YouTube経由の累計売上</small><b>3,000<em>万円</em></b></div></div>
     <div class="case-body rv d2"><div class="no">CASE 01</div><span class="cat">BtoB｜広告運用ジャンル</span>
-      <h2>BtoB向け集客チャンネルで、<br>累計売上3,000万円</h2>
+      <h2>BtoB向け集客チャンネルで<br><span class="ul">累計売上3,000万円</span></h2>
       <p>広告運用ジャンルのBtoB企業様の集客用YouTubeチャンネルを担当。動画50本で、YouTube経由の累計売上は3,000万円に達しました。</p>
       {kp([("動画本数", '50<em>本</em>'), ("YouTube経由の<br>累計売上", '3,000<em>万円</em>'), ("媒体", '<span style="font-size:22px">YouTube</span>')])}</div>
   </article>
@@ -402,7 +397,7 @@ def works():
     <div class="case-vis rv" style="background:linear-gradient(140deg,#fff3ec,#ffd2bd)">{yt}
       <div class="kpi"><small>横動画の再生数</small><b>34<em>万回</em></b></div></div>
     <div class="case-body rv d2"><div class="no">CASE 02</div><span class="cat">医療クリニック</span>
-      <h2>横動画が34万回再生。<br>集患とブランディングに好影響</h2>
+      <h2>横動画が<span class="ul">34万回再生</span><br>集患とブランディングに好影響</h2>
       <p>医療クリニック様のYouTubeを担当。横動画で34万回再生を記録し、集患とブランディングの両面に良い影響を与えています。</p>
       {kp([("横動画の再生数", '34<em>万回</em>'), ("媒体", '<span style="font-size:22px">YouTube</span>'), ("成果", '<span style="font-size:18px;line-height:1.5;display:block">集患・<br>ブランディング</span>')])}</div>
   </article>
@@ -410,7 +405,7 @@ def works():
     <div class="case-vis rv" style="background:linear-gradient(140deg,#ff8a63,#ff4a3d)">{tt}
       <div class="kpi"><small>1本の動画の再生数</small><b>436<em>万回</em></b></div></div>
     <div class="case-body rv d2"><div class="no">CASE 03</div><span class="cat">美容系TikTok</span>
-      <h2>フォロワー4.7万人。<br>1本で436万回再生を記録</h2>
+      <h2>フォロワー4.7万人<br>1本で<span class="ul">436万回再生</span>を記録</h2>
       <p>美容系アカウントのTikTok運用を担当。フォロワー4.7万人、累計いいね13.9万。1本の動画で436万回再生を記録しました。</p>
       {kp([("フォロワー", '4.7<em>万人</em>'), ("累計いいね", '13.9<em>万</em>'), ("1本の最高再生数", '436<em>万回</em>')])}</div>
   </article>
@@ -429,7 +424,7 @@ def company():
   <figure class="ph mask"><img src="assets/ceo.jpg" alt="代表 田中 勇士"></figure>
   <div class="rv d2">
     <div class="ttl" style="margin-bottom:28px"><div class="eyebrow">MESSAGE</div></div>
-    <h2>良いものを持つ会社が、<br>正しく選ばれる世の中へ。</h2>
+    <h2>良いものを持つ会社が<br><span class="ul">正しく選ばれる</span>世の中へ</h2>
     <div class="txt">
       <p>はじめまして。株式会社NIKA代表の田中勇士です。</p>
       <p>これまで20社以上のSNS・YouTube制作に携わり、動画をきっかけに売上や問い合わせが生まれる瞬間を何度も見てきました。一方で、良い商品やサービスを持ちながら、発信する余裕がないために選ばれていない会社が、本当に多くあります。</p>
@@ -445,23 +440,23 @@ def company():
   <div class="rv d2">
     <div class="ttl" style="margin-bottom:24px"><div class="eyebrow">ORIGIN</div></div>
     <h2 class="grad">NIKA</h2>
-    <h3>太陽のように明るく、<br>関わる人を笑顔に。</h3>
+    <h3>太陽のように明るく<br><span class="ul">関わる人を笑顔に</span></h3>
     <p>社名のNIKAには、太陽のように周りを明るく照らし、関わる人を笑顔にして、自由にする存在でありたいという想いを込めました。</p>
     <p>ロゴの稲妻は、御社の発信に走らせる衝撃とスピードの象徴です。</p>
   </div>
 </div></section>
 
 <section class="sec" id="values"><div class="wrap">
-  <div class="ttl rv"><div class="eyebrow">VALUES</div><h2>大切にしていること</h2></div>
+  <div class="ttl rv"><div class="eyebrow">VALUES</div><h2><span class="ul">大切にしていること</span></h2></div>
   <div class="values">
-    <div class="value rv"><div class="en-t grad">HONEST</div><h3>正直に、伝える。</h3><p>相性が合わない場合も、できないことも、最初に正直にお伝えします。</p></div>
-    <div class="value rv d1"><div class="en-t grad">DIRECT</div><h3>直接、向き合う。</h3><p>代表が自ら担当し、御社の声を直接聞いて、すぐに形にします。</p></div>
-    <div class="value rv d2"><div class="en-t grad">SMART</div><h3>賢く、続ける。</h3><p>AIを取り入れた制作で、少ない予算でも長く続けられる発信をつくります。</p></div>
+    <div class="value rv"><div class="en-t grad">HONEST</div><h3>正直に伝える</h3><p>相性が合わない場合も、できないことも、最初に正直にお伝えします。</p></div>
+    <div class="value rv d1"><div class="en-t grad">DIRECT</div><h3>直接向き合う</h3><p>代表が自ら担当し、御社の声を直接聞いて、すぐに形にします。</p></div>
+    <div class="value rv d2"><div class="en-t grad">SMART</div><h3>賢く続ける</h3><p>AIを取り入れた制作で、少ない予算でも長く続けられる発信をつくります。</p></div>
   </div>
 </div></section>
 
 <section class="sec warm" id="outline"><div class="wrap">
-  <div class="ttl center rv"><div class="eyebrow">OUTLINE</div><h2>会社概要</h2></div>
+  <div class="ttl center rv"><div class="eyebrow">OUTLINE</div><h2><span class="ul">会社概要</span></h2></div>
   <dl class="outline rv">
     <div><dt>会社名</dt><dd>株式会社NIKA（NIKA Inc.）</dd></div>
     <div><dt>代表</dt><dd>田中 勇士</dd></div>
@@ -481,7 +476,7 @@ def contact():
 <main>
 <section class="sec warm"><div class="wrap ct">
   <div class="side rv">
-    <h2>30分の無料診断で、<br>御社とSNSの相性を<br>お伝えします。</h2>
+    <h2><span class="ul">30分の無料診断</span>で<br>御社とSNSの相性を<br>お伝えします</h2>
     <p>いまの集客の状況をうかがい、どのSNSで、どんな発信をすれば成果につながるかをお伝えします。</p>
     <div class="points">
       <div><b>01</b>事前準備はいりません</div>
