@@ -27,7 +27,7 @@ def head(title, desc):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=1224j">
+<link rel="stylesheet" href="assets/style.css?v=1224k">
 </head>
 <body>"""
 
@@ -80,7 +80,7 @@ FOOTER = """
     <p class="copy">© NIKA Inc. All Rights Reserved.</p>
   </div>
 </footer>
-<script src="assets/main.js?v=1224j"></script>
+<script src="assets/main.js?v=1224k"></script>
 </body>
 </html>
 """
@@ -230,7 +230,7 @@ def index():
   </article>
   <article class="case2 flip rv">
     <div class="pics"><div class="pcs">{pic("ch-ad", "Web広告会社様のYouTubeチャンネル")}</div></div>
-    <div class="info"><span class="cat">Web広告会社様</span><h3>YouTube経由の売上<br>累計<b>3,000万円</b></h3>
+    <div class="info"><span class="cat">Web広告会社様</span><h3>YouTube経由の売上<br>累計<b>4,000万円</b></h3>
       <dl><div><dt>投稿した動画</dt><dd><b>50</b>本</dd></div><div><dt>媒体</dt><dd>YouTube（横動画）</dd></div></dl></div>
   </article>
   <article class="tk rv"><img src="assets/pic/logo-tiktok.png" alt="TikTok"><span>美容系アカウント</span>
@@ -348,7 +348,7 @@ def service():
 
 <section class="sec" id="youtube"><div class="wrap svc-block">
   <div class="side rv"><div class="no">02 — YOUTUBE PRODUCE</div><h2>売上につながる<br>YouTubeを<span class="ul">本格的に</span></h2>
-    <p>チャンネルの設計から、企画・撮影・編集・分析まで一貫して担当します。BtoBの集客チャンネルでは、動画50本でYouTube経由の累計売上3,000万円につながりました。</p>
+    <p>チャンネルの設計から、企画・撮影・編集・分析まで一貫して担当します。BtoBの集客チャンネルでは、動画50本でYouTube経由の累計売上4,000万円につながりました。</p>
     <p style="margin-top:16px;font-weight:700;color:var(--ink)">料金：内容に合わせてお見積りします</p>{pic("ch-clinic", "支援したYouTubeチャンネル")}</div>
   {feat([("チャンネル設計", "誰に何を届けるかを決め、勝てるテーマを選びます。", "kensaku"),
          ("企画・台本", "見込み客の悩みと検索のされ方から、見られる企画をつくります。", "kikaku"),
@@ -393,13 +393,13 @@ def faq_items():
 def works():
     def st(items):
         return '<div class="st3">' + "".join(f"<div><small>{k}</small><b>{v}</b></div>" for k, v in items) + "</div>"
-    return head("実績｜株式会社NIKA", "BtoB集客チャンネルでYouTube経由の累計売上3,000万円、医療クリニックの横動画34万回再生、美容系TikTok 1本436万回再生。") + header("works.html") + page_hero(
+    return head("実績｜株式会社NIKA", "BtoB集客チャンネルでYouTube経由の累計売上4,000万円、医療クリニックの横動画34万回再生、美容系TikTok 1本436万回再生。") + header("works.html") + page_hero(
         "WORKS", "実績", "業種も媒体もさまざまな企業様のSNS・YouTubeを支援してきました。その一部をご紹介します。", "", movie("hero", "YouTube横動画の実例")) + f"""
 <main>
 <section class="s2"><div class="wrap">
   <article class="case2 w rv">
     <div class="pics"><div class="pcs">{pic("ch-ad", "Web広告会社様のYouTubeチャンネル")}</div><div class="mini two"><img src="assets/movie/ad1.jpg" alt="YouTubeサムネイル"><img src="assets/movie/ad2.jpg" alt="YouTubeサムネイル"></div></div>
-    <div class="info"><span class="cat">BtoB｜Web広告会社様</span><h3>YouTube経由の売上<br>累計<b>3,000万円</b></h3><p>集客用チャンネルの企画から<br>運用までを担当</p>
+    <div class="info"><span class="cat">BtoB｜Web広告会社様</span><h3>YouTube経由の売上<br>累計<b>4,000万円</b></h3><p>集客用チャンネルの企画から<br>運用までを担当</p>
       {st([("動画本数", '50<em>本</em>'), ("媒体", "YouTube")])}</div>
   </article>
   <article class="case2 w flip rv">
