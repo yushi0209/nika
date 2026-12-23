@@ -608,4 +608,4 @@ section{position:relative}
 }
 @media (prefers-reduced-motion:reduce){.reel{animation:none;width:auto;overflow-x:auto}.reel ul[aria-hidden]{display:none}.shot.zoom img{animation:none}}
 @media (max-width:385px){.screens figcaption{flex-wrap:wrap}.screens figcaption small{margin-left:0}}
-@media (max-width:860px){.case-vis .yt-wide.real{width:84%;transform:translateY(-22%)}}
+@media (max-width:860px){.case-vis .yt-wide.real{width:76%;transform:translateY(-26%)}.case-vis .yt-wide.real+.kpi{bottom:10px;right:16px}}
