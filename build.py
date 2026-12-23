@@ -73,7 +73,7 @@ FOOTER = """
         <a href="works.html"><small>WORKS</small>実績</a>
         <a href="service.html"><small>SERVICE</small>サービス</a>
         <a href="company.html"><small>COMPANY</small>会社案内</a>
-        <a href="service.html#price"><small>PRICE</small>料金プラン</a>
+        <a href="service.html#price"><small>PRICE</small>料金</a>
         <a href="contact.html"><small>CONTACT</small>お問い合わせ</a>
       </nav>
     </div>
@@ -116,7 +116,7 @@ def index():
     mq_words = ["TIKTOK", "INSTAGRAM", "YOUTUBE", "AIO / LLMO", "LINE", "VIDEO"]
     mq = "".join(f'<span class="{"f" if i % 2 == 0 else ""}">{w}</span>' for i, w in enumerate(mq_words))
     return head("株式会社NIKA｜定額制のSNS総合支援",
-                "株式会社NIKAは、TikTok・Instagram・YouTubeの運用を月5万円からの定額でまるごと引き受けます。企画・台本・編集・投稿まですべて込み。") + header("index.html") + f"""
+                "株式会社NIKAは、TikTok・Instagram・YouTubeの運用を月15万円からの定額でまるごと引き受けます。企画・台本・撮影・編集・投稿まですべて込み。") + header("index.html") + f"""
 <main>
 <section class="hero">
   <div class="wrap">
@@ -125,14 +125,14 @@ def index():
       <h1><span class="row"><span>SNSを<span class="ul grad-t">定額</span>で</span></span><span class="row"><span><span class="ul">丸ごと</span>任せる</span></span></h1>
       <p class="lead fade-in" style="animation-delay:.5s">TikTok・Instagram・YouTubeの<br class="sp">企画から投稿まで<br>すべてNIKAが引き受けます</p>
       <div class="price fade-in" style="animation-delay:.65s">
-        <div class="k">月額</div>
-        <div class="v en">5<small>万円〜</small></div>
-        <div class="incl">企画・台本・編集・投稿<br>すべて込みの定額制</div>
+        <div class="k">月額<br>（税抜）</div>
+        <div class="v en">15<small>万円〜</small></div>
+        <div class="incl">企画・台本・撮影・編集・投稿<br>すべて込みの定額制</div>
       </div>
       <div class="ctas fade-in" style="animation-delay:.8s">
         <div class="cta-box"><span class="cta-note">事前準備なし・30分</span>
           <a href="contact.html" class="btn">無料診断を申し込む<span class="arw"></span></a></div>
-        <a href="service.html#price" class="btn line">料金プランを見る<span class="arw"></span></a>
+        <a href="service.html#price" class="btn line">料金を見る<span class="arw"></span></a>
       </div>
     </div>
     {phones()}
@@ -150,7 +150,7 @@ def index():
   <div class="body rv d2">
     <p>商品やサービスが良くても、知られなければ選ばれません。いまお客様は、買う前・相談する前に、SNSで会社の顔と中身を確かめています。</p>
     <p>それでも多くの中小企業は、<strong>担当者がいない・続かない・外注は高い</strong>という壁で止まっています。</p>
-    <p>NIKAは、その壁をなくすために生まれた会社です。<strong>企画から投稿までを定額でまるごと引き受け</strong>、御社がやることはスマホで撮るだけ。発信を、経営の当たり前にします。</p>
+    <p>NIKAは、その壁をなくすために生まれた会社です。<strong>企画から投稿までを定額でまるごと引き受け</strong>、撮影にもNIKAが伺います。発信を、経営の当たり前にします。</p>
   </div>
 </div></section>
 
@@ -172,12 +172,12 @@ def index():
       <div>
         <div class="no">01</div><div class="en-t">SNS TOTAL SUPPORT</div>
         <h3>SNS総合運用</h3>
-        <p>TikTok・Instagram・YouTubeの3つを、月額定額でまるごと運用。毎月の企画・台本づくりから、編集、投稿、振り返りまで担当します。</p>
+        <p>TikTok・Instagram・YouTubeの3つを、月額定額でまるごと運用。毎月の企画・台本づくりから、撮影、編集、投稿、振り返りまで担当します。</p>
       </div>
       <div class="plans">
-        <div><small>LIGHT</small><b>5<em>万円</em></b><span>毎月11本</span></div>
-        <div><small>STANDARD</small><b>10<em>万円</em></b><span>毎月18本</span></div>
-        <div><small>PREMIUM</small><b>15<em>万円</em></b><span>毎月20本</span></div>
+        <div><small>MONTHLY</small><b>15<em>万円〜</em></b><span>月額（税抜）</span></div>
+        <div><small>POSTS</small><b>28<em>投稿</em></b><span>毎月 最大</span></div>
+        <div><small>SHOOTING</small><b><em class="jp-b">込み</em></b><span>撮影費</span></div>
       </div>
       <span class="go"></span>
     </a>
@@ -200,8 +200,8 @@ def index():
       <p>動画編集にAIを取り入れ、制作にかかる時間を大きく短縮しました。浮いたコストはそのまま料金に還元し、毎月続けられる価格を実現しています。</p></div>
     <div class="reason rv"><div class="no grad">02</div><h3>代表が<br><span class="ul">直接担当</span>する</h3>
       <p>営業と制作の間に人を挟みません。代表の田中が企画から振り返りまで直接担当するため、中間マージンがなく、話も早く進みます。</p></div>
-    <div class="reason rv"><div class="no grad">03</div><h3>撮影は<br><span class="ul">御社のスマホ</span>で</h3>
-      <p>撮影クルーを毎回呼ぶ必要はありません。撮り方は初回にお伝えし、あとは毎月の台本どおりにスマホで撮るだけ。撮影費をかけずに、御社らしさが伝わる動画になります。</p></div>
+    <div class="reason rv"><div class="no grad">03</div><h3>撮影まで<br><span class="ul">定額に込み</span></h3>
+      <p>撮影のたびに追加の費用はかかりません。毎月の台本はNIKAが用意し、撮影にも伺います。交通費だけ別途いただきます。</p></div>
   </div>
 </div></section>
 
@@ -254,9 +254,9 @@ def works_cards():
 
 def flow_steps():
     steps = [("無料診断", "30分のオンライン面談で、御社とSNSの相性を診断します。"),
-             ("ご提案・ご契約", "目的と予算に合わせて、プランと運用の方針をご提案します。"),
-             ("初期構築", "アカウントの設計と投稿のひな形づくり。初回の撮影は私たちが対応します。"),
-             ("企画・撮影", "毎月の企画と台本はNIKAが作成。御社は台本どおりにスマホで撮るだけです。"),
+             ("ご提案・ご契約", "目的と予算に合わせて、内容と運用の方針をご提案します。"),
+             ("初期構築", "アカウントの設計と投稿のひな形づくりを行います。"),
+             ("企画・撮影", "毎月の企画と台本はNIKAが作成し、撮影に伺います。"),
              ("編集・投稿", "編集して投稿。月1回の振り返りで、次の一手を決めます。")]
     return '<span class="bar"></span>' + "".join(
         f'<div class="step"><div class="dot">0{i+1}</div><div><h3>{t}</h3><p>{d}</p></div></div>'
@@ -269,56 +269,42 @@ def feat(items):
         f'<div class="rv"><i>0{i+1}</i><div><h3>{t}</h3><p>{d}</p></div></div>' for i, (t, d) in enumerate(items)) + "</div>"
 
 
-def plan(cls, en, jp, price, total, rows, tag=""):
-    lis = "".join(f"<li>{k}<b>{v}</b></li>" for k, v in rows)
-    t = f'<span class="tag">{tag}</span>' if tag else ""
-    return f"""<div class="plan {cls} rv">{t}<div class="name">{en}</div><div class="jp">{jp}</div>
-      <div class="pr"><small>月額</small><b>{price}</b><em>万円</em><span>（税抜）</span></div>
-      <div class="total"><span>毎月の投稿数</span><b>{total}<em>本</em></b></div>
-      <ul>{lis}</ul><div class="inc">企画・台本・編集・投稿 すべて込み</div></div>"""
-
-
 def service():
     anchors = '<div class="anchor-nav fade-in">' + "".join(
-        f'<a href="#{a}">{t}</a>' for a, t in [("sns", "SNS総合運用"), ("price", "料金プラン"), ("youtube", "YouTube運用代行"),
+        f'<a href="#{a}">{t}</a>' for a, t in [("sns", "SNS総合運用"), ("price", "料金"), ("youtube", "YouTube運用代行"),
                                               ("aio", "AIO・LLMO対策"), ("video", "動画制作・LINE構築"), ("faq", "よくあるご質問")]) + "</div>"
-    R = lambda a, b, c, d: [("TikTok（ショート動画）", f"{a}本"), ("Instagram（画像投稿）", f"{b}本"),
-                            ("YouTube（横動画）", f"{c}本"), ("YouTube（切り抜き動画）", f"{d}本")]
-    return head("サービス｜株式会社NIKA", "SNS総合運用（月5万円〜の定額制）、YouTube運用代行、AIO・LLMO対策、動画制作・LINE構築。") + header("service.html") + page_hero(
+    return head("サービス｜株式会社NIKA", "SNS総合運用（月15万円〜の定額制）、YouTube運用代行、AIO・LLMO対策、動画制作・LINE構築。") + header("service.html") + page_hero(
         "SERVICE", "サービス",
         "定額のSNS総合運用を中心に、YouTube、AI検索対策、動画制作、LINE構築まで。集客に必要な発信を、ひとつの窓口でまとめて引き受けます。", anchors) + f"""
 <main>
 <section class="sec" id="sns"><div class="wrap svc-block">
   <div class="side rv"><div class="no">01 — SNS TOTAL SUPPORT</div><h2>3つのSNSを<br><span class="ul">定額で丸ごと</span>運用</h2>
-    <p>TikTok・Instagram・YouTubeを、ひとつの定額プランで運用します。媒体ごとに外注先を分ける必要はありません。御社がやることは、台本どおりにスマホで撮ることだけです。</p></div>
+    <p>TikTok・Instagram・YouTubeを、ひとつの定額で運用します。媒体ごとに外注先を分ける必要はありません。企画から撮影、投稿まで、すべてNIKAが担当します。</p></div>
   {feat([("企画・台本", "毎月の企画と台本は、NIKAが作成します。何を撮ればいいか迷うことはありません。"),
+         ("撮影", "台本に沿って、NIKAが撮影に伺います。撮影費は定額に込みです。"),
          ("編集", "AIを取り入れた編集で、テンポよく最後まで見られる動画に仕上げます。"),
          ("投稿・運用", "投稿作業からアカウントの管理まで、まとめて担当します。"),
          ("月1回の振り返り", "数字を見ながら、次の月の企画を一緒に決めます。")])}
 </div></section>
 
 <section class="sec warm" id="price"><div class="wrap">
-  <div class="ttl center rv"><div class="eyebrow">PRICE</div><h2>月5万円で<br class="sp"><span class="ul">毎月11本</span>の投稿</h2>
-    <p>企画・台本・編集・投稿まで、すべて込みの定額制です。</p></div>
-  <div class="plans3">
-    {plan("", "LIGHT", "ライト", 5, 11, R(2, 4, 1, 4))}
-    {plan("rec", "STANDARD", "スタンダード", 10, 18, R(4, 8, 2, 4), "おすすめ")}
-    {plan("", "PREMIUM", "プレミアム", 15, 20, R(4, 8, 4, 4))}
-  </div>
-  <p class="pnote">表示はすべて税抜です。</p>
-  <div class="duo">
-    <div class="card rv"><div class="lbl">INITIAL</div><h3>初期構築費</h3>
-      <div class="big">10<em>万円</em><small>ご契約時の1回のみ（税抜）</small></div>
-      <ul><li>アカウントの立ち上げ・設計</li><li>投稿のひな形の作成</li><li>第1回目の撮影対応</li></ul></div>
-    <div class="card rv d1"><div class="lbl">CUSTOMIZE</div><h3>同じ月額で力を入れるSNSを選べます</h3><p style="font-size:13px;color:var(--mute);margin-top:6px">例：スタンダード（月10万円）の場合</p>
-      <table class="mix"><thead><tr><th></th><th>TikTok</th><th>Instagram</th><th>YouTube横</th></tr></thead>
-        <tbody><tr><td>料金表どおり</td><td>4本</td><td>8本</td><td>2本</td></tr>
-        <tr><td>TikTok重視</td><td class="hi">12本</td><td>0本</td><td>0本</td></tr>
-        <tr><td>YouTube重視</td><td>4本</td><td>0本</td><td class="hi">3本</td></tr></tbody></table></div>
+  <div class="ttl center rv"><div class="eyebrow">PRICE</div><h2>月15万円から<br class="sp"><span class="ul">撮影まで定額</span></h2>
+    <p>企画・台本・撮影・編集・投稿まで<br class="sp">すべて込みです。</p></div>
+  <div class="price1">
+    <div class="plan rec rv"><div class="name">SNS TOTAL SUPPORT</div><div class="jp">SNS総合運用</div>
+      <div class="pr"><small>月額</small><b>15</b><em>万円〜</em><span>（税抜）</span></div>
+      <div class="total"><span>毎月の投稿</span><b><em>最大</em> 28<em>投稿</em></b></div>
+      <ul><li>撮影費<b>込み</b></li><li>企画・台本・編集・投稿<b>込み</b></li><li>交通費<b>別途</b></li><li>初期構築費（ご契約時のみ）<b>別途</b></li></ul></div>
+    <div class="card rv d1"><div class="lbl">POSTS</div><h3>横動画4本を<br>3つのSNSに広げます</h3>
+      <div class="spread"><div>横動画<b>4<em>本</em></b></div><i></i><div>切り抜き<b>8<em>本</em></b></div></div>
+      <table class="mix"><tbody>
+        <tr><td>YouTube（横動画）</td><td class="hi">4投稿</td></tr>
+        <tr><td>YouTubeショート</td><td class="hi">8投稿</td></tr>
+        <tr><td>TikTok</td><td class="hi">8投稿</td></tr>
+        <tr><td>Instagram</td><td class="hi">8投稿</td></tr></tbody></table></div>
   </div>
   <h3 class="subh rv">オプション</h3>
-  <div class="opts">
-    <div class="opt rv"><h4>撮影</h4><div class="p">2<em>万円 / 回＋交通費</em></div><p>撮影にお伺いします。</p></div>
+  <div class="opts two">
     <div class="opt rv d1"><h4>AIO・LLMO対策</h4><div class="p">1<em>万円 / 月</em></div><p>AI検索で紹介されやすくする対策、Googleマップの投稿（月2回）、口コミ返信・よくある質問の更新。</p></div>
     <div class="opt rv d2"><h4>LINE構築</h4><div class="p">10<em>万円＋月1万円</em></div><p>LINE公式アカウントの構築と運用。</p></div>
   </div>
@@ -326,9 +312,7 @@ def service():
   <dl class="terms rv">
     <div><dt>契約期間</dt><dd>最低3ヶ月。その後は1ヶ月ごとの自動更新です。</dd></div>
     <div><dt>解約</dt><dd>解約したい月の前月5日までにお申し出ください。</dd></div>
-    <div><dt>素材の提出</dt><dd>ご契約時に決めた毎月の提出日までにお願いします。</dd></div>
-    <div><dt>提出がなかった月</dt><dd>制作は翌月まで1ヶ月だけ持ち越せます（翌月末までに納品）。翌月末までに提出がない場合は、その月の分は使用済みとなります。</dd></div>
-    <div><dt>お支払い</dt><dd>月額は定額です。素材の提出や制作の有無にかかわらず発生します。</dd></div>
+    <div><dt>お支払い</dt><dd>制作の有無にかかわらず、毎月定額です。</dd></div>
   </dl>
 </div></section>
 
@@ -368,11 +352,10 @@ def service():
 
 
 def faq_items():
-    qa = [("撮影はしてもらえますか？", "初回の撮影は初期構築に含まれています。2回目以降もオプション（1回2万円＋交通費）で伺います。"),
-          ("素材を出せない月はどうなりますか？", "その月の分は、翌月まで1ヶ月だけ持ち越せます。"),
+    qa = [("撮影はしてもらえますか？", "はい。定額料金に込みです。交通費のみ別途です。"),
           ("解約はできますか？", "最低3ヶ月のあとは、1ヶ月ごとに解約できます。解約したい月の前月5日までにお申し出ください。"),
           ("どんな業種でも相談できますか？", "はい。業種を問わずご相談いただけます。まずは30分の無料診断で、御社とSNSの相性をお伝えします。"),
-          ("SNSの知識がなくても大丈夫ですか？", "大丈夫です。企画・台本はNIKAが毎月作成し、撮り方も初回にお伝えします。")]
+          ("SNSの知識がなくても大丈夫ですか？", "大丈夫です。企画・台本はNIKAが毎月作成し、撮影にも伺います。")]
     return "".join(f'<details><summary><span class="q">Q</span>{q}<span class="pm"></span></summary><div class="a">{a}</div></details>' for q, a in qa)
 
 

@@ -586,3 +586,19 @@ section{position:relative}
   .checks{grid-template-columns:1fr}
   .form .btn{min-width:0;width:100%}
 }
+
+/* 料金（月15万円〜の1プラン） */
+.price1{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch;max-width:1040px;margin:20px auto 0}
+.price1 .plan.rec{transform:none}
+.price1 .total b em:first-child{margin:0 4px 0 0}
+.price1 .mix td{padding-top:17px;padding-bottom:17px}
+.price1 .mix td:last-child{text-align:right}
+.price1 .mix td.hi{font-family:var(--jp);font-weight:900;font-size:16px}
+.spread{display:flex;align-items:center;gap:16px;margin-top:22px}
+.spread div{flex:1;text-align:center;background:#fff4ef;border-radius:14px;padding:14px 8px;font-size:13px;font-weight:700}
+.spread b{display:block;font-family:var(--en);font-size:32px;font-weight:800;line-height:1.2}
+.spread em{font-style:normal;font-family:var(--jp);font-size:14px}
+.spread i{width:10px;height:10px;border-top:3px solid var(--o2);border-right:3px solid var(--o2);transform:rotate(45deg)}
+.opts.two{grid-template-columns:1fr 1fr}
+.svc .plans b em.jp-b{font-size:24px;font-weight:900}
+@media(max-width:900px){.price1,.opts.two{grid-template-columns:1fr}}
