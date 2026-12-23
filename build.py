@@ -27,7 +27,7 @@ def head(title, desc):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=1224e">
 </head>
 <body>"""
 
@@ -80,7 +80,7 @@ FOOTER = """
     <p class="copy">© NIKA Inc. All Rights Reserved.</p>
   </div>
 </footer>
-<script src="assets/main.js"></script>
+<script src="assets/main.js?v=1224e"></script>
 </body>
 </html>
 """
@@ -97,24 +97,35 @@ def page_hero(en, jp, lead, extra=""):
 
 
 # ------------------------------------------------------------------ TOP
-def phones():
-    # スマホの中で公開中のYouTubeショートを再生する（音なし・くり返し）。動画を変える時はIDと poster を差し替える
-    items = [("3Encz-hIaYE", "poster-hatamori.jpg", "医療クリニック様", "横動画の再生数", "34", "万回"),
-             ("N2yWZiEtLHM", "poster-adgate.jpg", "Web広告会社様", "YouTube経由の累計売上", "3,000", "万円")]
-    out = ""
-    for i, (vid, poster, who, label, num, unit) in enumerate(items):
-        out += f"""
-  <figure class="dev d{i+1}">
-    <div class="phone"><div class="scr"><img src="assets/{poster}" alt="{who}のYouTubeショート動画">
-      <iframe data-yt="{vid}" title="{who}のYouTubeショート動画" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" tabindex="-1"></iframe></div></div>
-    <figcaption><span>{who}</span><small>{label}</small><b>{num}<em>{unit}</em></b></figcaption>
-  </figure>"""
-    return f'<div class="stage fade-in" style="animation-delay:.5s">{out}\n</div>'
+def movie(name, alt):
+    # 自前の横動画ループ（assets/movie/名前.mp4＋名前.jpg）。画面に入った時だけ再生する（main.js）
+    return (f'<video data-loop src="assets/movie/{name}.mp4?v=2" poster="assets/movie/{name}.jpg?v=2" '
+            f'muted loop playsinline preload="none" aria-label="{alt}"></video>')
+
+
+def screens():
+    # トップ右側の横動画2枚。アドゲート様は動画ファイルが無いためサムネ画像
+    def cap(who, label, num, unit):
+        return f'<figcaption><span>{who}</span><small>{label}</small><b>{num}<em>{unit}</em></b></figcaption>'
+    return f"""<div class="screens fade-in" style="animation-delay:.5s">
+      <figure><div class="shot">{movie("hero", "医療クリニック様のYouTube横動画")}</div>{cap("医療クリニック様", "横動画の再生数", "34", "万回")}</figure>
+      <figure><div class="shot zoom"><img src="assets/movie/ad1.jpg" alt="Web広告会社様のYouTube横動画のサムネイル"></div>{cap("Web広告会社様", "YouTube経由の累計売上", "3,000", "万円")}</figure>
+    </div>"""
+
+
+def reel():
+    # 実績の横動画がゆっくり流れる帯（同じ並びを2回つなげて切れ目をなくす）
+    c, a = "医療クリニック様のYouTube横動画", "Web広告会社様のYouTube横動画のサムネイル"
+    items = [movie("m6", c), movie("m4", c), f'<img src="assets/movie/ad2.jpg" alt="{a}">', movie("m1", c), movie("m3", c),
+             movie("m5", c), f'<img src="assets/movie/ad1.jpg" alt="{a}">', movie("m2", c), movie("m7", c)]
+    row = "".join(f"<li>{x}</li>" for x in items)
+    return f"""<section class="reel-sec">
+  <div class="wrap"><div class="ttl center rv"><div class="eyebrow">MOVIES</div><h2>実際に<span class="ul">制作した横動画</span></h2></div></div>
+  <div class="reel"><ul>{row}</ul><ul aria-hidden="true">{row}</ul></div>
+</section>"""
 
 
 def index():
-    mq_words = ["TIKTOK", "INSTAGRAM", "YOUTUBE", "AIO / LLMO", "LINE", "VIDEO"]
-    mq = "".join(f'<span class="{"f" if i % 2 == 0 else ""}">{w}</span>' for i, w in enumerate(mq_words))
     return head("株式会社NIKA｜定額制のSNS総合支援",
                 "株式会社NIKAは、TikTok・Instagram・YouTubeの運用を月15万円からの定額でまるごと引き受けます。企画・台本・撮影・編集・投稿まですべて込み。") + header("index.html") + f"""
 <main>
@@ -135,12 +146,12 @@ def index():
         <a href="service.html#price" class="btn line">料金を見る<span class="arw"></span></a>
       </div>
     </div>
-    {phones()}
+    {screens()}
   </div>
   <div class="scroll-cue">SCROLL</div>
 </section>
 
-<div class="marquee"><div class="track">{mq}{mq}</div></div>
+{reel()}
 
 <section class="sec"><div class="wrap statement">
   <div class="rv">
@@ -363,13 +374,13 @@ def faq_items():
 def works():
     def kp(items):
         return '<div class="kpis">' + "".join(f"<div><small>{k}</small><b>{v}</b></div>" for k, v in items) + "</div>"
-    yt = '<div class="yt-wide"><div class="vid"><div class="play"></div></div><div class="meta"><span></span><span></span><span></span></div></div>'
+    yt = lambda inner: f'<div class="yt-wide real">{inner}</div>'
     tt = '<div class="phone"><div class="scr tt"><div class="glow"></div><div class="play"></div><div class="side"><i></i><i></i><i></i></div><div class="cap"><b>@beauty</b><span></span><span></span></div></div></div>'
     return head("実績｜株式会社NIKA", "BtoB集客チャンネルでYouTube経由の累計売上3,000万円、医療クリニックの横動画34万回再生、美容系TikTok 1本436万回再生。") + header("works.html") + page_hero(
         "WORKS", "実績", "業種も媒体もさまざまな企業様のSNS・YouTubeを支援してきました。その一部をご紹介します。") + f"""
 <main><div class="wrap">
   <article class="case">
-    <div class="case-vis rv" style="background:linear-gradient(140deg,#1d1816,#3b2b24)">{yt}
+    <div class="case-vis rv" style="background:linear-gradient(140deg,#1d1816,#3b2b24)">{yt('<img src="assets/movie/ad1.jpg" alt="Web広告会社様のYouTube横動画のサムネイル">')}
       <div class="kpi"><small>YouTube経由の累計売上</small><b>3,000<em>万円</em></b></div></div>
     <div class="case-body rv d2"><div class="no">CASE 01</div><span class="cat">BtoB｜広告運用ジャンル</span>
       <h2>BtoB向け集客チャンネルで<br><span class="ul">累計売上3,000万円</span></h2>
@@ -377,7 +388,7 @@ def works():
       {kp([("動画本数", '50<em>本</em>'), ("YouTube経由の<br>累計売上", '3,000<em>万円</em>'), ("媒体", '<span style="font-size:22px">YouTube</span>')])}</div>
   </article>
   <article class="case">
-    <div class="case-vis rv" style="background:linear-gradient(140deg,#fff3ec,#ffd2bd)">{yt}
+    <div class="case-vis rv" style="background:linear-gradient(140deg,#fff3ec,#ffd2bd)">{yt(movie("hero", "医療クリニック様のYouTube横動画"))}
       <div class="kpi"><small>横動画の再生数</small><b>34<em>万回</em></b></div></div>
     <div class="case-body rv d2"><div class="no">CASE 02</div><span class="cat">医療クリニック</span>
       <h2>横動画が<span class="ul">34万回再生</span><br>集患とブランディングに好影響</h2>

@@ -91,7 +91,6 @@ section{position:relative}
 @keyframes fin{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 
 /* phones */
-.stage{position:relative;height:640px}
 .phone{position:absolute;width:236px;aspect-ratio:9/19;border-radius:38px;background:#111;padding:9px;box-shadow:0 40px 80px -30px rgba(40,20,10,.45),0 0 0 1px rgba(0,0,0,.08)}
 .phone .scr{position:relative;width:100%;height:100%;border-radius:30px;overflow:hidden;color:#fff}
 .phone .scr::before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:72px;height:20px;border-radius:12px;background:#111;z-index:3}
@@ -145,12 +144,6 @@ section{position:relative}
 .scroll-cue::after{content:"";width:1px;height:60px;background:linear-gradient(var(--o2),transparent);animation:cue 2s ease-in-out infinite;transform-origin:top}
 @keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
 
-/* ---------- marquee ---------- */
-.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:30px 0;background:#fff}
-.marquee .track{display:flex;width:max-content;animation:mq 40s linear infinite}
-.marquee span{font-family:var(--en);font-weight:800;font-size:56px;letter-spacing:.04em;padding-right:60px;white-space:nowrap;color:transparent;-webkit-text-stroke:1.2px #d9d1ca;display:flex;align-items:center;gap:60px}
-.marquee span::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--grad)}
-.marquee span.f{color:var(--ink);-webkit-text-stroke:0}
 @keyframes mq{to{transform:translateX(-50%)}}
 
 /* ---------- statement ---------- */
@@ -471,20 +464,6 @@ section{position:relative}
 
 /* ---------- トップの動画入りスマホ ---------- */
 .hero .wrap{grid-template-columns:1fr 540px;gap:48px}
-.stage{height:auto;display:flex;justify-content:center;gap:28px}
-.dev{width:256px;flex:none}
-.dev.d2{margin-top:44px}
-.dev .phone{position:relative;width:100%;aspect-ratio:auto;height:466px;border-radius:42px;padding:10px}
-.dev .phone .scr{border-radius:33px;background:#111}
-.dev .phone .scr::before{top:10px;width:78px;height:22px}
-.dev .scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.dev iframe{position:absolute;left:50%;top:50%;width:540px;height:960px;border:0;transform:translate(-50%,-50%) scale(.466);pointer-events:none;opacity:0;transition:opacity .6s}
-.dev iframe.is-on{opacity:1}
-.dev figcaption{margin-top:20px;text-align:center;line-height:1.4}
-.dev figcaption span{display:inline-block;font-size:13px;font-weight:700;color:var(--o2);border:1px solid var(--o1);border-radius:99px;padding:3px 14px}
-.dev figcaption small{display:block;font-size:13px;font-weight:700;margin-top:10px}
-.dev figcaption b{display:block;font-family:var(--en);font-weight:800;font-size:38px;line-height:1.15}
-.dev figcaption em{font-family:var(--jp);font-style:normal;font-size:16px;margin-left:3px}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -498,7 +477,6 @@ section{position:relative}
 @media (max-width:1080px){
   .hero h1{font-size:60px}
   .hero .wrap{grid-template-columns:1fr 440px;gap:28px}
-  .stage{zoom:.82}
   .phero .en-big{font-size:96px}
 }
 @media (max-width:860px){
@@ -525,10 +503,7 @@ section{position:relative}
   .hero .price{gap:14px;flex-wrap:wrap}
   .hero .price .v{font-size:36px}
   .hero .price .incl{border-left:0;padding-left:0;width:100%}
-  .stage{zoom:.62;margin:44px auto 0}
-  .dev figcaption span,.dev figcaption small{font-size:19px}
   .scroll-cue{display:none}
-  .marquee span{font-size:34px;padding-right:34px;gap:34px}
   .statement{grid-template-columns:1fr;gap:30px}
   .statement h2{font-size:30px}
   .statement .body p{font-size:15px}
@@ -602,3 +577,35 @@ section{position:relative}
 .opts.two{grid-template-columns:1fr 1fr}
 .svc .plans b em.jp-b{font-size:24px;font-weight:900}
 @media(max-width:900px){.price1,.opts.two{grid-template-columns:1fr}}
+
+/* トップ右側の横動画 */
+.screens{display:flex;flex-direction:column;gap:26px}
+.screens figure{width:84%;margin:0}
+.screens figure+figure{align-self:flex-end}
+.shot{aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#111;box-shadow:0 34px 70px -30px rgba(40,20,10,.5),0 0 0 1px rgba(0,0,0,.06)}
+.shot video,.shot img,.reel video,.reel img,.yt-wide.real video,.yt-wide.real img{display:block;width:100%;height:100%;object-fit:cover}
+.shot.zoom img{animation:slowzoom 14s ease-in-out infinite alternate}
+@keyframes slowzoom{to{transform:scale(1.06)}}
+.screens figcaption{display:flex;align-items:center;gap:12px;margin-top:12px;white-space:nowrap}
+.screens figcaption span{font-size:12px;font-weight:700;color:var(--o2);border:1px solid var(--o1);border-radius:99px;padding:3px 12px}
+.screens figcaption small{font-size:13px;font-weight:700;margin-left:auto}
+.screens figcaption b{font-family:var(--en);font-weight:800;font-size:32px;line-height:1.1}
+.screens figcaption em{font-family:var(--jp);font-style:normal;font-size:14px;margin-left:3px}
+/* 実績の横動画が流れる帯 */
+.reel-sec{padding:110px 0 120px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fffdfb;overflow:hidden}
+.reel-sec .ttl{margin-bottom:52px}
+.reel{display:flex;width:max-content;animation:reel 90s linear infinite}
+.reel ul{display:flex;list-style:none;margin:0;padding:0;flex:none}
+.reel li{width:400px;aspect-ratio:16/9;margin-right:28px;border-radius:20px;overflow:hidden;background:#eee;flex:none;box-shadow:0 20px 44px -26px rgba(40,20,10,.45)}
+@keyframes reel{to{transform:translateX(-50%)}}
+.case-vis .yt-wide.real{width:80%;aspect-ratio:16/9;transform:translateY(-14%)}
+@media (max-width:1080px){.screens figure{width:92%}.screens figcaption{gap:8px}.screens figcaption b{font-size:26px}}
+@media (max-width:860px){
+  .screens{margin-top:44px;gap:28px}.screens figure{width:100%}
+  .screens figcaption{gap:8px}.screens figcaption span{font-size:11px;padding:3px 9px}.screens figcaption small{font-size:11px}.screens figcaption b{font-size:23px}.screens figcaption em{font-size:12px}
+  .reel-sec{padding:72px 0 80px}.reel-sec .ttl{margin-bottom:34px}
+  .reel{animation-duration:70s}.reel li{width:280px;margin-right:16px;border-radius:14px}
+}
+@media (prefers-reduced-motion:reduce){.reel{animation:none;width:auto;overflow-x:auto}.reel ul[aria-hidden]{display:none}.shot.zoom img{animation:none}}
+@media (max-width:385px){.screens figcaption{flex-wrap:wrap}.screens figcaption small{margin-left:0}}
+@media (max-width:860px){.case-vis .yt-wide.real{width:84%;transform:translateY(-22%)}}
