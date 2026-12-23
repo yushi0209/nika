@@ -27,7 +27,7 @@ def head(title, desc):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=1224f">
+<link rel="stylesheet" href="assets/style.css?v=1224j">
 </head>
 <body>"""
 
@@ -80,19 +80,20 @@ FOOTER = """
     <p class="copy">© NIKA Inc. All Rights Reserved.</p>
   </div>
 </footer>
-<script src="assets/main.js?v=1224f"></script>
+<script src="assets/main.js?v=1224j"></script>
 </body>
 </html>
 """
 
 
-def page_hero(en, jp, lead, extra=""):
+def page_hero(en, jp, lead, extra="", img=""):
     return f"""
-<section class="phero"><div class="wrap">
-  <div class="crumb fade-in"><a href="index.html">TOP</a>　/　{en}</div>
+<section class="phero v2"><div class="wrap">
+  <div><div class="crumb fade-in"><a href="index.html">TOP</a>　/　{en}</div>
   <div class="en-big fade-in">{en}</div>
   <h1 class="fade-in">{jp}</h1>
-  <p class="fade-in">{lead}</p>{extra}
+  <p class="fade-in">{lead}</p></div>
+  <div class="pimg fade-in">{img}</div>{extra}
 </div></section>"""
 
 
@@ -103,14 +104,44 @@ def movie(name, alt):
             f'muted loop playsinline preload="none" aria-label="{alt}"></video>')
 
 
+def pic(name, alt="", ext="jpg"):
+    return f'<img src="assets/pic/{name}.{ext}" alt="{alt}" loading="lazy">'
+
+
+def laurel(label, num, unit):
+    # 月桂樹の枠に入れた実績の数字
+    import math
+    leaves = ""
+    for k in range(8):
+        a = math.radians(200 - k * 17)                      # 左の枝を下から上へ
+        x, y = 62 + 52 * math.cos(a), 52 - 46 * math.sin(a)
+        r = -math.degrees(a) + 62
+        leaves += f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="9" ry="3.6" transform="rotate({r:.0f} {x:.1f} {y:.1f})"/>'
+    svg = f'<svg viewBox="0 0 62 100" aria-hidden="true">{leaves}</svg>'
+    return f'<div class="laurel">{svg}<div><small>{label}</small><b>{num}<em>{unit}</em></b></div>{svg}</div>'
+
+
 def screens():
-    # トップ右側の横動画2枚。アドゲート様は動画ファイルが無いためサムネ画像
-    def cap(who, label, num, unit):
-        return f'<figcaption><span>{who}</span><small>{label}</small><b>{num}<em>{unit}</em></b></figcaption>'
+    # トップ右側：横動画を大きく、下にもう1社の横動画と実績の数字
     return f"""<div class="screens fade-in" style="animation-delay:.5s">
-      <figure><div class="shot">{movie("hero", "医療クリニック様のYouTube横動画")}</div>{cap("医療クリニック様", "横動画の再生数", "34", "万回")}</figure>
-      <figure><div class="shot zoom"><img src="assets/movie/ad1.jpg" alt="Web広告会社様のYouTube横動画のサムネイル"></div>{cap("Web広告会社様", "YouTube経由の累計売上", "3,000", "万円")}</figure>
+      <div class="shot big">{movie("hero", "医療クリニック様のYouTube横動画")}</div>
+      <div class="under">
+        <div class="shot sub"><img src="assets/movie/ad1.jpg" alt="Web広告会社様のYouTube横動画のサムネイル"></div>
+        <div class="laurels">{laurel("制作を担当", "20", "社以上")}{laurel("横動画1本で", "34", "万回再生")}</div>
+      </div>
     </div>"""
+
+
+def band(note="事前準備なし・30分"):
+    # 区画の間にはさむ、田中さんの写真つきの申し込み帯
+    return f"""<div class="band"><div class="wrap">
+  <img src="assets/pic/tanaka-cut.png" alt="代表 田中 勇士" loading="lazy">
+  <div><span>{note}</span><a href="contact.html" class="btn white">無料診断を申し込む<span class="arw"></span></a></div>
+</div></div>"""
+
+
+def ttl(jp, en):
+    return f'<div class="t2 rv"><h2>{jp}</h2><span>{en}</span></div>'
 
 
 def reel():
@@ -118,10 +149,14 @@ def reel():
     c, a = "医療クリニック様のYouTube横動画", "Web広告会社様のYouTube横動画のサムネイル"
     items = [movie("m6", c), movie("m4", c), f'<img src="assets/movie/ad2.jpg" alt="{a}">', movie("m1", c), movie("m3", c),
              movie("m5", c), f'<img src="assets/movie/ad1.jpg" alt="{a}">', movie("m2", c), movie("m7", c)]
+    thumbs = ["th1", "th3", "ad", "th2", "th5", "ad2", "th4"]
     row = "".join(f"<li>{x}</li>" for x in items)
+    row2 = "".join("<li>" + ('<img src="assets/movie/ad1.jpg" alt="YouTubeサムネイル">' if x == "ad" else
+                             '<img src="assets/movie/ad2.jpg" alt="YouTubeサムネイル">' if x == "ad2" else pic(x, "YouTubeサムネイル")) + "</li>" for x in thumbs)
     return f"""<section class="reel-sec">
-  <div class="wrap"><div class="ttl center rv"><div class="eyebrow">MOVIES</div><h2>実際に<span class="ul">制作した横動画</span></h2></div></div>
+  {ttl('実際に<span class="ul">制作した動画</span>', "Movies")}
   <div class="reel"><ul>{row}</ul><ul aria-hidden="true">{row}</ul></div>
+  <div class="reel back"><ul>{row2}</ul><ul aria-hidden="true">{row2}</ul></div>
 </section>"""
 
 
@@ -153,131 +188,115 @@ def index():
 
 {reel()}
 
-<section class="sec"><div class="wrap statement">
-  <div class="rv">
-    <div class="ttl" style="margin-bottom:0"><div class="eyebrow">ABOUT</div></div>
-    <h2>発信できる会社が<br><span class="ul">選ばれる時代</span>へ</h2>
+<section class="s2 pain"><div class="wrap">
+  <div class="t2 rv"><span class="fuki">SNSをやったほうがいいのは分かっているのに</span><h2>こんな<em class="box">お悩み</em><br class="sp">はありませんか？</h2></div>
+  <div class="cards3">
+    <figure class="pc-card rv">{pic("tsuzukanai", "仕事に追われる担当者")}<figcaption>担当者がいなくて<br><b>続かない</b></figcaption></figure>
+    <figure class="pc-card rv d1">{pic("shikou", "企画に悩む担当者")}<figcaption>何を投稿すればいいか<br><b>分からない</b></figcaption></figure>
+    <figure class="pc-card rv d2">{pic("nayami", "再生されず悩む経営者")}<figcaption>動画を出しても<br><b>見てもらえない</b></figcaption></figure>
   </div>
-  <div class="body rv d2">
-    <p>商品やサービスが良くても、知られなければ選ばれません。いまお客様は、買う前・相談する前に、SNSで会社の顔と中身を確かめています。</p>
-    <p>それでも多くの中小企業は、<strong>担当者がいない・続かない・外注は高い</strong>という壁で止まっています。</p>
-    <p>NIKAは、その壁をなくすために生まれた会社です。<strong>企画から投稿までを定額でまるごと引き受け</strong>、撮影にもNIKAが伺います。発信を、経営の当たり前にします。</p>
-  </div>
+  <div class="chev rv"><i></i><i></i><i></i></div>
+  <p class="answer rv">そのお悩み<br class="sp"><b>NIKAが丸ごと引き受けます</b></p>
 </div></section>
 
-<section class="sec warm" style="padding-top:120px;padding-bottom:120px"><div class="wrap">
-  <div class="ttl split rv"><div><div class="eyebrow">RESULTS</div><h2>数字で見る<br class="sp"><span class="ul">NIKAの実績</span></h2></div>
-    <a href="works.html" class="btn line sm">実績をくわしく見る<span class="arw"></span></a></div>
-  <div class="nums rv">
-    <div class="num"><small>YouTube経由の累計売上<br>（BtoB集客チャンネル）</small><div class="v"><span data-to="3000">0</span><em>万円</em></div><p>動画50本で達成</p></div>
-    <div class="num"><small>TikTok<br>1本の動画の再生数</small><div class="v"><span data-to="436">0</span><em>万回</em></div><p>美容系アカウント</p></div>
-    <div class="num"><small>YouTube<br>横動画の再生数</small><div class="v"><span data-to="34">0</span><em>万回</em></div><p>医療クリニック</p></div>
-    <div class="num"><small>SNS・YouTube制作を<br>担当した企業</small><div class="v"><span data-to="20">0</span><em>社以上</em></div><p>業種を問わず支援</p></div>
+<section class="s2"><div class="wrap">
+  {ttl('任せると<br class="sp"><span class="ul">ここまで楽</span>になります', "Before / After")}
+  <div class="ba rv">
+    <div class="row old"><div class="lab">自社で<br>やると</div><div class="chips"><span>企画</span><span>台本</span><span>撮影</span><span>編集</span><span>投稿</span><span>分析</span></div></div>
+    <div class="row new"><div class="lab">NIKAに<br>任せると</div><div class="arrow">企画から分析まで<br class="sp">すべてNIKA</div><div class="chips"><span>動画に<br>出演</span><span>内容の<br>確認</span></div></div>
   </div>
 </div></section>
 
-<section class="sec"><div class="wrap">
-  <div class="ttl rv"><div class="eyebrow">SERVICE</div><h2>発信に必要なことを<br><span class="ul">ひとつの窓口</span>で</h2></div>
-  <div class="svc">
-    <a href="service.html#sns" class="main rv">
-      <div>
-        <div class="no">01</div><div class="en-t">SNS TOTAL SUPPORT</div>
-        <h3>SNS総合運用</h3>
-        <p>TikTok・Instagram・YouTubeの3つを、月額定額でまるごと運用。毎月の企画・台本づくりから、撮影、編集、投稿、振り返りまで担当します。</p>
-      </div>
-      <div class="plans">
-        <div><small>MONTHLY</small><b>15<em>万円〜</em></b><span>月額（税抜）</span></div>
-        <div><small>POSTS</small><b>28<em>投稿</em></b><span>毎月 最大</span></div>
-        <div><small>SHOOTING</small><b><em class="jp-b">込み</em></b><span>撮影費</span></div>
-      </div>
-      <span class="go"></span>
-    </a>
-    <a href="service.html#youtube" class="rv d1"><div class="no">02</div><div class="en-t">YOUTUBE PRODUCE</div><h3>YouTube運用代行</h3>
-      <p>チャンネル設計から企画・撮影・編集・分析まで。売上につながるYouTubeを本格的に立ち上げます。</p>
-      <div class="tags"><span>チャンネル設計</span><span>撮影・編集</span><span>分析・改善</span></div><span class="go"></span></a>
-    <a href="service.html#aio" class="rv d2"><div class="no">03</div><div class="en-t">AIO / LLMO</div><h3>AIO・LLMO対策</h3>
-      <p>ChatGPTやGoogleのAI検索で、御社の名前が紹介される状態をつくります。</p>
-      <div class="tags"><span>AI検索対策</span><span>Googleマップ</span><span>口コミ返信</span></div><span class="go"></span></a>
-    <a href="service.html#video" class="rv d3"><div class="no">04</div><div class="en-t">VIDEO &amp; LINE</div><h3>動画制作・LINE構築</h3>
-      <p>広告動画・採用動画の制作から、LINE公式アカウントの構築・運用まで対応します。</p>
-      <div class="tags"><span>広告動画</span><span>採用動画</span><span>LINE公式</span></div><span class="go"></span></a>
+<section class="s2 warm"><div class="wrap">
+  {ttl('一般的な運用代行との<span class="ul">違い</span>', "Comparison")}
+  <div class="cmp rv"><table>
+    <thead><tr><th></th><th class="me"><img src="assets/mark-white.png" alt="">NIKA</th><th>一般的な相場</th></tr></thead>
+    <tbody>
+      <tr><th>YouTube運用<small>月4本・撮影込み</small></th><td class="me">月<b>15</b>万円〜</td><td>月20万〜60万円</td></tr>
+      <tr><th>Instagram運用</th><td class="me">月<b>15</b>万円〜</td><td>月20万〜30万円</td></tr>
+      <tr><th>最低契約期間</th><td class="me"><b>3</b>ヶ月</td><td>6ヶ月〜1年の<br class="sp">場合あり</td></tr>
+      <tr><th>担当者</th><td class="me"><strong>代表が<br class="sp">直接対応</strong></td><td>窓口と実務が<br>別の場合あり</td></tr>
+    </tbody></table>
+    <p>※NIKAは税抜。相場は公開情報をもとにした目安です（2026年12月 当社調べ）</p></div>
+</div></section>
+{band()}
+
+<section class="s2"><div class="wrap">
+  {ttl('支援した会社の<span class="ul">成果</span>', "Works")}
+  <article class="case2 rv">
+    <div class="pics"><div class="pcs">{pic("ch-clinic", "医療クリニック様のYouTubeチャンネル")}</div><div class="mini">{pic("th1", "YouTubeサムネイル")}{pic("th2", "YouTubeサムネイル")}{pic("th3", "YouTubeサムネイル")}</div></div>
+    <div class="info"><span class="cat">医療クリニック様</span><h3>1本の横動画が<br><b>34万回</b>再生</h3>
+      <dl><div><dt>チャンネル登録者</dt><dd>1年で<b>2,000</b>人突破</dd></div><div><dt>変化</dt><dd>集患とブランディングに<br>好影響</dd></div></dl></div>
+  </article>
+  <article class="case2 flip rv">
+    <div class="pics"><div class="pcs">{pic("ch-ad", "Web広告会社様のYouTubeチャンネル")}</div></div>
+    <div class="info"><span class="cat">Web広告会社様</span><h3>YouTube経由の売上<br>累計<b>3,000万円</b></h3>
+      <dl><div><dt>投稿した動画</dt><dd><b>50</b>本</dd></div><div><dt>媒体</dt><dd>YouTube（横動画）</dd></div></dl></div>
+  </article>
+  <article class="tk rv"><img src="assets/pic/logo-tiktok.png" alt="TikTok"><span>美容系アカウント</span>
+    <div><small>1本の再生数</small><b>436<em>万回</em></b></div><div><small>フォロワー</small><b>4.7<em>万人</em></b></div><div><small>累計いいね</small><b>13.9<em>万</em></b></div></article>
+  <div class="more rv"><a href="works.html" class="btn line">実績をくわしく見る<span class="arw"></span></a></div>
+</div></section>
+
+<section class="s2 warm"><div class="wrap">
+  {ttl('NIKAが選ばれる<br class="sp"><span class="ul">3つの理由</span>', "Reason")}
+  <div class="cards3 rs">
+    <article class="rs-card rv"><div class="tag2">Reason <b>01</b></div><h3>代表が<b>直接担当</b></h3>{pic("tanaka", "代表 田中 勇士")}<p>窓口も制作も代表の田中<br>話が早く、すぐ形になります</p></article>
+    <article class="rs-card rv d1"><div class="tag2">Reason <b>02</b></div><h3>撮影まで<b>定額に込み</b></h3>{pic("satsuei", "撮影の様子")}<p>台本を用意して撮影に伺います<br>交通費だけ別途です</p></article>
+    <article class="rs-card rv d2"><div class="tag2">Reason <b>03</b></div><h3>AI編集で<b>価格を抑える</b></h3>{pic("henshu", "AIを使った動画編集")}<p>制作の手間を減らした分を<br>そのまま料金に反映しています</p></article>
   </div>
 </div></section>
 
-<section class="sec warm"><div class="wrap">
-  <div class="ttl rv"><div class="eyebrow">WHY NIKA</div><h2>少額でも<br class="sp"><span class="ul">成果にこだわれる</span>理由</h2></div>
-  <div class="reasons">
-    <div class="reason rv"><div class="no grad">01</div><h3>AIで<br><span class="ul">制作の手間を削る</span></h3>
-      <p>動画編集にAIを取り入れ、制作にかかる時間を大きく短縮しました。浮いたコストはそのまま料金に還元し、毎月続けられる価格を実現しています。</p></div>
-    <div class="reason rv"><div class="no grad">02</div><h3>代表が<br><span class="ul">直接担当</span>する</h3>
-      <p>営業と制作の間に人を挟みません。代表の田中が企画から振り返りまで直接担当するため、中間マージンがなく、話も早く進みます。</p></div>
-    <div class="reason rv"><div class="no grad">03</div><h3>撮影まで<br><span class="ul">定額に込み</span></h3>
-      <p>撮影のたびに追加の費用はかかりません。毎月の台本はNIKAが用意し、撮影にも伺います。交通費だけ別途いただきます。</p></div>
+<section class="s2 full" id="plan"><div class="wrap">
+  <div class="t2 rv"><h2>横動画4本が<br class="sp">毎月<b>最大28投稿</b>に</h2><span>Price</span></div>
+  <div class="spread2 rv">
+    <div class="src"><div class="shot">{movie("m6", "横動画")}</div><p>横動画 <b>4</b>本</p></div>
+    <i class="ar"></i>
+    <div class="src"><div class="kiri">{"".join(f'<img src="assets/movie/{m}.jpg?v=2" alt="" loading="lazy">' for m in ["m1", "m4", "m5", "m2", "m7", "m6", "hero", "m3"])}</div><p>切り抜き <b>8</b>本</p></div>
+    <i class="ar"></i>
+    <ul><li><img src="assets/pic/logo-youtube.png" alt="">YouTube<b>12</b></li><li><img src="assets/pic/logo-tiktok.png" alt="">TikTok<b>8</b></li><li><img src="assets/pic/logo-instagram.png" alt="">Instagram<b>8</b></li></ul>
+  </div>
+  <div class="pricebox rv"><div><small>月額（税抜）</small><b>15<em>万円〜</em></b></div><ul><li>企画・台本</li><li>撮影</li><li>編集</li><li>投稿</li></ul><strong>すべて込み</strong></div>
+  <p class="nt">※交通費と初期構築費は別途</p>
+</div></section>
+
+<section class="s2"><div class="wrap">
+  {ttl('集客に必要なことも<br class="sp"><span class="ul">まとめて</span>おまかせ', "Service")}
+  <div class="cards3 sv">
+    <a href="service.html#youtube" class="sv-card rv"><div class="vis2">{pic("th5", "YouTubeサムネイル")}</div><h3>YouTube運用代行</h3><p>企画から分析まで本格的に</p></a>
+    <a href="service.html#aio" class="sv-card rv d1"><div class="vis2 chat"><p class="q">おすすめの会社を教えて</p><p class="a"><img src="assets/mark.png" alt="">御社の名前を<b>AIが紹介</b></p></div><h3>AI検索対策</h3><p>ChatGPTやGoogleのAIに選ばれる</p></a>
+    <a href="service.html#video" class="sv-card rv d2"><div class="vis2">{pic("toiawase", "問い合わせが届いた様子")}</div><h3>動画制作・LINE構築</h3><p>問い合わせにつながる仕組みを</p></a>
   </div>
 </div></section>
+{band("相性が合わない場合も正直にお伝えします")}
 
-<section class="sec"><div class="wrap">
-  <div class="ttl split rv"><div><div class="eyebrow">WORKS</div><h2><span class="ul">支援実績</span></h2></div>
-    <a href="works.html" class="btn line sm">実績をくわしく見る<span class="arw"></span></a></div>
-  <div class="works">{works_cards()}</div>
+<section class="s2 warm"><div class="wrap">
+  {ttl('運用開始までの<span class="ul">流れ</span>', "Flow")}
+  <ol class="steps2 rv">{flow_steps()}</ol>
 </div></section>
 
-<section class="sec warm"><div class="wrap msg">
-  <figure class="ph mask"><img src="assets/ceo.jpg" alt="代表 田中 勇士">
-    <figcaption><small>代表</small><b>田中 勇士</b><span>YUSHI TANAKA</span></figcaption></figure>
-  <div class="rv d2">
-    <div class="ttl" style="margin-bottom:28px"><div class="eyebrow">MESSAGE</div></div>
-    <blockquote>太陽のように<br><span class="ul">御社の発信を照らす</span></blockquote>
-    <div class="txt">
-      <p>社名のNIKAには、太陽のように周りを明るく照らし、関わる人を笑顔にする存在でありたいという想いを込めました。</p>
-      <p>良いものを持っているのに、知られていない。そんな会社の魅力を、SNSでまっすぐ届ける。それが私たちの仕事です。</p>
-    </div>
-    <a href="company.html" class="btn line" style="margin-top:40px">会社案内を見る<span class="arw"></span></a>
-  </div>
-</div></section>
-
-<section class="sec"><div class="wrap">
-  <div class="ttl rv"><div class="eyebrow">FLOW</div><h2>ご相談から<span class="ul">投稿まで</span></h2></div>
-  <div class="flow">{flow_steps()}</div>
+<section class="s2"><div class="wrap">
+  {ttl('よくある<span class="ul">ご質問</span>', "Q&amp;A")}
+  <div class="faq f2 rv">{faq_items()}</div>
 </div></section>
 {CTA}
 </main>""" + FOOTER
 
 
-def works_cards():
-    return """
-    <article class="work rv"><div class="vis v1"><span class="chip">YOUTUBE</span>
-      <div class="big"><small>YouTube経由の累計売上</small>3,000<em>万円</em></div></div>
-      <div class="body"><div class="cat">BtoB｜広告運用ジャンル</div>
-        <h3>集客チャンネルで<br>累計売上3,000万円</h3>
-        <ul><li>動画本数<b>50<em>本</em></b></li><li>YouTube経由の累計売上<b>3,000<em>万円</em></b></li></ul></div></article>
-    <article class="work rv d1"><div class="vis v2"><span class="chip">YOUTUBE</span>
-      <div class="big"><small>横動画の再生数</small>34<em>万回</em></div></div>
-      <div class="body"><div class="cat">医療クリニック</div>
-        <h3>横動画が34万回再生<br>集患とブランディングに好影響</h3>
-        <ul><li>横動画の再生数<b>34<em>万回</em></b></li></ul></div></article>
-    <article class="work rv d2"><div class="vis v3"><span class="chip">TIKTOK</span>
-      <div class="big"><small>1本の動画の再生数</small>436<em>万回</em></div></div>
-      <div class="body"><div class="cat">美容系TikTok</div>
-        <h3>フォロワー4.7万人<br>1本で436万回再生を記録</h3>
-        <ul><li>フォロワー<b>4.7<em>万人</em></b></li><li>累計いいね<b>13.9<em>万</em></b></li></ul></div></article>"""
-
-
 def flow_steps():
-    steps = [("無料診断", "30分のオンライン面談で、御社とSNSの相性を診断します。"),
-             ("ご提案・ご契約", "目的と予算に合わせて、内容と運用の方針をご提案します。"),
-             ("初期構築", "アカウントの設計と投稿のひな形づくりを行います。"),
-             ("企画・撮影", "毎月の企画と台本はNIKAが作成し、撮影に伺います。"),
-             ("編集・投稿", "編集して投稿。月1回の振り返りで、次の一手を決めます。")]
-    return '<span class="bar"></span>' + "".join(
-        f'<div class="step"><div class="dot">0{i+1}</div><div><h3>{t}</h3><p>{d}</p></div></div>'
-        for i, (t, d) in enumerate(steps))
+    steps = [("無料診断", "オンラインで30分", "soudan"), ("ご提案・ご契約", "内容と方針を決定", "furikaeri"),
+             ("企画・台本", "NIKAがすべて作成", "kikaku"), ("撮影", "御社へ伺います", "satsuei"),
+             ("編集・投稿", "毎月 最大28投稿", "henshu")]
+    return "".join(f'<li>{pic(im, t)}<div><small>STEP {i+1}</small><h3>{t}</h3><p>{d}</p></div></li>'
+                   for i, (t, d, im) in enumerate(steps))
 
 
 # ------------------------------------------------------------------ SERVICE
 def feat(items):
+    # (見出し, 説明) か (見出し, 説明, 絵の名前)
     return '<div class="feat">' + "".join(
-        f'<div class="rv"><i>0{i+1}</i><div><h3>{t}</h3><p>{d}</p></div></div>' for i, (t, d) in enumerate(items)) + "</div>"
+        f'<div class="rv{" im" if len(x) > 2 else ""}">{pic(x[2]) if len(x) > 2 else f"<i>0{i+1}</i>"}<div><h3>{x[0]}</h3><p>{x[1]}</p></div></div>'
+        for i, x in enumerate(items)) + "</div>"
 
 
 def service():
@@ -286,16 +305,16 @@ def service():
                                               ("aio", "AIO・LLMO対策"), ("video", "動画制作・LINE構築"), ("faq", "よくあるご質問")]) + "</div>"
     return head("サービス｜株式会社NIKA", "SNS総合運用（月15万円〜の定額制）、YouTube運用代行、AIO・LLMO対策、動画制作・LINE構築。") + header("service.html") + page_hero(
         "SERVICE", "サービス",
-        "定額のSNS総合運用を中心に、YouTube、AI検索対策、動画制作、LINE構築まで。集客に必要な発信を、ひとつの窓口でまとめて引き受けます。", anchors) + f"""
+        "定額のSNS総合運用を中心に、YouTube、AI検索対策、動画制作、LINE構築まで。集客に必要な発信を、ひとつの窓口でまとめて引き受けます。", anchors, pic("satsuei", "撮影の様子")) + f"""
 <main>
 <section class="sec" id="sns"><div class="wrap svc-block">
   <div class="side rv"><div class="no">01 — SNS TOTAL SUPPORT</div><h2>3つのSNSを<br><span class="ul">定額で丸ごと</span>運用</h2>
-    <p>TikTok・Instagram・YouTubeを、ひとつの定額で運用します。媒体ごとに外注先を分ける必要はありません。企画から撮影、投稿まで、すべてNIKAが担当します。</p></div>
-  {feat([("企画・台本", "毎月の企画と台本は、NIKAが作成します。何を撮ればいいか迷うことはありません。"),
-         ("撮影", "台本に沿って、NIKAが撮影に伺います。撮影費は定額に込みです。"),
-         ("編集", "AIを取り入れた編集で、テンポよく最後まで見られる動画に仕上げます。"),
-         ("投稿・運用", "投稿作業からアカウントの管理まで、まとめて担当します。"),
-         ("月1回の振り返り", "数字を見ながら、次の月の企画を一緒に決めます。")])}
+    <p>TikTok・Instagram・YouTubeを、ひとつの定額で運用します。企画から撮影、投稿まで、すべてNIKAが担当します。</p><div class="sns3"><img src="assets/pic/logo-youtube.png" alt="YouTube"><img src="assets/pic/logo-tiktok.png" alt="TikTok"><img src="assets/pic/logo-instagram.png" alt="Instagram"></div><div class="shot">{movie("m3", "YouTube横動画の実例")}</div></div>
+  {feat([("企画・台本", "毎月の企画と台本は、NIKAが作成します。何を撮ればいいか迷うことはありません。", "kikaku"),
+         ("撮影", "台本に沿って、NIKAが撮影に伺います。撮影費は定額に込みです。", "satsuei"),
+         ("編集", "AIを取り入れた編集で、テンポよく最後まで見られる動画に仕上げます。", "henshu"),
+         ("投稿・運用", "投稿作業からアカウントの管理まで、まとめて担当します。", "toiawase"),
+         ("月1回の振り返り", "数字を見ながら、次の月の企画を一緒に決めます。", "furikaeri")])}
 </div></section>
 
 <section class="sec warm" id="price"><div class="wrap">
@@ -330,33 +349,33 @@ def service():
 <section class="sec" id="youtube"><div class="wrap svc-block">
   <div class="side rv"><div class="no">02 — YOUTUBE PRODUCE</div><h2>売上につながる<br>YouTubeを<span class="ul">本格的に</span></h2>
     <p>チャンネルの設計から、企画・撮影・編集・分析まで一貫して担当します。BtoBの集客チャンネルでは、動画50本でYouTube経由の累計売上3,000万円につながりました。</p>
-    <p style="margin-top:16px;font-weight:700;color:var(--ink)">料金：内容に合わせてお見積りします</p></div>
-  {feat([("チャンネル設計", "誰に何を届けるかを決め、勝てるテーマを選びます。"),
-         ("企画・台本", "見込み客の悩みと検索のされ方から、見られる企画をつくります。"),
-         ("撮影・編集", "撮影に伺い、最後まで見られる動画に仕上げます。"),
-         ("分析・改善", "再生数や視聴維持率を見て、毎月の企画を改善します。")])}
+    <p style="margin-top:16px;font-weight:700;color:var(--ink)">料金：内容に合わせてお見積りします</p>{pic("ch-clinic", "支援したYouTubeチャンネル")}</div>
+  {feat([("チャンネル設計", "誰に何を届けるかを決め、勝てるテーマを選びます。", "kensaku"),
+         ("企画・台本", "見込み客の悩みと検索のされ方から、見られる企画をつくります。", "kikaku"),
+         ("撮影・編集", "撮影に伺い、最後まで見られる動画に仕上げます。", "satsuei"),
+         ("分析・改善", "再生数や視聴維持率を見て、毎月の企画を改善します。", "furikaeri")])}
 </div></section>
 
 <section class="sec warm" id="aio"><div class="wrap svc-block">
   <div class="side rv"><div class="no">03 — AIO / LLMO</div><h2>AIに聞かれたとき<br><span class="ul">御社が答え</span>になる</h2>
     <p>「おすすめの〇〇は？」とAIに聞く人が増えています。ChatGPTやGoogleのAI検索で御社の名前が紹介されるよう、ネット上の情報を整えます。</p>
-    <p style="margin-top:16px;font-weight:700;color:var(--ink)">料金：SNS総合運用のオプションとして月1万円（税抜）</p></div>
-  {feat([("AI検索対策", "AIが御社を正しく理解し、紹介しやすい情報に整えます。"),
-         ("Googleマップの投稿", "月2回、Googleマップに最新の情報を投稿します。"),
-         ("口コミ返信・よくある質問の更新", "口コミへの返信と、よくある質問の更新を続けます。")])}
+    <p style="margin-top:16px;font-weight:700;color:var(--ink)">料金：SNS総合運用のオプションとして月1万円（税抜）</p><div class="vis2 chat big"><p class="q">おすすめの会社を教えて</p><p class="a"><img src="assets/mark.png" alt="">御社の名前を<b>AIが紹介</b></p></div></div>
+  {feat([("AI検索対策", "AIが御社を正しく理解し、紹介しやすい情報に整えます。", "kensaku"),
+         ("Googleマップの投稿", "月2回、Googleマップに最新の情報を投稿します。", "kikaku"),
+         ("口コミ返信・よくある質問の更新", "口コミへの返信と、よくある質問の更新を続けます。", "furikaeri")])}
 </div></section>
 
 <section class="sec" id="video"><div class="wrap svc-block">
   <div class="side rv"><div class="no">04 — VIDEO &amp; LINE</div><h2>集めたお客様を<br><span class="ul">問い合わせ</span>につなげる</h2>
-    <p>広告動画や採用動画の制作、LINE公式アカウントの構築まで。SNSで生まれた興味を、問い合わせや応募につなげる仕組みをつくります。</p></div>
-  {feat([("広告動画の制作", "SNS広告で使う縦型動画を制作します。料金はお見積りです。"),
-         ("採用動画の制作", "会社の雰囲気と働く人の声が伝わる採用動画を制作します。料金はお見積りです。"),
-         ("LINE公式アカウントの構築", "アカウントの構築から配信の運用まで。初期10万円＋運用 月1万円（税抜）。")])}
+    <p>広告動画や採用動画の制作、LINE公式アカウントの構築まで。SNSで生まれた興味を、問い合わせや応募につなげる仕組みをつくります。</p>{pic("toiawase", "問い合わせが届いた様子")}</div>
+  {feat([("広告動画の制作", "SNS広告で使う動画を制作します。料金はお見積りです。", "henshu"),
+         ("採用動画の制作", "会社の雰囲気と働く人の声が伝わる採用動画を制作します。料金はお見積りです。", "satsuei"),
+         ("LINE公式アカウントの構築", "アカウントの構築から配信の運用まで。初期10万円＋運用 月1万円（税抜）。", "soudan")])}
 </div></section>
 
 <section class="sec warm" id="faq"><div class="wrap">
   <div class="ttl center rv"><div class="eyebrow">FAQ</div><h2><span class="ul">よくあるご質問</span></h2></div>
-  <div class="faq rv">{faq_items()}</div>
+  <div class="faq f2 rv">{faq_items()}</div>
 </div></section>
 {CTA}
 </main>""" + FOOTER
@@ -372,38 +391,30 @@ def faq_items():
 
 # ------------------------------------------------------------------ WORKS
 def works():
-    def kp(items):
-        return '<div class="kpis">' + "".join(f"<div><small>{k}</small><b>{v}</b></div>" for k, v in items) + "</div>"
-    yt = lambda inner: f'<div class="yt-wide real">{inner}</div>'
-    tt = '<div class="phone"><div class="scr tt"><div class="glow"></div><div class="play"></div><div class="side"><i></i><i></i><i></i></div><div class="cap"><b>@beauty</b><span></span><span></span></div></div></div>'
+    def st(items):
+        return '<div class="st3">' + "".join(f"<div><small>{k}</small><b>{v}</b></div>" for k, v in items) + "</div>"
     return head("実績｜株式会社NIKA", "BtoB集客チャンネルでYouTube経由の累計売上3,000万円、医療クリニックの横動画34万回再生、美容系TikTok 1本436万回再生。") + header("works.html") + page_hero(
-        "WORKS", "実績", "業種も媒体もさまざまな企業様のSNS・YouTubeを支援してきました。その一部をご紹介します。") + f"""
-<main><div class="wrap">
-  <article class="case">
-    <div class="case-vis rv" style="background:linear-gradient(140deg,#1d1816,#3b2b24)">{yt('<img src="assets/movie/ad1.jpg" alt="Web広告会社様のYouTube横動画のサムネイル">')}
-      <div class="kpi"><small>YouTube経由の累計売上</small><b>3,000<em>万円</em></b></div></div>
-    <div class="case-body rv d2"><div class="no">CASE 01</div><span class="cat">BtoB｜広告運用ジャンル</span>
-      <h2>BtoB向け集客チャンネルで<br><span class="ul">累計売上3,000万円</span></h2>
-      <p>広告運用ジャンルのBtoB企業様の集客用YouTubeチャンネルを担当。動画50本で、YouTube経由の累計売上は3,000万円に達しました。</p>
-      {kp([("動画本数", '50<em>本</em>'), ("YouTube経由の<br>累計売上", '3,000<em>万円</em>'), ("媒体", '<span style="font-size:22px">YouTube</span>')])}</div>
+        "WORKS", "実績", "業種も媒体もさまざまな企業様のSNS・YouTubeを支援してきました。その一部をご紹介します。", "", movie("hero", "YouTube横動画の実例")) + f"""
+<main>
+<section class="s2"><div class="wrap">
+  <article class="case2 w rv">
+    <div class="pics"><div class="pcs">{pic("ch-ad", "Web広告会社様のYouTubeチャンネル")}</div><div class="mini two"><img src="assets/movie/ad1.jpg" alt="YouTubeサムネイル"><img src="assets/movie/ad2.jpg" alt="YouTubeサムネイル"></div></div>
+    <div class="info"><span class="cat">BtoB｜Web広告会社様</span><h3>YouTube経由の売上<br>累計<b>3,000万円</b></h3><p>集客用チャンネルの企画から<br>運用までを担当</p>
+      {st([("動画本数", '50<em>本</em>'), ("媒体", "YouTube")])}</div>
   </article>
-  <article class="case">
-    <div class="case-vis rv" style="background:linear-gradient(140deg,#fff3ec,#ffd2bd)">{yt(movie("hero", "医療クリニック様のYouTube横動画"))}
-      <div class="kpi"><small>横動画の再生数</small><b>34<em>万回</em></b></div></div>
-    <div class="case-body rv d2"><div class="no">CASE 02</div><span class="cat">医療クリニック</span>
-      <h2>横動画が<span class="ul">34万回再生</span><br>集患とブランディングに好影響</h2>
-      <p>医療クリニック様のYouTubeを担当。横動画で34万回再生を記録し、集患とブランディングの両面に良い影響を与えています。</p>
-      {kp([("横動画の再生数", '34<em>万回</em>'), ("媒体", '<span style="font-size:22px">YouTube</span>'), ("成果", '<span style="font-size:18px;line-height:1.5;display:block">集患・<br>ブランディング</span>')])}</div>
+  <article class="case2 w flip rv">
+    <div class="pics"><div class="pcs">{pic("ch-clinic", "医療クリニック様のYouTubeチャンネル")}</div><div class="mini">{pic("th1", "YouTubeサムネイル")}{pic("th2", "YouTubeサムネイル")}{pic("th3", "YouTubeサムネイル")}</div></div>
+    <div class="info"><span class="cat">医療クリニック様</span><h3>1本の横動画が<br><b>34万回</b>再生</h3><p>集患とブランディングの<br>両面に好影響</p>
+      {st([("登録者（1年で）", '2,000<em>人突破</em>'), ("媒体", "YouTube")])}</div>
   </article>
-  <article class="case" style="border-bottom:0">
-    <div class="case-vis rv" style="background:linear-gradient(140deg,#ff8a63,#ff4a3d)">{tt}
-      <div class="kpi"><small>1本の動画の再生数</small><b>436<em>万回</em></b></div></div>
-    <div class="case-body rv d2"><div class="no">CASE 03</div><span class="cat">美容系TikTok</span>
-      <h2>フォロワー4.7万人<br>1本で<span class="ul">436万回再生</span>を記録</h2>
-      <p>美容系アカウントのTikTok運用を担当。フォロワー4.7万人、累計いいね13.9万。1本の動画で436万回再生を記録しました。</p>
-      {kp([("フォロワー", '4.7<em>万人</em>'), ("累計いいね", '13.9<em>万</em>'), ("1本の最高再生数", '436<em>万回</em>')])}</div>
+  <article class="case2 w rv">
+    <div class="pics"><div class="tkv"><img src="assets/pic/logo-tiktok.png" alt="TikTok"><small>1本の動画の再生数</small><b>436<em>万回</em></b></div></div>
+    <div class="info"><span class="cat">美容系TikTok</span><h3>フォロワー<br><b>4.7万人</b></h3><p>美容系アカウントの<br>TikTok運用を担当</p>
+      {st([("累計いいね", '13.9<em>万</em>'), ("媒体", "TikTok")])}</div>
   </article>
-</div>
+</div></section>
+{reel()}
+<div class="gap"></div>
 {CTA}
 </main>""" + FOOTER
 
@@ -412,7 +423,7 @@ def works():
 def company():
     anchors = '<div class="anchor-nav fade-in"><a href="#message">代表メッセージ</a><a href="#origin">社名の由来</a><a href="#values">大切にしていること</a><a href="#outline">会社概要</a></div>'
     return head("会社案内｜株式会社NIKA", "株式会社NIKAの代表メッセージ、社名の由来、会社概要。") + header("company.html") + page_hero(
-        "COMPANY", "会社案内", "良いものを持つ会社が、正しく選ばれる世の中へ。NIKAの想いと、会社の概要をご紹介します。", anchors) + """
+        "COMPANY", "会社案内", "良いものを持つ会社が、正しく選ばれる世の中へ。NIKAの想いと、会社の概要をご紹介します。", anchors, pic("kikaku", "企画会議の様子")) + """
 <main>
 <section class="sec" id="message"><div class="wrap ceo">
   <figure class="ph mask"><img src="assets/ceo.jpg" alt="代表 田中 勇士"></figure>
@@ -443,9 +454,9 @@ def company():
 <section class="sec" id="values"><div class="wrap">
   <div class="ttl rv"><div class="eyebrow">VALUES</div><h2><span class="ul">大切にしていること</span></h2></div>
   <div class="values">
-    <div class="value rv"><div class="en-t grad">HONEST</div><h3>正直に伝える</h3><p>相性が合わない場合も、できないことも、最初に正直にお伝えします。</p></div>
-    <div class="value rv d1"><div class="en-t grad">DIRECT</div><h3>直接向き合う</h3><p>代表が自ら担当し、御社の声を直接聞いて、すぐに形にします。</p></div>
-    <div class="value rv d2"><div class="en-t grad">SMART</div><h3>賢く続ける</h3><p>AIを取り入れた制作で、少ない予算でも長く続けられる発信をつくります。</p></div>
+    <div class="value rv"><img src="assets/pic/soudan.jpg" alt="" loading="lazy"><div class="en-t grad">HONEST</div><h3>正直に伝える</h3><p>相性が合わない場合も、できないことも、最初に正直にお伝えします。</p></div>
+    <div class="value rv d1"><img src="assets/pic/tanaka.jpg" alt="" loading="lazy"><div class="en-t grad">DIRECT</div><h3>直接向き合う</h3><p>代表が自ら担当し、御社の声を直接聞いて、すぐに形にします。</p></div>
+    <div class="value rv d2"><img src="assets/pic/henshu.jpg" alt="" loading="lazy"><div class="en-t grad">SMART</div><h3>賢く続ける</h3><p>AIを取り入れた制作で、少ない予算でも長く続けられる発信をつくります。</p></div>
   </div>
 </div></section>
 
@@ -466,7 +477,7 @@ def contact():
     svcs = ["SNS総合運用", "YouTube運用代行", "AIO・LLMO対策", "動画制作・LINE構築", "まだ決まっていない"]
     checks = "".join(f'<label><input type="checkbox" name="service" value="{s}">{s}</label>' for s in svcs)
     return head("お問い合わせ｜株式会社NIKA", "30分の無料診断のお申し込み・お問い合わせはこちらから。") + header("contact.html") + page_hero(
-        "CONTACT", "お問い合わせ", "30分の無料診断のお申し込み、サービスについてのご質問は、こちらのフォームからお送りください。") + f"""
+        "CONTACT", "お問い合わせ", "30分の無料診断のお申し込み、サービスについてのご質問は、こちらのフォームからお送りください。", "", pic("soudan", "オンライン相談の様子")) + f"""
 <main>
 <section class="sec warm"><div class="wrap ct">
   <div class="side rv">
