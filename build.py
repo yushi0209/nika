@@ -27,7 +27,7 @@ def head(title, desc):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=1224r">
+<link rel="stylesheet" href="assets/style.css?v=1224u">
 </head>
 <body>"""
 
@@ -82,7 +82,7 @@ FOOTER = """
     <p class="copy">© NIKA Inc. All Rights Reserved.</p>
   </div>
 </footer>
-<script src="assets/main.js?v=1224r"></script>
+<script src="assets/main.js?v=1224u"></script>
 </body>
 </html>
 """
@@ -132,7 +132,7 @@ def screens():
         <div class="shot">{movie("v1", "Web広告会社様のYouTube横動画")}</div>
         <div class="shot">{movie("m4", "医療クリニック様のYouTube横動画")}</div>
       </div>
-      <div class="laurels">{laurel("制作を担当", "20", "社以上")}{laurel("横動画1本で", "34", "万回再生")}{laurel("YouTube経由の売上", "4,000", "万円")}</div>
+      <ul class="proof"><li><span>制作を担当</span><p><b>20</b>社以上</p></li><li><span>横動画1本で</span><p><b>34</b>万回再生</p></li><li><span>YouTube経由の売上</span><p><b>4,000</b>万円</p></li></ul>
     </div>"""
 
 
@@ -176,7 +176,7 @@ def reel():
 
 def index():
     return head("株式会社NIKA｜定額制のSNS総合支援",
-                "株式会社NIKAは、TikTok・Instagram・YouTubeの運用を月15万円からの定額でまるごと引き受けます。企画・台本・撮影・編集・投稿まですべて込み。") + header("index.html") + f"""
+                "株式会社NIKAは、TikTok・Instagram・YouTubeの運用を定額でまるごと引き受けます。初月は5万円のお試しから、2ヶ月目以降は撮影まで込みで月15万円から。") + header("index.html") + f"""
 <main>
 <section class="hero">
   <div class="wrap">
@@ -185,9 +185,9 @@ def index():
       <h1><span class="row"><span>SNSを<span class="ul grad-t">定額</span>で</span></span><span class="row"><span><span class="ul">丸ごと</span>任せる</span></span></h1>
       <p class="lead fade-in" style="animation-delay:.5s">TikTok・Instagram・YouTubeの<br class="sp">企画から投稿まで<br>すべてNIKAが引き受けます</p>
       <div class="price fade-in" style="animation-delay:.65s">
-        <div class="k">月額<br>（税抜）</div>
-        <div class="v en">15<small>万円〜</small></div>
-        <div class="incl">撮影費も込み<br>毎月変わらない定額制</div>
+        <div class="k">初月お試し<br>（税抜）</div>
+        <div class="v en">5<small>万円</small></div>
+        <div class="incl">2ヶ月目からは撮影も込みで<br>月15万円〜の定額制</div>
       </div>
       <div class="ctas fade-in" style="animation-delay:.8s">
         <div class="cta-box"><span class="cta-note">事前準備なし・30分</span>
@@ -257,8 +257,8 @@ def index():
   <div class="cmp rv"><table>
     <thead><tr><th></th><th class="me"><img src="assets/mark-white.png" alt="">NIKA</th><th>一般的な相場</th></tr></thead>
     <tbody>
-      <tr><th>月額</th><td class="me"><small>3つのSNSをまとめて</small>月<b>15</b>万円〜</td><td><small>YouTubeだけで</small>月20万〜60万円<small class="m">Instagramだけで</small>月20万〜30万円</td></tr>
-      <tr><th>最低契約期間</th><td class="me"><b>3</b>ヶ月</td><td>6ヶ月〜1年の<br class="sp">場合あり</td></tr>
+      <tr><th>月額</th><td class="me"><small>3つのSNSをまとめて</small>月<b>15</b>万円〜<span class="tri">初月は5万円</span></td><td><small>YouTubeだけで</small>月20万〜60万円<small class="m">Instagramだけで</small>月20万〜30万円</td></tr>
+      <tr><th>最低契約期間</th><td class="me"><b class="jp">なし</b></td><td>6ヶ月〜1年の<br class="sp">場合あり</td></tr>
     </tbody></table>
     <p>※NIKAは税抜。交通費と初期構築費は別途。相場は公開情報をもとにした目安です（2026年12月 当社調べ）</p></div>
 </div></section>
@@ -300,7 +300,7 @@ def service():
     anchors = '<div class="anchor-nav fade-in">' + "".join(
         f'<a href="#{a}">{t}</a>' for a, t in [("sns", "SNS総合運用"), ("price", "料金"), ("youtube", "YouTube運用代行"),
                                               ("aio", "AIO・LLMO対策"), ("video", "動画制作・LINE構築"), ("flow", "運用開始までの流れ")]) + "</div>"
-    return head("サービス｜株式会社NIKA", "SNS総合運用（月15万円〜の定額制）、YouTube運用代行、AIO・LLMO対策、動画制作・LINE構築。") + header("service.html") + page_hero(
+    return head("サービス｜株式会社NIKA", "SNS総合運用（初月お試し5万円・2ヶ月目以降は月15万円〜の定額制）、YouTube運用代行、AIO・LLMO対策、動画制作・LINE構築。") + header("service.html") + page_hero(
         "SERVICE", "サービス",
         "定額のSNS総合運用を中心に、YouTube、AI検索対策、動画制作、LINE構築まで。集客に必要な発信を、ひとつの窓口でまとめて引き受けます。", anchors, pic("satsuei", "撮影の様子")) + f"""
 <main>
@@ -315,12 +315,18 @@ def service():
 </div></section>
 
 <section class="sec warm" id="price"><div class="wrap">
-  <div class="ttl center rv"><div class="eyebrow">PRICE</div><h2>月15万円から<br class="sp"><span class="ul">撮影まで定額</span></h2></div>
+  <div class="ttl center rv"><div class="eyebrow">PRICE</div><h2>初月<span class="ul">5万円</span>から<br class="sp">はじめられます</h2></div>
+  <div class="trial rv">
+    <div class="l"><span>初月お試しプラン</span><p><b>5</b>万円<small>（税抜）</small></p></div>
+    <ul><li>ショート動画<b>8本</b>の編集</li><li>3つのSNSに合計<b>24投稿</b></li><li>お手持ちの動画でスタート</li></ul>
+    <p class="n"><span>※1社1回限り。</span><span>1ヶ月だけのご利用もOK。</span><span>初期構築費は継続時のみ</span></p>
+  </div>
+  <div class="next rv">2ヶ月目からは撮影までおまかせ</div>
   <div class="price1">
     <div class="plan rec rv"><div class="name">SNS TOTAL SUPPORT</div><div class="jp">SNS総合運用</div>
       <div class="pr"><small>月額</small><b>15</b><em>万円〜</em><span>（税抜）</span></div>
       <div class="total"><span>毎月の投稿</span><b><em>最大</em> 28<em>投稿</em></b></div>
-      <ul><li>撮影費<b>込み</b></li><li>企画・台本・編集・投稿<b>込み</b></li><li>交通費<b>別途</b></li><li>初期構築費（ご契約時のみ）<b>別途</b></li></ul></div>
+      <ul><li>撮影費<b>込み</b></li><li>企画・台本・編集・投稿<b>込み</b></li><li>交通費<b>別途</b></li><li>初期構築費（継続時に1回のみ）<b>別途</b></li></ul></div>
     <div class="card rv d1"><div class="lbl">POSTS</div><h3>横動画4本を<br>3つのSNSに広げます</h3>
       <div class="spread"><div>横動画<b>4<em>本</em></b></div><i></i><div>切り抜き<b>8<em>本</em></b></div></div>
       <table class="mix"><tbody>
@@ -336,7 +342,7 @@ def service():
   </div>
   <h3 class="subh rv">ご契約条件</h3>
   <dl class="terms rv">
-    <div><dt>契約期間</dt><dd>最低3ヶ月。その後は1ヶ月ごとの自動更新です。</dd></div>
+    <div><dt>契約期間</dt><dd>最低契約期間はなし。1ヶ月ごとの自動更新です。</dd></div>
     <div><dt>解約</dt><dd>解約したい月の前月5日までにお申し出ください。</dd></div>
     <div><dt>お支払い</dt><dd>制作の有無にかかわらず、毎月定額です。</dd></div>
   </dl>
@@ -378,7 +384,7 @@ def service():
 
 
 def faq_items():
-    qa = [("解約はできますか？", "最低3ヶ月のあとは、1ヶ月ごとに解約できます。解約したい月の前月5日までにお申し出ください。"),
+    qa = [("解約はできますか？", "はい。最低契約期間はなく、1ヶ月ごとに解約できます。解約したい月の前月5日までにお申し出ください。"),
           ("どんな業種でも相談できますか？", "はい。医療・広告・美容など、業種を問わず支援しています。"),
           ("SNSの知識がなくても大丈夫ですか？", "大丈夫です。お願いするのは、動画への出演と内容の確認だけです。")]
     return "".join(f'<details><summary><span class="q">Q</span>{q}<span class="pm"></span></summary><div class="a">{a}</div></details>' for q, a in qa)

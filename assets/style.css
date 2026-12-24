@@ -885,3 +885,35 @@ section{position:relative}
 .pain .chev{margin:34px 0 18px}
 @media (max-width:860px){.s2{padding:56px 0}.reel-sec{padding:56px 0 60px}.s2:has(+.dx-sec){padding-bottom:8px}.s2.full:has(+.dx-sec){padding-bottom:56px}.cmp td.me small{font-size:10px;letter-spacing:-.04em;white-space:nowrap}}
 @media (max-width:860px){.dx.a .ph img{object-position:50% 0}}
+
+/* 初月お試し（12/24：資料と料金を統一） */
+.hero .price .k{white-space:nowrap}
+.cmp .tri{display:block;width:max-content;max-width:100%;margin:8px auto 0;padding:3px 12px;border-radius:99px;background:var(--o2);color:#fff;font-size:13px;font-weight:700;line-height:1.6}
+.cmp td.me b.jp{font-family:var(--jp)}
+.trial{max-width:1000px;margin:0 auto;background:#fff;border:3px solid var(--o2);border-radius:20px;padding:36px 40px 24px;display:grid;grid-template-columns:1fr 1fr;gap:20px 40px;align-items:center}
+.trial .l{text-align:center}
+.trial .l span{display:inline-block;background:var(--o2);color:#fff;font-weight:700;font-size:17px;line-height:1.5;padding:6px 22px;border-radius:99px}
+.trial .l p{font-size:30px;font-weight:800;line-height:1;margin-top:18px;color:var(--ink)}
+.trial .l b{font-family:var(--en);font-size:104px;font-weight:800;color:var(--o2);line-height:.9;margin-right:4px}
+.trial .l small{font-size:15px;color:var(--mute)}
+.trial ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.trial li{background:#fff1ea;border-radius:10px;padding:13px 16px;text-align:center;font-weight:700;font-size:17px;line-height:1.5}
+.trial li b{color:var(--o2);font-size:1.2em}
+.trial .n{grid-column:1/-1;text-align:center;font-size:14px;line-height:1.7;color:var(--mute);margin:0}
+.next{position:relative;text-align:center;font-weight:800;font-size:22px;line-height:1.5;margin:26px 0 24px;padding-top:26px}
+.next:before{content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);border:15px solid transparent;border-top-color:var(--o2);border-bottom:0}
+@media (max-width:860px){.trial{grid-template-columns:1fr;padding:28px 18px 20px}.trial .l b{font-size:88px}.trial li{font-size:16px}.next{font-size:19px}}
+
+/* 実績3つ（12/24：月桂樹は文字とかぶって窮屈→白い枠に） */
+.trial .n span{display:inline-block}
+.proof{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.proof li{background:#fff;border-radius:14px;box-shadow:0 10px 26px rgba(190,70,40,.12);padding:16px 8px 15px;text-align:center}
+.proof span{display:block;font-size:14px;font-weight:700;line-height:1.4;color:var(--ink);white-space:nowrap}
+.proof p{margin:9px 0 0;font-size:15px;font-weight:700;line-height:1;color:var(--ink);white-space:nowrap}
+.proof b{font-family:var(--en);font-size:37px;font-weight:800;line-height:1;color:var(--o2);margin-right:4px;letter-spacing:-.01em}
+@media (max-width:1240px){.proof{gap:10px}.proof li{padding:14px 4px 13px}.proof span{font-size:12px}.proof p{font-size:12px}.proof b{font-size:28px;margin-right:2px}}
+@media (min-width:601px) and (max-width:860px){.proof span{font-size:15px}.proof p{font-size:15px}.proof b{font-size:38px}}
+@media (max-width:600px){.proof{grid-template-columns:minmax(0,1fr);gap:0;background:#fff;border-radius:16px;box-shadow:0 10px 26px rgba(190,70,40,.12);padding:4px 20px}
+.proof li{background:none;box-shadow:none;border-radius:0;padding:14px 0;display:flex;align-items:center;justify-content:space-between}.proof li+li{border-top:1px solid var(--line)}
+.proof span{font-size:14px}.proof p{margin:0;font-size:13px}.proof b{font-size:29px;margin-right:3px}
+.cmp .tri{font-size:11px;padding:3px 8px;white-space:nowrap}}
