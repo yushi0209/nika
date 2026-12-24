@@ -981,3 +981,23 @@ section{position:relative}
 #price .fee .sum{font-size:24px}#price .fee .sum b{font-size:62px}#price .fee .top small,#price .trial .l small{font-size:14px}#price .fee dd{font-size:17px}#price .opt h4{font-size:21px}#price .opt p,#price .terms dt,#price .terms dd{font-size:16px}}
 .fee dd span{display:inline-block}
 #price .opt{text-align:center}#price .opt .p{white-space:nowrap}#price .opt .p em{margin:0 3px}@media (max-width:760px){#price .opt .p{font-size:38px}#price .opt .p em{font-size:17px}}
+
+/* 4つの強み（アプローチ資料と同じ内容） */
+.st4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.st4 article{position:relative;background:#fff;border:3px solid var(--o1);border-radius:18px;overflow:hidden;padding:68px 20px 20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px;align-items:center}
+.st4 .no{position:absolute;left:0;top:0;background:var(--grad);color:#fff;font-weight:900;font-size:22px;line-height:1;padding:14px 24px;border-radius:0 0 14px 0}
+.st4 .im{aspect-ratio:1/.9;border-radius:10px;overflow:hidden}
+.st4 .im>img{width:100%;height:100%;object-fit:cover;display:block}
+.st4 .lg{background:#fff1ea;display:grid;grid-template-columns:repeat(2,38%);gap:10px;place-content:center}
+.st4 .lg span{aspect-ratio:1;background:#fff;border-radius:14px;display:grid;place-items:center}
+.st4 .lg span:first-child{grid-column:1/3;justify-self:center;width:calc(50% - 5px)}
+.st4 .lg img{width:68%;height:68%;object-fit:contain}
+.st4 .mv{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:center;border-radius:0}
+.st4 .mv>img{height:auto;aspect-ratio:16/9;border-radius:6px}
+.st4 .mv>img:first-child{grid-column:1/3}
+.st4 h3{font-size:30px;font-weight:900;line-height:1.5;text-align:center;white-space:nowrap}
+.st4 h3 b{color:var(--o2)}
+.st4 h3 small{display:block;font-size:20px;font-weight:700;line-height:1.5;color:var(--ink2);margin-bottom:10px}
+@media (max-width:1180px){.st4 h3{font-size:24px}.st4 h3 small{font-size:17px}}
+@media (max-width:960px){.st4{grid-template-columns:minmax(0,1fr);gap:20px}.st4 h3{font-size:32px}.st4 h3 small{font-size:22px}}
+@media (max-width:760px){.st4 article{grid-template-columns:minmax(0,1fr);padding:62px 16px 22px;gap:18px}.st4 .im{aspect-ratio:16/9}.st4 .mv{aspect-ratio:auto}.st4 .lg{grid-template-columns:repeat(3,26%)}.st4 .lg span:first-child{grid-column:auto;width:auto}.st4 h3{font-size:28px}.st4 h3 small{font-size:19px}}
