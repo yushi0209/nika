@@ -27,7 +27,7 @@ def head(title, desc):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=1224q">
+<link rel="stylesheet" href="assets/style.css?v=1224r">
 </head>
 <body>"""
 
@@ -82,7 +82,7 @@ FOOTER = """
     <p class="copy">© NIKA Inc. All Rights Reserved.</p>
   </div>
 </footer>
-<script src="assets/main.js?v=1224q"></script>
+<script src="assets/main.js?v=1224r"></script>
 </body>
 </html>
 """
@@ -166,7 +166,7 @@ def reel():
     thumbs = ["th1", "th3", "ad", "th2", "th5", "ad2", "th4"]
     row = "".join(f"<li>{x}</li>" for x in items)
     row2 = "".join("<li>" + ('<img src="assets/movie/ad1.jpg" alt="YouTubeサムネイル">' if x == "ad" else
-                             '<img src="assets/movie/ad2.jpg" alt="YouTubeサムネイル">' if x == "ad2" else pic(x, "YouTubeサムネイル")) + "</li>" for x in thumbs)
+                             '<img src="assets/movie/ad3.jpg" alt="YouTubeサムネイル">' if x == "ad2" else pic(x, "YouTubeサムネイル")) + "</li>" for x in thumbs)
     return f"""<section class="reel-sec">
   {ttl('実際に<span class="ul">制作した動画</span>', "Movies")}
   <div class="reel"><ul>{row}</ul><ul aria-hidden="true">{row}</ul></div>
@@ -393,7 +393,7 @@ def works():
 <main>
 <section class="s2"><div class="wrap">
   <article class="case2 w rv">
-    <div class="pics"><div class="pcs">{pic("ch-ad", "Web広告会社様のYouTubeチャンネル")}</div><div class="mini two"><img src="assets/movie/ad1.jpg" alt="YouTubeサムネイル"><img src="assets/movie/ad2.jpg" alt="YouTubeサムネイル"></div></div>
+    <div class="pics"><div class="pcs">{pic("ch-ad", "Web広告会社様のYouTubeチャンネル")}</div><div class="mini two"><img src="assets/movie/ad1.jpg" alt="YouTubeサムネイル"><img src="assets/movie/ad3.jpg" alt="YouTubeサムネイル"></div></div>
     <div class="info"><span class="cat">BtoB｜Web広告会社様</span><h3>YouTube経由の売上<br>累計<b>4,000万円</b></h3><p>集客用チャンネルの企画から<br>運用までを担当</p>
       {st([("動画本数", '50<em>本</em>'), ("媒体", "YouTube")])}</div>
   </article>
