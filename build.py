@@ -27,7 +27,7 @@ def head(title, desc):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=1224lv">
+<link rel="stylesheet" href="assets/style.css?v=1224tu">
 </head>
 <body>"""
 
@@ -82,7 +82,7 @@ FOOTER = """
     <p class="copy">© NIKA Inc. All Rights Reserved.</p>
   </div>
 </footer>
-<script src="assets/main.js?v=1224lv"></script>
+<script src="assets/main.js?v=1224tu"></script>
 </body>
 </html>
 """
@@ -161,10 +161,10 @@ def cases(full=False):
     # 実績3つを横並び。full=True は実績ページ用（サムネイルと数字つき）
     ad = '<img src="assets/movie/ad1.jpg" alt="YouTubeサムネイル"><img src="assets/movie/ad3.jpg" alt="YouTubeサムネイル">'
     cl = pic("th1", "YouTubeサムネイル") + pic("th2", "YouTubeサムネイル")
-    tk = '<div class="tkv"><img src="assets/pic/logo-tiktok.png" alt="TikTok"><small>1本の動画の再生数</small><b>436<em>万回</em></b></div>'
+    tk = pic("ch-tiktok", "美容系インフルエンサー様のTikTokアカウント")
     data = [(pic("ch-ad", "Web広告会社様のYouTubeチャンネル"), ad, "Web広告会社様", "YouTube経由の売上", "4,000万円", "集客用チャンネルの<br>企画から運用までを担当", [("動画本数", "50<em>本</em>"), ("媒体", "YouTube")]),
             (pic("ch-clinic", "医療クリニック様のYouTubeチャンネル"), cl, "医療クリニック様", "横動画1本の再生数", "34万回", "集患とブランディングの<br>両面に好影響", [("登録者（1年で）", "2,000<em>人突破</em>"), ("媒体", "YouTube")]),
-            (tk, "", "美容系TikTok", "フォロワー", "4.7万人", "美容系アカウントの<br>TikTok運用を担当", [("累計いいね", "13.9<em>万</em>"), ("媒体", "TikTok")])]
+            (tk, "", "美容系TikTok", "動画1本の再生数", "436万回", "TikTokの企画から<br>制作までを担当", [("フォロワー", "4.7<em>万人</em>"), ("累計いいね", "141<em>万</em>")])]
     out = ""
     for im, mini, cat, k, v, d, st in data:
         more = ""
