@@ -27,7 +27,7 @@ def head(title, desc):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=1224u">
+<link rel="stylesheet" href="assets/style.css?v=1224x">
 </head>
 <body>"""
 
@@ -82,7 +82,7 @@ FOOTER = """
     <p class="copy">© NIKA Inc. All Rights Reserved.</p>
   </div>
 </footer>
-<script src="assets/main.js?v=1224u"></script>
+<script src="assets/main.js?v=1224x"></script>
 </body>
 </html>
 """
@@ -322,18 +322,22 @@ def service():
     <p class="n"><span>※1社1回限り。</span><span>1ヶ月だけのご利用もOK。</span><span>初期構築費は継続時のみ</span></p>
   </div>
   <div class="next rv">2ヶ月目からは撮影までおまかせ</div>
-  <div class="price1">
-    <div class="plan rec rv"><div class="name">SNS TOTAL SUPPORT</div><div class="jp">SNS総合運用</div>
-      <div class="pr"><small>月額</small><b>15</b><em>万円〜</em><span>（税抜）</span></div>
-      <div class="total"><span>毎月の投稿</span><b><em>最大</em> 28<em>投稿</em></b></div>
-      <ul><li>撮影費<b>込み</b></li><li>企画・台本・編集・投稿<b>込み</b></li><li>交通費<b>別途</b></li><li>初期構築費（継続時に1回のみ）<b>別途</b></li></ul></div>
-    <div class="card rv d1"><div class="lbl">POSTS</div><h3>横動画4本を<br>3つのSNSに広げます</h3>
-      <div class="spread"><div>横動画<b>4<em>本</em></b></div><i></i><div>切り抜き<b>8<em>本</em></b></div></div>
-      <table class="mix"><tbody>
-        <tr><td>YouTube（横動画）</td><td class="hi">4投稿</td></tr>
-        <tr><td>YouTubeショート</td><td class="hi">8投稿</td></tr>
-        <tr><td>TikTok</td><td class="hi">8投稿</td></tr>
-        <tr><td>Instagram</td><td class="hi">8投稿</td></tr></tbody></table></div>
+  <div class="fee rv">
+    <div class="top"><span>毎月の定額料金</span><p>月<b>15</b>万円〜<small>（税抜）</small></p></div>
+    <p class="sel">2つのプランから選べます</p>
+    <div class="two">
+      <div class="pl"><h3>YouTube主軸</h3>
+        <div class="mk"><p>横動画<b>4<em>本</em></b></p><i>＋</i><p>切り抜き<b>8<em>本</em></b></p></div>
+        <p class="cap">SNSごとの投稿数</p>
+        <ul><li><img src="assets/pic/logo-youtube.png" alt="YouTube"><b>12</b></li><li><img src="assets/pic/logo-tiktok.png" alt="TikTok"><b>8</b></li><li><img src="assets/pic/logo-instagram.png" alt="Instagram"><b>8</b></li></ul>
+        <div class="sum">毎月<b>28</b>投稿</div></div>
+      <div class="pl"><h3>Instagram・TikTok</h3>
+        <div class="mk"><p>ショート動画<b>8<em>本</em></b></p></div>
+        <p class="cap">SNSごとの投稿数</p>
+        <ul><li><img src="assets/pic/logo-youtube.png" alt="YouTube"><b>8</b></li><li><img src="assets/pic/logo-tiktok.png" alt="TikTok"><b>8</b></li><li><img src="assets/pic/logo-instagram.png" alt="Instagram"><b>8</b></li></ul>
+        <div class="sum">毎月<b>24</b>投稿</div></div>
+    </div>
+    <dl><div><dt>料金に込み</dt><dd>企画・台本・撮影・編集・投稿</dd></div><div class="ex"><dt>別途</dt><dd>交通費・初期構築費（最初の1回だけ）</dd></div></dl>
   </div>
   <h3 class="subh rv">オプション</h3>
   <div class="opts two">
