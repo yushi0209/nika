@@ -27,7 +27,7 @@ def head(title, desc):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=1224l">
+<link rel="stylesheet" href="assets/style.css?v=1224p">
 </head>
 <body>"""
 
@@ -51,11 +51,13 @@ def header(cur):
 
 CTA = """
 <div class="cta-wrap"><div class="wrap">
-  <div class="cta rv">
-    <img class="mark" src="assets/mark.png" alt="">
-    <div class="eyebrow">CONTACT</div>
-    <h2>まずは30分の<br class="sp">無料診断から</h2>
-    <p>御社とSNSの相性を、30分で診断します。<br>相性が合わない場合も、正直にお伝えします。</p>
+  <div class="cta c3 rv">
+    <h2>無料診断の<br class="sp">お申し込みは<br class="sp">かんたん3ステップ</h2>
+    <ol>
+      <li><small>STEP 1</small><b>フォームを送信</b></li>
+      <li><small>STEP 2</small><b>日程を決める</b></li>
+      <li><small>STEP 3</small><b>オンラインで30分</b></li>
+    </ol>
     <a href="contact.html" class="btn white">無料診断を申し込む<span class="arw"></span></a>
   </div>
 </div></div>"""
@@ -80,7 +82,7 @@ FOOTER = """
     <p class="copy">© NIKA Inc. All Rights Reserved.</p>
   </div>
 </footer>
-<script src="assets/main.js?v=1224l"></script>
+<script src="assets/main.js?v=1224p"></script>
 </body>
 </html>
 """
@@ -134,12 +136,21 @@ def screens():
     </div>"""
 
 
-def band(note="事前準備なし・30分"):
-    # 区画の間にはさむ、田中さんの写真つきの申し込み帯
-    return f"""<div class="band"><div class="wrap">
-  <img src="assets/pic/tanaka-cut.png" alt="代表 田中 勇士" loading="lazy">
-  <div><span>{note}</span><a href="contact.html" class="btn white">無料診断を申し込む<span class="arw"></span></a></div>
-</div></div>"""
+def band(kind="a"):
+    # 区画の間にはさむ、無料診断の申し込みカード（写真か絵＋何が分かるか＋大きなボタン）
+    img, alt, name, h, li = {
+        "a": ("tanaka-band", "代表 田中 勇士", '<p class="nm"><small>診断の担当</small>代表 <b>田中 勇士</b></p>',
+              '30分の<span class="ul">無料診断</span>で<br>ここまで分かります',
+              ["貴社とSNSの相性", "力を入れるべきSNS", "成果につながる発信の内容"]),
+        "b": ("soudan", "オンライン相談の様子", "",
+              '貴社なら<br class="sp">どんな動画で<br>集客できるか<br class="sp"><span class="ul">無料</span>でお伝えします',
+              ["オンラインで30分", "事前準備なし", "合わない場合も正直に回答"])}[kind]
+    lis = "".join(f"<li>{x}</li>" for x in li)
+    return f"""<div class="dx-sec"><div class="wrap"><div class="dx {kind} rv">
+  <div class="ph">{pic(img, alt)}{name}</div>
+  <div class="tx"><h2>{h}</h2><ul>{lis}</ul>
+    <a href="contact.html" class="btn">無料診断を申し込む<span class="arw"></span></a></div>
+</div></div></div>"""
 
 
 def ttl(jp, en):
@@ -175,7 +186,7 @@ def index():
       <div class="price fade-in" style="animation-delay:.65s">
         <div class="k">月額<br>（税抜）</div>
         <div class="v en">15<small>万円〜</small></div>
-        <div class="incl">企画・台本・撮影・編集・投稿<br>すべて込みの定額制</div>
+        <div class="incl">撮影費も込み<br>毎月変わらない定額制</div>
       </div>
       <div class="ctas fade-in" style="animation-delay:.8s">
         <div class="cta-box"><span class="cta-note">事前準備なし・30分</span>
@@ -198,11 +209,7 @@ def index():
     <figure class="pc-card rv d2">{pic("nayami", "再生されず悩む経営者")}<figcaption>動画を出しても<br><b>見てもらえない</b></figcaption></figure>
   </div>
   <div class="chev rv"><i></i><i></i><i></i></div>
-  <p class="answer rv">そのお悩み<br class="sp"><b>NIKAが丸ごと引き受けます</b></p>
-</div></section>
-
-<section class="s2"><div class="wrap">
-  {ttl('任せると<br class="sp"><span class="ul">ここまで楽</span>になります', "Before / After")}
+  <p class="answer rv">NIKAに任せると<br class="sp"><b>出演と確認だけ</b></p>
   <div class="ba rv">
     <div class="row old"><div class="lab">自社で<br>やると</div><div class="chips"><span>企画</span><span>台本</span><span>撮影</span><span>編集</span><span>投稿</span><span>分析</span></div></div>
     <div class="row new"><div class="lab">NIKAに<br>任せると</div><div class="arrow">企画から分析まで<br class="sp">すべてNIKA</div><div class="chips"><span>動画に<br>出演</span><span>内容の<br>確認</span></div></div>
@@ -210,18 +217,13 @@ def index():
 </div></section>
 
 <section class="s2 warm"><div class="wrap">
-  {ttl('一般的な運用代行との<span class="ul">違い</span>', "Comparison")}
-  <div class="cmp rv"><table>
-    <thead><tr><th></th><th class="me"><img src="assets/mark-white.png" alt="">NIKA</th><th>一般的な相場</th></tr></thead>
-    <tbody>
-      <tr><th>YouTube運用<small>月4本・撮影込み</small></th><td class="me">月<b>15</b>万円〜</td><td>月20万〜60万円</td></tr>
-      <tr><th>Instagram運用</th><td class="me">月<b>15</b>万円〜</td><td>月20万〜30万円</td></tr>
-      <tr><th>最低契約期間</th><td class="me"><b>3</b>ヶ月</td><td>6ヶ月〜1年の<br class="sp">場合あり</td></tr>
-      <tr><th>担当者</th><td class="me"><strong>代表が<br class="sp">直接対応</strong></td><td>窓口と実務が<br>別の場合あり</td></tr>
-    </tbody></table>
-    <p>※NIKAは税抜。相場は公開情報をもとにした目安です（2026年12月 当社調べ）</p></div>
+  {ttl('NIKAが選ばれる<br class="sp"><span class="ul">3つの理由</span>', "Reason")}
+  <div class="cards3 rs">
+    <article class="rs-card rv"><div class="tag2">Reason <b>01</b></div><h3>代表が<b>直接担当</b></h3>{pic("tanaka", "代表 田中 勇士")}<p>窓口も制作も代表の田中<br>話が早く、すぐ形になります</p></article>
+    <article class="rs-card rv d1"><div class="tag2">Reason <b>02</b></div><h3>撮影まで<b>おまかせ</b></h3>{pic("satsuei", "撮影の様子")}<p>台本はNIKAが用意して<br>貴社へ撮影に伺います</p></article>
+    <article class="rs-card rv d2"><div class="tag2">Reason <b>03</b></div><h3>AI編集で<b>価格を抑える</b></h3>{pic("henshu", "AIを使った動画編集")}<p>制作の手間を減らした分を<br>そのまま料金に反映しています</p></article>
+  </div>
 </div></section>
-{band()}
 
 <section class="s2"><div class="wrap">
   {ttl('支援した会社の<span class="ul">成果</span>', "Works")}
@@ -240,14 +242,7 @@ def index():
   <div class="more rv"><a href="works.html" class="btn line">実績をくわしく見る<span class="arw"></span></a></div>
 </div></section>
 
-<section class="s2 warm"><div class="wrap">
-  {ttl('NIKAが選ばれる<br class="sp"><span class="ul">3つの理由</span>', "Reason")}
-  <div class="cards3 rs">
-    <article class="rs-card rv"><div class="tag2">Reason <b>01</b></div><h3>代表が<b>直接担当</b></h3>{pic("tanaka", "代表 田中 勇士")}<p>窓口も制作も代表の田中<br>話が早く、すぐ形になります</p></article>
-    <article class="rs-card rv d1"><div class="tag2">Reason <b>02</b></div><h3>撮影まで<b>定額に込み</b></h3>{pic("satsuei", "撮影の様子")}<p>台本を用意して撮影に伺います<br>交通費だけ別途です</p></article>
-    <article class="rs-card rv d2"><div class="tag2">Reason <b>03</b></div><h3>AI編集で<b>価格を抑える</b></h3>{pic("henshu", "AIを使った動画編集")}<p>制作の手間を減らした分を<br>そのまま料金に反映しています</p></article>
-  </div>
-</div></section>
+{band("a")}
 
 <section class="s2 full" id="plan"><div class="wrap">
   <div class="t2 rv"><h2>横動画4本が<br class="sp">毎月<b>最大28投稿</b>に</h2><span>Price</span></div>
@@ -258,25 +253,25 @@ def index():
     <i class="ar"></i>
     <ul><li><img src="assets/pic/logo-youtube.png" alt="">YouTube<b>12</b></li><li><img src="assets/pic/logo-tiktok.png" alt="">TikTok<b>8</b></li><li><img src="assets/pic/logo-instagram.png" alt="">Instagram<b>8</b></li></ul>
   </div>
-  <div class="pricebox rv"><div><small>月額（税抜）</small><b>15<em>万円〜</em></b></div><ul><li>企画・台本</li><li>撮影</li><li>編集</li><li>投稿</li></ul><strong>すべて込み</strong></div>
-  <p class="nt">※交通費と初期構築費は別途</p>
+  <div class="cmp rv"><table>
+    <thead><tr><th></th><th class="me"><img src="assets/mark-white.png" alt="">NIKA</th><th>一般的な相場</th></tr></thead>
+    <tbody>
+      <tr><th>月額</th><td class="me"><small>3つのSNSをまとめて</small>月<b>15</b>万円〜</td><td><small>YouTubeだけで</small>月20万〜60万円<small class="m">Instagramだけで</small>月20万〜30万円</td></tr>
+      <tr><th>最低契約期間</th><td class="me"><b>3</b>ヶ月</td><td>6ヶ月〜1年の<br class="sp">場合あり</td></tr>
+    </tbody></table>
+    <p>※NIKAは税抜。交通費と初期構築費は別途。相場は公開情報をもとにした目安です（2026年12月 当社調べ）</p></div>
 </div></section>
 
-<section class="s2"><div class="wrap">
+{band("b")}
+
+<section class="s2 warm"><div class="wrap">
   {ttl('集客に必要なことも<br class="sp"><span class="ul">まとめて</span>おまかせ', "Service")}
   <div class="cards3 sv">
     <a href="service.html#youtube" class="sv-card rv"><div class="vis2">{pic("th5", "YouTubeサムネイル")}</div><h3>YouTube運用代行</h3><p>企画から分析まで本格的に</p></a>
-    <a href="service.html#aio" class="sv-card rv d1"><div class="vis2 chat"><p class="q">おすすめの会社を教えて</p><p class="a"><img src="assets/mark.png" alt="">御社の名前を<b>AIが紹介</b></p></div><h3>AI検索対策</h3><p>ChatGPTやGoogleのAIに選ばれる</p></a>
+    <a href="service.html#aio" class="sv-card rv d1"><div class="vis2 chat"><p class="q">おすすめの会社を教えて</p><p class="a"><img src="assets/mark.png" alt="">貴社の名前を<b>AIが紹介</b></p></div><h3>AI検索対策</h3><p>ChatGPTやGoogleのAIに選ばれる</p></a>
     <a href="service.html#video" class="sv-card rv d2"><div class="vis2">{pic("toiawase", "問い合わせが届いた様子")}</div><h3>動画制作・LINE構築</h3><p>問い合わせにつながる仕組みを</p></a>
   </div>
 </div></section>
-{band("相性が合わない場合も正直にお伝えします")}
-
-<section class="s2 warm"><div class="wrap">
-  {ttl('運用開始までの<span class="ul">流れ</span>', "Flow")}
-  <ol class="steps2 rv">{flow_steps()}</ol>
-</div></section>
-
 <section class="s2"><div class="wrap">
   {ttl('よくある<span class="ul">ご質問</span>', "Q&amp;A")}
   <div class="faq f2 rv">{faq_items()}</div>
@@ -287,8 +282,7 @@ def index():
 
 def flow_steps():
     steps = [("無料診断", "オンラインで30分", "soudan"), ("ご提案・ご契約", "内容と方針を決定", "furikaeri"),
-             ("企画・台本", "NIKAがすべて作成", "kikaku"), ("撮影", "御社へ伺います", "satsuei"),
-             ("編集・投稿", "毎月 最大28投稿", "henshu")]
+             ("初回の撮影", "貴社へ伺います", "satsuei"), ("投稿スタート", "毎月の運用が始まります", "toiawase")]
     return "".join(f'<li>{pic(im, t)}<div><small>STEP {i+1}</small><h3>{t}</h3><p>{d}</p></div></li>'
                    for i, (t, d, im) in enumerate(steps))
 
@@ -304,7 +298,7 @@ def feat(items):
 def service():
     anchors = '<div class="anchor-nav fade-in">' + "".join(
         f'<a href="#{a}">{t}</a>' for a, t in [("sns", "SNS総合運用"), ("price", "料金"), ("youtube", "YouTube運用代行"),
-                                              ("aio", "AIO・LLMO対策"), ("video", "動画制作・LINE構築"), ("faq", "よくあるご質問")]) + "</div>"
+                                              ("aio", "AIO・LLMO対策"), ("video", "動画制作・LINE構築"), ("flow", "運用開始までの流れ")]) + "</div>"
     return head("サービス｜株式会社NIKA", "SNS総合運用（月15万円〜の定額制）、YouTube運用代行、AIO・LLMO対策、動画制作・LINE構築。") + header("service.html") + page_hero(
         "SERVICE", "サービス",
         "定額のSNS総合運用を中心に、YouTube、AI検索対策、動画制作、LINE構築まで。集客に必要な発信を、ひとつの窓口でまとめて引き受けます。", anchors, pic("satsuei", "撮影の様子")) + f"""
@@ -320,8 +314,7 @@ def service():
 </div></section>
 
 <section class="sec warm" id="price"><div class="wrap">
-  <div class="ttl center rv"><div class="eyebrow">PRICE</div><h2>月15万円から<br class="sp"><span class="ul">撮影まで定額</span></h2>
-    <p>企画・台本・撮影・編集・投稿まで<br class="sp">すべて込みです。</p></div>
+  <div class="ttl center rv"><div class="eyebrow">PRICE</div><h2>月15万円から<br class="sp"><span class="ul">撮影まで定額</span></h2></div>
   <div class="price1">
     <div class="plan rec rv"><div class="name">SNS TOTAL SUPPORT</div><div class="jp">SNS総合運用</div>
       <div class="pr"><small>月額</small><b>15</b><em>万円〜</em><span>（税抜）</span></div>
@@ -359,10 +352,10 @@ def service():
 </div></section>
 
 <section class="sec warm" id="aio"><div class="wrap svc-block">
-  <div class="side rv"><div class="no">03 — AIO / LLMO</div><h2>AIに聞かれたとき<br><span class="ul">御社が答え</span>になる</h2>
-    <p>「おすすめの〇〇は？」とAIに聞く人が増えています。ChatGPTやGoogleのAI検索で御社の名前が紹介されるよう、ネット上の情報を整えます。</p>
-    <p style="margin-top:16px;font-weight:700;color:var(--ink)">料金：SNS総合運用のオプションとして月1万円（税抜）</p><div class="vis2 chat big"><p class="q">おすすめの会社を教えて</p><p class="a"><img src="assets/mark.png" alt="">御社の名前を<b>AIが紹介</b></p></div></div>
-  {feat([("AI検索対策", "AIが御社を正しく理解し、紹介しやすい情報に整えます。", "kensaku"),
+  <div class="side rv"><div class="no">03 — AIO / LLMO</div><h2>AIに聞かれたとき<br><span class="ul">貴社が答え</span>になる</h2>
+    <p>「おすすめの〇〇は？」とAIに聞く人が増えています。ChatGPTやGoogleのAI検索で貴社の名前が紹介されるよう、ネット上の情報を整えます。</p>
+    <p style="margin-top:16px;font-weight:700;color:var(--ink)">料金：SNS総合運用のオプションとして月1万円（税抜）</p><div class="vis2 chat big"><p class="q">おすすめの会社を教えて</p><p class="a"><img src="assets/mark.png" alt="">貴社の名前を<b>AIが紹介</b></p></div></div>
+  {feat([("AI検索対策", "AIが貴社を正しく理解し、紹介しやすい情報に整えます。", "kensaku"),
          ("Googleマップの投稿", "月2回、Googleマップに最新の情報を投稿します。", "kikaku"),
          ("口コミ返信・よくある質問の更新", "口コミへの返信と、よくある質問の更新を続けます。", "furikaeri")])}
 </div></section>
@@ -375,19 +368,18 @@ def service():
          ("LINE公式アカウントの構築", "アカウントの構築から配信の運用まで。初期10万円＋運用 月1万円（税抜）。", "soudan")])}
 </div></section>
 
-<section class="sec warm" id="faq"><div class="wrap">
-  <div class="ttl center rv"><div class="eyebrow">FAQ</div><h2><span class="ul">よくあるご質問</span></h2></div>
-  <div class="faq f2 rv">{faq_items()}</div>
+<section class="sec warm" id="flow"><div class="wrap">
+  <div class="ttl center rv"><div class="eyebrow">FLOW</div><h2>運用開始までの<span class="ul">流れ</span></h2></div>
+  <ol class="steps2 f4 rv">{flow_steps()}</ol>
 </div></section>
 {CTA}
 </main>""" + FOOTER
 
 
 def faq_items():
-    qa = [("撮影はしてもらえますか？", "はい。定額料金に込みです。交通費のみ別途です。"),
-          ("解約はできますか？", "最低3ヶ月のあとは、1ヶ月ごとに解約できます。解約したい月の前月5日までにお申し出ください。"),
-          ("どんな業種でも相談できますか？", "はい。業種を問わずご相談いただけます。まずは30分の無料診断で、御社とSNSの相性をお伝えします。"),
-          ("SNSの知識がなくても大丈夫ですか？", "大丈夫です。企画・台本はNIKAが毎月作成し、撮影にも伺います。")]
+    qa = [("解約はできますか？", "最低3ヶ月のあとは、1ヶ月ごとに解約できます。解約したい月の前月5日までにお申し出ください。"),
+          ("どんな業種でも相談できますか？", "はい。医療・広告・美容など、業種を問わず支援しています。"),
+          ("SNSの知識がなくても大丈夫ですか？", "大丈夫です。お願いするのは、動画への出演と内容の確認だけです。")]
     return "".join(f'<details><summary><span class="q">Q</span>{q}<span class="pm"></span></summary><div class="a">{a}</div></details>' for q, a in qa)
 
 
@@ -436,7 +428,7 @@ def company():
       <p>はじめまして。株式会社NIKA代表の田中勇士です。</p>
       <p>これまで20社以上のSNS・YouTube制作に携わり、動画をきっかけに売上や問い合わせが生まれる瞬間を何度も見てきました。一方で、良い商品やサービスを持ちながら、発信する余裕がないために選ばれていない会社が、本当に多くあります。</p>
       <p>担当者がいない。続かない。外注は高い。その壁を、AIを取り入れた新しい制作の仕組みと、代表の私が直接担当する体制で取り払う。少額・定額で、SNSを経営の当たり前にする。それがNIKAの挑戦です。</p>
-      <p>御社の魅力を、いちばん近くで、いちばん熱く届けます。</p>
+      <p>貴社の魅力を、いちばん近くで、いちばん熱く届けます。</p>
     </div>
     <div class="sign"><small>代表</small><b>田中 勇士</b><span>YUSHI TANAKA</span></div>
   </div>
@@ -449,7 +441,7 @@ def company():
     <h2 class="grad">NIKA</h2>
     <h3>太陽のように明るく<br><span class="ul">関わる人を笑顔に</span></h3>
     <p>社名のNIKAには、太陽のように周りを明るく照らし、関わる人を笑顔にして、自由にする存在でありたいという想いを込めました。</p>
-    <p>ロゴの稲妻は、御社の発信に走らせる衝撃とスピードの象徴です。</p>
+    <p>ロゴの稲妻は、貴社の発信に走らせる衝撃とスピードの象徴です。</p>
   </div>
 </div></section>
 
@@ -457,7 +449,7 @@ def company():
   <div class="ttl rv"><div class="eyebrow">VALUES</div><h2><span class="ul">大切にしていること</span></h2></div>
   <div class="values">
     <div class="value rv"><img src="assets/pic/soudan.jpg" alt="" loading="lazy"><div class="en-t grad">HONEST</div><h3>正直に伝える</h3><p>相性が合わない場合も、できないことも、最初に正直にお伝えします。</p></div>
-    <div class="value rv d1"><img src="assets/pic/tanaka.jpg" alt="" loading="lazy"><div class="en-t grad">DIRECT</div><h3>直接向き合う</h3><p>代表が自ら担当し、御社の声を直接聞いて、すぐに形にします。</p></div>
+    <div class="value rv d1"><img src="assets/pic/tanaka.jpg" alt="" loading="lazy"><div class="en-t grad">DIRECT</div><h3>直接向き合う</h3><p>代表が自ら担当し、貴社の声を直接聞いて、すぐに形にします。</p></div>
     <div class="value rv d2"><img src="assets/pic/henshu.jpg" alt="" loading="lazy"><div class="en-t grad">SMART</div><h3>賢く続ける</h3><p>AIを取り入れた制作で、少ない予算でも長く続けられる発信をつくります。</p></div>
   </div>
 </div></section>
@@ -483,7 +475,7 @@ def contact():
 <main>
 <section class="sec warm"><div class="wrap ct">
   <div class="side rv">
-    <h2><span class="ul">30分の無料診断</span>で<br>御社とSNSの相性を<br>お伝えします</h2>
+    <h2><span class="ul">30分の無料診断</span>で<br>貴社とSNSの相性を<br>お伝えします</h2>
     <p>いまの集客の状況をうかがい、どのSNSで、どんな発信をすれば成果につながるかをお伝えします。</p>
     <div class="points">
       <div><b>01</b>事前準備はいりません</div>
