@@ -829,3 +829,14 @@ section{position:relative}
 .st3 b{font-size:27px}
 @media (max-width:860px){.st3 b{font-size:22px}}
 @media (max-width:385px){.hero .eyebrow{letter-spacing:.14em;font-size:11px;white-space:nowrap}.fuki{font-size:12.5px;padding:7px 10px}.t2 h2{font-size:25px}.cmp td{font-size:11.5px}.band .wrap>div>span{font-size:11.5px;white-space:nowrap}.cta p{font-size:13.5px}.f2 summary{font-size:14px;padding:16px 12px;grid-template-columns:26px 1fr 18px}}
+
+/* トップ右側：大きい動画の下に動画3つ→実績3つ */
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.trio .shot{border:4px solid #fff;border-radius:14px}
+.screens .laurels{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;margin-top:24px}
+.screens .laurel b{font-size:36px;letter-spacing:-.02em}.screens .laurel svg{width:30px}
+.screens .laurel div{margin:0 -5px}
+@media (max-width:1200px){.screens .laurel b{font-size:28px}.screens .laurel svg{width:24px}.screens .laurel small{font-size:12px}}
+@media (max-width:1080px){.screens .laurel b{font-size:24px}.screens .laurel svg{width:20px}.screens .laurel small{font-size:11px}.screens .laurel em{font-size:11px}}
+@media (max-width:860px){.trio{gap:8px;margin-top:10px}.trio .shot{border-width:2px;border-radius:9px}}
+@media (max-width:480px){.screens .laurels{margin-top:18px}.screens .laurel b{font-size:22px}.screens .laurel svg{width:16px}.screens .laurel small{font-size:10px}.screens .laurel em{font-size:10px}.screens .laurel div{margin:0 -3px}}

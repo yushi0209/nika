@@ -27,7 +27,7 @@ def head(title, desc):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=1224k">
+<link rel="stylesheet" href="assets/style.css?v=1224l">
 </head>
 <body>"""
 
@@ -80,7 +80,7 @@ FOOTER = """
     <p class="copy">© NIKA Inc. All Rights Reserved.</p>
   </div>
 </footer>
-<script src="assets/main.js?v=1224k"></script>
+<script src="assets/main.js?v=1224l"></script>
 </body>
 </html>
 """
@@ -122,13 +122,15 @@ def laurel(label, num, unit):
 
 
 def screens():
-    # トップ右側：横動画を大きく、下にもう1社の横動画と実績の数字
+    # トップ右側：横動画を大きく、下に横動画3つ、その下に実績の数字3つ
     return f"""<div class="screens fade-in" style="animation-delay:.5s">
       <div class="shot big">{movie("hero", "医療クリニック様のYouTube横動画")}</div>
-      <div class="under">
-        <div class="shot sub"><img src="assets/movie/ad1.jpg" alt="Web広告会社様のYouTube横動画のサムネイル"></div>
-        <div class="laurels">{laurel("制作を担当", "20", "社以上")}{laurel("横動画1本で", "34", "万回再生")}</div>
+      <div class="trio">
+        <div class="shot">{movie("m4", "医療クリニック様のYouTube横動画")}</div>
+        <div class="shot"><img src="assets/movie/ad1.jpg" alt="Web広告会社様のYouTube横動画のサムネイル"></div>
+        <div class="shot">{movie("m2", "医療クリニック様のYouTube横動画")}</div>
       </div>
+      <div class="laurels">{laurel("制作を担当", "20", "社以上")}{laurel("横動画1本で", "34", "万回再生")}{laurel("YouTube経由の売上", "4,000", "万円")}</div>
     </div>"""
 
 
