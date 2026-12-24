@@ -27,7 +27,7 @@ def head(title, desc):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=1224x">
+<link rel="stylesheet" href="assets/style.css?v=1224z">
 </head>
 <body>"""
 
@@ -82,7 +82,7 @@ FOOTER = """
     <p class="copy">© NIKA Inc. All Rights Reserved.</p>
   </div>
 </footer>
-<script src="assets/main.js?v=1224x"></script>
+<script src="assets/main.js?v=1224z"></script>
 </body>
 </html>
 """
@@ -337,12 +337,12 @@ def service():
         <ul><li><img src="assets/pic/logo-youtube.png" alt="YouTube"><b>8</b></li><li><img src="assets/pic/logo-tiktok.png" alt="TikTok"><b>8</b></li><li><img src="assets/pic/logo-instagram.png" alt="Instagram"><b>8</b></li></ul>
         <div class="sum">毎月<b>24</b>投稿</div></div>
     </div>
-    <dl><div><dt>料金に込み</dt><dd>企画・台本・撮影・編集・投稿</dd></div><div class="ex"><dt>別途</dt><dd>交通費・初期構築費（最初の1回だけ）</dd></div></dl>
+    <dl><div><dt>料金に込み</dt><dd>企画・台本・撮影・編集・投稿</dd></div><div class="ex"><dt>別途</dt><dd>交通費・初期構築費<span>（最初の1回だけ）</span></dd></div></dl>
   </div>
   <h3 class="subh rv">オプション</h3>
   <div class="opts two">
-    <div class="opt rv d1"><h4>AIO・LLMO対策</h4><div class="p">1<em>万円 / 月</em></div><p>AI検索で紹介されやすくする対策、Googleマップの投稿（月2回）、口コミ返信・よくある質問の更新。</p></div>
-    <div class="opt rv d2"><h4>LINE構築</h4><div class="p">10<em>万円＋月1万円</em></div><p>LINE公式アカウントの構築と運用。</p></div>
+    <div class="opt rv d1"><h4>AIO・LLMO対策</h4><div class="p"><em>月</em>1<em>万円</em></div><p>AI検索で紹介されやすくする対策<br>Googleマップの投稿（月2回）<br>口コミ返信・よくある質問の更新</p></div>
+    <div class="opt rv d2"><h4>LINE構築</h4><div class="p"><em>初期</em>10<em>万円＋月</em>1<em>万円</em></div><p>公式アカウントの構築と運用</p></div>
   </div>
   <h3 class="subh rv">ご契約条件</h3>
   <dl class="terms rv">

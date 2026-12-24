@@ -949,3 +949,35 @@ section{position:relative}
 .fee dl{gap:16px}.fee dl div{flex-direction:column;gap:7px}.fee dd{font-size:15px;text-align:center}}
 .fee .cap{text-align:center;font-weight:700;font-size:14px;line-height:1.5;margin:0 0 6px;color:var(--ink)}.fee .mk{padding:20px 16px 14px}
 @media (min-width:961px){.fee dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.fee dl div{background:#fff1ea;border-radius:12px;padding:14px 16px;gap:14px}.fee dt{width:104px}.fee dd{font-size:16px;white-space:nowrap}.fee dl div:first-child dd{flex:1;text-align:center}.fee .ex dt{width:64px}.fee .ex dd{flex:1;text-align:center}}
+
+/* 料金まわりの文字を大きく（12/24：四角に対して文字が小さい） */
+#price .trial li{font-size:20px;padding:14px 12px}
+#price .trial .n{font-size:16px;color:var(--ink)}
+#price .trial .l span,#price .fee .top span{font-size:20px}
+#price .trial .l small,#price .fee .top small{font-size:18px}
+#price .next{font-size:26px}
+#price .fee .sel{font-size:24px}
+#price .fee .pl h3{font-size:24px}
+#price .fee .mk p{font-size:21px}
+#price .fee .mk b{font-size:68px}
+#price .fee .mk em{font-size:26px}
+#price .fee .mk{gap:26px}
+#price .fee .mk i{font-size:34px}
+#price .fee .cap{font-size:18px}
+#price .fee li img{width:40px;height:40px}
+#price .fee li b{font-size:34px}
+#price .fee .sum{font-size:28px}
+#price .fee .sum b{font-size:72px}
+#price .fee dt{font-size:18px}
+#price .fee dd{font-size:18px}
+#price .opt h4{font-size:24px}
+#price .opt .p{font-size:46px}
+#price .opt .p em{font-size:20px}
+#price .opt p{font-size:17px;color:var(--ink)}
+#price .terms dt,#price .terms dd{font-size:18px;color:var(--ink)}
+@media (min-width:961px){#price .fee dl{grid-template-columns:minmax(0,1fr);gap:12px}#price .fee dt,#price .fee .ex dt{width:140px}#price .fee dd{font-size:20px}}
+@media (max-width:760px){#price .trial li{font-size:18px}#price .trial .n{font-size:14px}#price .next{font-size:21px}#price .fee .sel{font-size:21px}#price .fee .pl h3{font-size:20px}
+#price .fee .mk{gap:16px}#price .fee .mk p{font-size:18px}#price .fee .mk b{font-size:56px}#price .fee .mk em{font-size:22px}#price .fee ul{margin:0 10px;padding:14px 2px}#price .fee li{gap:6px}#price .fee li img{width:30px;height:30px}#price .fee li b{font-size:27px}
+#price .fee .sum{font-size:24px}#price .fee .sum b{font-size:62px}#price .fee .top small,#price .trial .l small{font-size:14px}#price .fee dd{font-size:17px}#price .opt h4{font-size:21px}#price .opt p,#price .terms dt,#price .terms dd{font-size:16px}}
+.fee dd span{display:inline-block}
+#price .opt{text-align:center}#price .opt .p{white-space:nowrap}#price .opt .p em{margin:0 3px}@media (max-width:760px){#price .opt .p{font-size:38px}#price .opt .p em{font-size:17px}}
