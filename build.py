@@ -27,7 +27,7 @@ def head(title, desc):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=1224p">
+<link rel="stylesheet" href="assets/style.css?v=1224q">
 </head>
 <body>"""
 
@@ -82,7 +82,7 @@ FOOTER = """
     <p class="copy">© NIKA Inc. All Rights Reserved.</p>
   </div>
 </footer>
-<script src="assets/main.js?v=1224p"></script>
+<script src="assets/main.js?v=1224q"></script>
 </body>
 </html>
 """
@@ -128,9 +128,9 @@ def screens():
     return f"""<div class="screens fade-in" style="animation-delay:.5s">
       <div class="shot big">{movie("hero", "医療クリニック様のYouTube横動画")}</div>
       <div class="trio">
+        <div class="shot">{movie("k4", "大腸カメラの検査に密着した横動画")}</div>
+        <div class="shot">{movie("v1", "Web広告会社様のYouTube横動画")}</div>
         <div class="shot">{movie("m4", "医療クリニック様のYouTube横動画")}</div>
-        <div class="shot"><img src="assets/movie/ad1.jpg" alt="Web広告会社様のYouTube横動画のサムネイル"></div>
-        <div class="shot">{movie("m2", "医療クリニック様のYouTube横動画")}</div>
       </div>
       <div class="laurels">{laurel("制作を担当", "20", "社以上")}{laurel("横動画1本で", "34", "万回再生")}{laurel("YouTube経由の売上", "4,000", "万円")}</div>
     </div>"""
@@ -159,9 +159,10 @@ def ttl(jp, en):
 
 def reel():
     # 実績の横動画がゆっくり流れる帯（同じ並びを2回つなげて切れ目をなくす）
-    c, a = "医療クリニック様のYouTube横動画", "Web広告会社様のYouTube横動画のサムネイル"
-    items = [movie("m6", c), movie("m4", c), f'<img src="assets/movie/ad2.jpg" alt="{a}">', movie("m1", c), movie("m3", c),
-             movie("m5", c), f'<img src="assets/movie/ad1.jpg" alt="{a}">', movie("m2", c), movie("m7", c)]
+    c, a = "医療クリニック様のYouTube横動画", "Web広告会社様のYouTube横動画"
+    # k1・k2＝胃カメラ、k3・k4＝大腸カメラ、k5＝検査前の準備、v1〜v3＝広告会社様。似た絵が隣り合わない順
+    items = [movie("k1", c), movie("v1", a), movie("k4", c), movie("m4", c), movie("v2", a),
+             movie("k5", c), movie("k2", c), movie("v3", a), movie("k3", c), movie("m6", c)]
     thumbs = ["th1", "th3", "ad", "th2", "th5", "ad2", "th4"]
     row = "".join(f"<li>{x}</li>" for x in items)
     row2 = "".join("<li>" + ('<img src="assets/movie/ad1.jpg" alt="YouTubeサムネイル">' if x == "ad" else
