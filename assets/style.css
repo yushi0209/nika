@@ -1242,3 +1242,9 @@ section{position:relative}
 @media (max-width:1180px){.ct .checks label{padding:10px 9px}}
 @media (max-width:385px){.ct .checks label{font-size:11.5px;padding:10px 6px;gap:5px}.ct .checks input{width:15px;height:15px}}
 @media (min-width:861px) and (max-width:1180px){.cl-tx .nt{font-size:12.5px}}
+.me .nw{white-space:nowrap}
+@media (max-width:860px){.me .k1{display:block;line-height:1.3}}
+.h28 span{white-space:nowrap}.h28 span:first-child{margin-right:.7em}
+@media (min-width:1181px){.full .t2 .h28{font-size:38px;white-space:nowrap}.full .t2 .h28 b{font-size:54px}}
+@media (max-width:1180px){.h28 span:first-child{display:block;margin:0}}
+@media (max-width:860px){.h28 span{display:block}}

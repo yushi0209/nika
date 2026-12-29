@@ -27,7 +27,7 @@ def head(title, desc):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=1229f">
+<link rel="stylesheet" href="assets/style.css?v=1229i">
 </head>
 <body>"""
 
@@ -82,7 +82,7 @@ FOOTER = """
     <p class="copy">© NIKA Inc. All Rights Reserved.</p>
   </div>
 </footer>
-<script src="assets/main.js?v=1229f"></script>
+<script src="assets/main.js?v=1229i"></script>
 </body>
 </html>
 """
@@ -194,7 +194,7 @@ def reel():
 
 def index():
     return head("株式会社NIKA｜定額制のSNS総合支援",
-                "株式会社NIKAは、TikTok・Instagram・YouTubeの運用を定額でまるごと引き受けます。月5万円から運用可能。") + header("index.html") + f"""
+                "株式会社NIKAは、TikTok・Instagram・YouTubeの運用を定額でまるごと引き受けます。初月5万円から運用可能。") + header("index.html") + f"""
 <main>
 <section class="hero">
   <div class="wrap">
@@ -203,7 +203,7 @@ def index():
       <h1><span class="row"><span>SNSを<span class="ul grad-t">定額</span>で</span></span><span class="row"><span><span class="ul">丸ごと</span>任せる</span></span></h1>
       <p class="lead fade-in" style="animation-delay:.5s">TikTok・Instagram・YouTubeの<br class="sp">企画から投稿まで<br>すべてNIKAが引き受けます</p>
       <div class="price fade-in" style="animation-delay:.65s">
-        <p class="from">月<b>5</b>万円から<span class="ul">運用可能</span><small>税抜</small></p>
+        <p class="from">月<b>5</b>万円から<span class="ul">運用可能</span><small>初月・税抜</small></p>
       </div>
       <div class="ctas fade-in" style="animation-delay:.8s">
         <div class="cta-box"><span class="cta-note">事前準備なし・30分</span>
@@ -254,7 +254,7 @@ def index():
 {band("a")}
 
 <section class="s2 full" id="plan"><div class="wrap">
-  <div class="t2 rv"><h2><b>月5万円〜</b>で<br class="sp"><b>最大28本</b>の投稿が可能</h2><span>Price</span></div>
+  <div class="t2 rv"><h2 class="h28"><span><b>初月5万円〜</b></span><span>2ヶ月目から</span><span><b>最大28本</b>の投稿が可能</span></h2><span>Price</span></div>
   <div class="spread2 rv">
     <div class="src"><div class="shot">{movie("m6", "横動画")}</div><p>横動画 <b>4</b>本</p></div>
     <i class="ar"></i>
@@ -269,10 +269,10 @@ def index():
   <div class="cmp rv"><table>
     <thead><tr><th></th><th class="me"><img src="assets/mark-white.png" alt="">NIKA</th><th>一般的な相場</th></tr></thead>
     <tbody>
-      <tr><th>月額</th><td class="me">月<b>5</b>万円〜</td><td><small>YouTubeだけで</small>月20万〜60万円<small class="m">Instagramだけで</small>月20万〜30万円</td></tr>
+      <tr><th>月額</th><td class="me"><span class="k1">初月</span><span class="nw"><b>5</b>万円〜</span></td><td><small>YouTubeだけで</small>月20万〜60万円<small class="m">Instagramだけで</small>月20万〜30万円</td></tr>
       <tr><th>最低契約期間</th><td class="me"><b class="jp">なし</b></td><td>6ヶ月〜1年の<br class="sp">場合あり</td></tr>
     </tbody></table>
-    <p>※NIKAは税抜で、月5万円〜は初月の料金です。交通費と初期構築費は別途。相場は公開情報をもとにした目安です（2026年12月 当社調べ）</p></div>
+    <p>※NIKAは税抜で、2ヶ月目からは月15万円〜です。交通費と初期構築費は別途。相場は公開情報をもとにした目安です（2026年12月 当社調べ）</p></div>
 </div></section>
 
 {band("b")}
@@ -308,7 +308,7 @@ def service():
              ("aio", "AI検索対策", pic("kensaku", "検索で調べる様子"), "AIに聞かれたときに<br>貴社が紹介されやすくします", "月<b>1</b>万円"),
              ("line", "LINE構築", pic("toiawase", "問い合わせが届いた様子"), "公式アカウントの構築から<br>配信の運用まで行います", "初期<b>10</b>万円＋月<b>1</b>万円"),
              ("video", "広告・採用動画の制作", pic("henshu", "動画編集の様子"), "SNS広告や採用で使う<br>動画を制作します", "お見積り")]
-    return head("サービス｜株式会社NIKA", "SNS総合運用（月5万円から運用可能な定額制）、YouTube運用代行、AI検索対策、LINE構築、動画制作。") + header("service.html") + page_hero(
+    return head("サービス｜株式会社NIKA", "SNS総合運用（初月5万円から運用可能な定額制）、YouTube運用代行、AI検索対策、LINE構築、動画制作。") + header("service.html") + page_hero(
         "SERVICE", "サービス",
         "集客に必要な発信を<br>ひとつの窓口でまとめて引き受けます。", anchors, pic("satsuei", "撮影の様子")) + f"""
 <main>
@@ -319,7 +319,7 @@ def service():
 </div></section>
 
 <section class="sec warm" id="price"><div class="wrap">
-  {ttl('<span class="ul">月5万円</span>から<br class="sp">運用できます', "Price")}
+  {ttl('<span class="ul">初月5万円</span>から<br class="sp">運用できます', "Price")}
   <div class="pr2 rv">
     <div class="pc1 main"><span class="lb">初月お試しプラン</span><p class="yen"><b>5</b>万円〜</p>
       <div class="or"><div>ショート動画<b>5<em>本</em></b></div><i>または</i><div>横動画<b>2<em>本</em></b></div></div></div>
