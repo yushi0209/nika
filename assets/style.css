@@ -1470,3 +1470,6 @@ section{position:relative}
 @media (min-width:901px) and (max-width:1080px){.ct p{letter-spacing:-.04em}}
 @media (min-width:641px) and (max-width:900px){.st4 .mv{align-content:center;background:#fff1ea;border-radius:10px;padding:0 10px}.st4 .mv>img,.st4 .mv>img:first-child{height:auto;aspect-ratio:16/9;align-self:center}}
 @media (min-width:901px) and (max-width:1080px){.ct p{letter-spacing:-.07em}}
+/* 撮影のみ：帯は文全体に */
+.onlyb b{margin:0;padding:0 .35em}
+@media (max-width:640px){.onlyb b{font-size:clamp(16px,5vw,30px);padding:0 .3em}}

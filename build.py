@@ -27,7 +27,7 @@ def head(title, desc):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=1229zd">
+<link rel="stylesheet" href="assets/style.css?v=1229ze">
 </head>
 <body>"""
 
@@ -82,7 +82,7 @@ FOOTER = """
     <p class="copy">© NIKA Inc. All Rights Reserved.</p>
   </div>
 </footer>
-<script src="assets/main.js?v=1229zd"></script>
+<script src="assets/main.js?v=1229ze"></script>
 </body>
 </html>
 """
@@ -313,7 +313,7 @@ def service():
 <section class="sec" id="sns"><div class="wrap">
   {ttl('3つのSNSを<br class="sp"><span class="ul">定額で丸ごと</span>運用', "SNS")}
   <ul class="jobs rv">{"".join(f'<li>{pic(im, t)}<b>{t}</b></li>' for t, im in jobs)}</ul>
-  <div class="onlyb rv"><span>貴社にやっていただくのは</span><b>撮影<em>のみ</em></b></div>
+  <div class="onlyb rv"><b>貴社にやっていただくのは撮影のみ</b></div>
 </div></section>
 
 <section class="sec warm" id="price"><div class="wrap">
