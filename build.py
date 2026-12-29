@@ -27,7 +27,7 @@ def head(title, desc):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=1229r">
+<link rel="stylesheet" href="assets/style.css?v=1229s">
 </head>
 <body>"""
 
@@ -82,7 +82,7 @@ FOOTER = """
     <p class="copy">© NIKA Inc. All Rights Reserved.</p>
   </div>
 </footer>
-<script src="assets/main.js?v=1229r"></script>
+<script src="assets/main.js?v=1229s"></script>
 </body>
 </html>
 """
@@ -179,9 +179,10 @@ def reel():
     # 実績の横動画がゆっくり流れる帯（同じ並びを2回つなげて切れ目をなくす）
     c, a = "医療クリニック様のYouTube横動画", "Web広告会社様のYouTube横動画"
     s = "住宅業界向けコンサル会社様のYouTube横動画"
-    # 検査の場面は胃カメラ(k1)と大腸カメラ(k4)の2本だけ。間に別の動画を4本はさみ、画面に同時に出ないようにする
-    items = [movie("k1", c), movie("u1", s), movie("v1", a), movie("m4", c), movie("v3", a),
-             movie("k4", c), movie("u2", s), movie("m6", c), movie("v2", a), movie("m5", c)]
+    g = "パーソナルジム様のサービス紹介映像"
+    # 検査の場面は胃カメラ(k1)と大腸カメラ(k4)の2本だけ。間に別の動画を5本はさみ、画面に同時に出ないようにする
+    items = [movie("k1", c), movie("u1", s), movie("w1", g), movie("v1", a), movie("m4", c), movie("v3", a),
+             movie("k4", c), movie("u2", s), movie("w2", g), movie("m6", c), movie("v2", a), movie("m5", c)]
     thumbs = ["th1", "th-su1", "ad", "th-bu2", "th3", "ad2", "th-bu1", "th2", "th5", "th4"]
     row = "".join(f"<li>{x}</li>" for x in items)
     row2 = "".join("<li>" + ('<img src="assets/movie/ad1.jpg" alt="YouTubeサムネイル">' if x == "ad" else
