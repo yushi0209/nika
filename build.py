@@ -3,6 +3,8 @@
 共通のヘッダー・フッターと各ページの本文を組み合わせて、5つのHTMLを書き出す。
 使い方: python3 build.py
 """
+import datetime
+import json
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -12,7 +14,35 @@ NAV = [("service.html", "サービス", "SERVICE"), ("works.html", "実績", "WO
        ("company.html", "会社案内", "COMPANY")]
 
 
-def head(title, desc):
+BASE = "https://yushi0209.github.io/nika/"  # 独自のアドレスにしたら、ここだけ変える
+
+
+def url(page):
+    return BASE + ("" if page == "index.html" else page)
+
+
+def ld(page, title, desc):
+    # 検索エンジン・AI向けの会社情報の名札（画面には出ない）。ページに書いてある事実だけを入れる
+    org = {"@type": "Organization", "@id": BASE + "#org", "name": "株式会社NIKA", "alternateName": ["NIKA", "NIKA Inc."],
+           "url": BASE, "logo": BASE + "assets/mark.png",
+           "description": "TikTok・Instagram・YouTubeの企画・台本・撮影・編集・投稿・分析を定額で引き受けるSNS総合支援の会社。",
+           "knowsAbout": ["SNS運用代行", "TikTok運用", "Instagram運用", "YouTube運用", "AI検索対策", "LINE公式アカウント構築", "広告・採用動画の制作"]}
+    g = [org, {"@type": "WebPage", "@id": url(page), "url": url(page), "name": title, "description": desc,
+               "inLanguage": "ja", "about": {"@id": BASE + "#org"}}]
+    if page == "index.html":
+        g.append({"@type": "WebSite", "@id": BASE + "#site", "url": BASE, "name": "株式会社NIKA", "inLanguage": "ja",
+                  "publisher": {"@id": BASE + "#org"}})
+    else:
+        g.append({"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "トップ", "item": BASE},
+            {"@type": "ListItem", "position": 2, "name": title.split("｜")[0], "item": url(page)}]})
+    if page == "service.html":
+        g.append({"@type": "Service", "name": "SNS総合運用", "serviceType": "SNS運用代行", "provider": {"@id": BASE + "#org"},
+                  "url": url(page), "description": desc})
+    return json.dumps({"@context": "https://schema.org", "@graph": g}, ensure_ascii=False)
+
+
+def head(page, title, desc):
     return f"""<!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -23,11 +53,15 @@ def head(title, desc):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:type" content="website">
+<meta property="og:url" content="{url(page)}">
+<meta property="og:site_name" content="株式会社NIKA">
+<link rel="canonical" href="{url(page)}">
+<script type="application/ld+json">{ld(page, title, desc)}</script>
 <link rel="icon" href="assets/mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=1229zf">
+<link rel="stylesheet" href="assets/style.css?v=1229zg">
 </head>
 <body>"""
 
@@ -82,7 +116,7 @@ FOOTER = """
     <p class="copy">© NIKA Inc. All Rights Reserved.</p>
   </div>
 </footer>
-<script src="assets/main.js?v=1229zf"></script>
+<script src="assets/main.js?v=1229zg"></script>
 </body>
 </html>
 """
@@ -195,8 +229,8 @@ def reel():
 
 
 def index():
-    return head("株式会社NIKA｜定額制のSNS総合支援",
-                "株式会社NIKAは、TikTok・Instagram・YouTubeの運用を定額でまるごと引き受けます。初月5万円から運用可能。") + header("index.html") + f"""
+    return head("index.html", "SNS運用代行｜初月5万円からの定額制｜株式会社NIKA",
+                "株式会社NIKAは、TikTok・Instagram・YouTubeの企画・台本・撮影・編集・投稿・分析を定額で引き受けるSNS運用代行の会社です。初月5万円（税抜）から、最低契約期間なしで始められます。") + header("index.html") + f"""
 <main>
 <section class="hero">
   <div class="wrap">
@@ -306,7 +340,7 @@ def service():
     other = [("aio", "AI検索対策", pic("kensaku", "検索で調べる様子"), "AIに聞かれたときに<br>貴社が紹介されやすくします", "月<b>1</b>万円"),
              ("line", "LINE構築", pic("toiawase", "問い合わせが届いた様子"), "公式アカウントの構築から<br>配信の運用まで行います", "初期<b>10</b>万円＋月<b>1</b>万円"),
              ("video", "広告・採用動画の制作", pic("henshu", "動画編集の様子"), "SNS広告や採用で使う<br>動画を制作します", "お見積り")]
-    return head("サービス｜株式会社NIKA", "SNS総合運用（初月5万円から運用可能な定額制）、AI検索対策、LINE構築、動画制作。") + header("service.html") + page_hero(
+    return head("service.html", "SNS運用代行の料金・サービス内容｜株式会社NIKA", "SNS運用代行の料金は初月5万円〜、2ヶ月目以降は月15万円〜（税抜）。企画・台本・撮影・編集・投稿まで含みます。AI検索対策、LINE構築、広告・採用動画の制作も追加できます。") + header("service.html") + page_hero(
         "SERVICE", "サービス",
         "集客に必要な発信を<br>ひとつの窓口でまとめて引き受けます。", anchors) + f"""
 <main>
@@ -344,12 +378,26 @@ def service():
   {ttl('運用開始までの<span class="ul">流れ</span>', "Flow")}
   <ol class="steps2 f4 rv">{flow_steps()}</ol>
 </div></section>
+
+<section class="s2" id="faq"><div class="wrap">
+  {ttl('料金とサービスの<br class="sp"><span class="ul">ご質問</span>', "Q&amp;A")}
+  <div class="faq f2 rv">{faq_items(SERVICE_QA)}</div>
+</div></section>
 {CTA}
 </main>""" + FOOTER
 
 
-def faq_items():
-    qa = [("解約はできますか？", "はい。最低契約期間はなく、1ヶ月ごとに解約できます。解約したい月の前月5日までにお申し出ください。"),
+# 答えは、料金表などページに載っている内容だけで書く（新しい約束を足さない）
+SERVICE_QA = [
+    ("初月5万円で何本投稿できますか？", "最大15投稿です。ショート動画を5本制作し、YouTube・TikTok・Instagramの3つに投稿します。YouTubeメインの場合は、横動画2本です。"),
+    ("2ヶ月目からの料金は？", "月15万円〜（税抜）の定額です。企画・台本・撮影・編集・投稿まで含めて、YouTubeメインなら毎月28投稿、Instagram・TikTokメインなら毎月24投稿です。"),
+    ("別でかかる費用はありますか？", "交通費と、2ヶ月目以降も続ける場合の初期構築費が別途かかります。"),
+    ("撮影に来てもらえますか？", "はい。貴社へ伺って撮影します。"),
+    ("どのSNSを選べばいいですか？", "オンライン30分の無料診断で、貴社が力を入れるべきSNSをお伝えします。SNSが貴社に合わない場合は、無理におすすめせず、はっきりお伝えします。")]
+
+
+def faq_items(qa=None):
+    qa = qa or [("解約はできますか？", "はい。最低契約期間はなく、1ヶ月ごとに解約できます。解約したい月の前月5日までにお申し出ください。"),
           ("どんな業種でも相談できますか？", "はい。医療・広告・美容など、業種を問わず支援しています。"),
           ("SNSの知識がなくても大丈夫ですか？", "大丈夫です。貴社にやっていただくのは撮影のみです。")]
     return "".join(f'<details><summary><span class="q">Q</span>{q}<span class="pm"></span></summary><div class="a">{a}</div></details>' for q, a in qa)
@@ -378,7 +426,7 @@ def works():
     ad = lambda n: f'<img src="assets/movie/{n}.jpg" alt="YouTubeサムネイル" loading="lazy">'
     th = lambda n: pic(n, "YouTubeサムネイル")
     a, c = "Web広告会社様のYouTube横動画", "医療クリニック様のYouTube横動画"
-    return head("実績｜株式会社NIKA", "BtoB集客チャンネルでYouTube経由の累計売上4,000万円、医療クリニックの横動画34万回再生、美容系TikTok 1本436万回再生。") + header("works.html") + page_hero(
+    return head("works.html", "SNS運用・YouTube運用の実績｜株式会社NIKA", "BtoB集客チャンネルでYouTube経由の累計売上4,000万円、医療クリニックの横動画34万回再生、美容系TikTok 1本436万回再生。") + header("works.html") + page_hero(
         "WORKS", "実績", "さまざまな業種の企業様の<br>SNS・YouTubeを支援してきました。") + f"""
 <main>
 {client(1, "Web広告会社様", pic("ch-ad", "Web広告会社様のYouTubeチャンネル"), "YouTube経由の売上", "4,000<em>万円</em>",
@@ -401,7 +449,7 @@ def works():
 
 # ------------------------------------------------------------------ COMPANY
 def company():
-    return head("会社案内｜株式会社NIKA", "株式会社NIKAの会社概要。") + header("company.html") + page_hero(
+    return head("company.html", "会社概要｜SNS総合支援の株式会社NIKA", "株式会社NIKAの会社概要。代表は田中勇士。SNS総合運用、AI検索対策、LINE公式アカウント構築、広告・採用動画の制作を行っています。") + header("company.html") + page_hero(
         "COMPANY", "会社案内", "株式会社NIKAの会社概要をご紹介します。") + f"""
 <main>
 <section class="sec" id="outline"><div class="wrap">
@@ -422,7 +470,7 @@ def company():
 def contact():
     svcs = ["SNS総合運用", "AI検索対策", "動画制作", "サービス紹介映像", "LINE構築", "まだ決まっていない"]
     checks = "".join(f'<label><input type="checkbox" name="service" value="{s}">{s}</label>' for s in svcs)
-    return head("お問い合わせ｜株式会社NIKA", "30分の無料診断のお申し込み・お問い合わせはこちらから。") + header("contact.html") + page_hero(
+    return head("contact.html", "SNS運用の無料診断・お問い合わせ｜株式会社NIKA", "オンライン30分の無料診断で、貴社とSNSの相性や力を入れるべきSNSをお伝えします。お申し込み・お問い合わせはこちらから。") + header("contact.html") + page_hero(
         "CONTACT", "お問い合わせ", "無料診断のお申し込みやご質問は<br>こちらのフォームからお送りください。") + f"""
 <main>
 <section class="sec warm"><div class="wrap ct">
@@ -458,3 +506,7 @@ if __name__ == "__main__":
                      ("company.html", company), ("contact.html", contact)]:
         (ROOT / name).write_text(fn(), encoding="utf-8")
         print("wrote", name)
+    # 検索エンジンに渡すページの一覧表
+    day = datetime.date.today().isoformat()
+    urls = "".join(f"<url><loc>{url(p)}</loc><lastmod>{day}</lastmod></url>" for p in ["index.html", "service.html", "works.html", "company.html", "contact.html"])
+    (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n', encoding="utf-8")
