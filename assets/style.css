@@ -1473,3 +1473,7 @@ section{position:relative}
 /* 撮影のみ：帯は文全体に */
 .onlyb b{margin:0;padding:0 .35em}
 @media (max-width:640px){.onlyb b{font-size:clamp(16px,5vw,30px);padding:0 .3em}}
+/* 撮影のみ：文字を覆うオレンジの帯＋白文字（上のカードと同じ幅） */
+.onlyb b{display:block;background:var(--grad);color:#fff;padding:20px 12px;line-height:1.4;font-size:38px;letter-spacing:.02em;border-radius:14px}
+@media (max-width:1080px){.onlyb b{font-size:32px;padding:16px 10px}}
+@media (max-width:640px){.onlyb b{font-size:clamp(17px,5.3vw,32px);padding:14px 6px;letter-spacing:0;border-radius:12px}}
