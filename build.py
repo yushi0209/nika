@@ -27,7 +27,7 @@ def head(title, desc):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=1229d">
+<link rel="stylesheet" href="assets/style.css?v=1229f">
 </head>
 <body>"""
 
@@ -82,7 +82,7 @@ FOOTER = """
     <p class="copy">© NIKA Inc. All Rights Reserved.</p>
   </div>
 </footer>
-<script src="assets/main.js?v=1229d"></script>
+<script src="assets/main.js?v=1229f"></script>
 </body>
 </html>
 """
@@ -358,16 +358,44 @@ def faq_items():
 
 
 # ------------------------------------------------------------------ WORKS
+def client(no, cat, screen, k, v, d, facts, groups, note=""):
+    # 実績1社分：左にチャンネル画面（ノートPCの枠）、右に成果、下にサムネイルと動画の画面
+    fx = "".join(f"<li><small>{a}</small><b>{b}</b></li>" for a, b in facts)
+    gs = "".join(f'<div class="g g{len(items)}"><p>{t}</p><ul>{"".join(f"<li>{x}</li>" for x in items)}</ul></div>' for t, items in groups)
+    return f"""<section class="s2 cl{" warm" if no % 2 == 0 else ""}"><div class="wrap">
+  <div class="cl-top rv">
+    <div class="laptop"><div class="lid">{screen}</div><div class="base"></div></div>
+    <div class="cl-tx"><span class="cat">{cat}</span>
+      <h2>{k}<b>{v}</b></h2>
+      <p class="d">{d}</p>
+      <ul class="fx">{fx}</ul>{f'<p class="nt">{note}</p>' if note else ""}
+    </div>
+  </div>
+  <div class="cl-im rv">{gs}</div>
+</div></section>
+"""
+
+
 def works():
-    def st(items):
-        return '<div class="st3">' + "".join(f"<div><small>{k}</small><b>{v}</b></div>" for k, v in items) + "</div>"
+    ad = lambda n: f'<img src="assets/movie/{n}.jpg" alt="YouTubeサムネイル" loading="lazy">'
+    th = lambda n: pic(n, "YouTubeサムネイル")
+    a, c = "Web広告会社様のYouTube横動画", "医療クリニック様のYouTube横動画"
     return head("実績｜株式会社NIKA", "BtoB集客チャンネルでYouTube経由の累計売上4,000万円、医療クリニックの横動画34万回再生、美容系TikTok 1本436万回再生。") + header("works.html") + page_hero(
         "WORKS", "実績", "さまざまな業種の企業様の<br>SNS・YouTubeを支援してきました。") + f"""
 <main>
-<section class="s2"><div class="wrap">
-  {cases(True)}
-</div></section>
-{reel()}
+{client(1, "Web広告会社様", pic("ch-ad", "Web広告会社様のYouTubeチャンネル"), "YouTube経由の売上", "4,000<em>万円</em>",
+        "集客用チャンネルの企画から運用までを担当し<br>動画から相談と売上が生まれています",
+        [("見込み客の獲得", "毎月<em>50件</em>"), ("投稿した動画", "<em>50本</em>")],
+        [("サムネイル", [ad("ad1"), ad("ad3"), ad("ad2")]), ("動画の画面", [movie("v1", a), movie("v2", a)])])}
+{client(2, "医療クリニック様", pic("ch-clinic", "医療クリニック様のYouTubeチャンネル"), "横動画1本の再生数", "34<em>万回</em>",
+        "クリニックの公式YouTubeの運用を担当し<br>患者様に見つけてもらえる発信を続けています",
+        [("チャンネル登録者", "1年で<em>2,000人</em>突破"), ("内視鏡検査の数（月）", "約250件→<em>400件超</em>")],
+        [("サムネイル", [th("th1"), th("th2"), th("th5")]), ("動画の画面", [movie("k4", c), movie("m6", c)])],
+        "※検査数は1年間の変化で、YouTubeと広告運用を掛け合わせた結果です")}
+{client(3, "美容系インフルエンサー様", pic("ch-tiktok", "美容系インフルエンサー様のTikTokアカウント"), "動画1本の再生数", "436<em>万回</em>",
+        "TikTokの企画から制作までを担当し<br>10万回再生以上の動画を複数制作しました",
+        [("フォロワー", "<em>4.7万人</em>"), ("累計いいね", "<em>141万</em>")],
+        [("投稿した動画", [pic(f"tk{i}", "TikTokの動画") for i in range(1, 9)])])}
 <div class="gap"></div>
 {CTA}
 </main>""" + FOOTER
@@ -395,7 +423,7 @@ def company():
 
 # ------------------------------------------------------------------ CONTACT
 def contact():
-    svcs = ["SNS総合運用", "YouTube運用代行", "AI検索対策", "動画制作・LINE構築", "まだ決まっていない"]
+    svcs = ["SNS総合運用", "YouTube運用代行", "AI検索対策", "動画制作", "サービス紹介映像", "LINE構築", "まだ決まっていない"]
     checks = "".join(f'<label><input type="checkbox" name="service" value="{s}">{s}</label>' for s in svcs)
     return head("お問い合わせ｜株式会社NIKA", "30分の無料診断のお申し込み・お問い合わせはこちらから。") + header("contact.html") + page_hero(
         "CONTACT", "お問い合わせ", "無料診断のお申し込みやご質問は<br>こちらのフォームからお送りください。", "", pic("soudan", "オンライン相談の様子")) + f"""
@@ -403,11 +431,11 @@ def contact():
 <section class="sec warm"><div class="wrap ct">
   <div class="side rv">
     <h2><span class="ul">30分の無料診断</span>で<br>貴社とSNSの相性を<br>お伝えします</h2>
-    <p>いまの集客の状況をうかがい、どのSNSで、どんな発信をすれば成果につながるかをお伝えします。</p>
+    <p>いまの集客の状況をうかがい<br>成果につながるSNSと発信の内容をお伝えします。</p>
     <div class="points">
       <div><b>01</b>事前準備はいりません</div>
       <div><b>02</b>オンラインで30分</div>
-      <div><b>03</b>合わない場合も正直にお伝えします</div>
+      <div class="hi"><b>03</b><span>貴社とSNSの相性が悪い場合は<br><em>はっきりお伝えいたします</em></span></div>
     </div>
   </div>
   <form id="contact-form" class="form rv d2" data-endpoint="{FORM_ENDPOINT}">

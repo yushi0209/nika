@@ -1192,3 +1192,53 @@ section{position:relative}
 .co .outline dd small{display:inline-block;font-size:15px;color:var(--ink2);margin-left:10px}
 @media (max-width:760px){.co .outline>div{grid-template-columns:104px minmax(0,1fr)}.co .outline dt,.co .outline dd{font-size:15px}.co .outline dd small{display:block;margin:2px 0 0;font-size:13px}}
 @media (max-width:385px){.co .outline>div{grid-template-columns:96px minmax(0,1fr)}.co .outline dt,.co .outline dd{font-size:14px}}
+
+/* 12/29 実績ページ：1社ずつ1画面で紹介 */
+.cl{padding:44px 0 48px!important}
+.cl-top{display:grid;grid-template-columns:560px minmax(0,1fr);gap:52px;align-items:center}
+.cl .laptop{margin:0}.cl .laptop .lid img{aspect-ratio:16/9.6;object-position:center top;background:#fff}
+.cl-tx .cat{display:inline-block;background:var(--o2);color:#fff;font-size:19px;font-weight:900;line-height:1.4;padding:6px 24px;border-radius:99px}
+.cl-tx h2{margin:18px 0 0;font-size:26px;font-weight:900;line-height:1.3}
+.cl-tx h2 b{display:block;font-size:92px;font-weight:800;font-family:var(--en);line-height:1.05;color:var(--o2);letter-spacing:-.02em;white-space:nowrap}
+.cl-tx h2 em{font-style:normal;font-family:var(--jp);font-size:40px;font-weight:900;margin-left:4px;letter-spacing:0}
+.cl-tx .d{margin:12px 0 0;font-size:18px;font-weight:700;line-height:1.7;color:var(--ink)}
+.cl-tx .fx{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cl-tx .fx li{background:#fff;border:2px solid var(--o1);border-radius:14px;padding:13px 6px 14px;text-align:center}
+.cl-tx .fx small{display:block;font-size:16px;font-weight:700;line-height:1.4}
+.cl-tx .fx b{display:block;margin-top:3px;font-size:19px;font-weight:900;line-height:1.35;white-space:nowrap}
+.cl-tx .fx em{font-style:normal;font-size:27px;color:var(--o2)}
+.cl-tx .nt{margin:9px 0 0;font-size:14px;line-height:1.5;color:var(--ink2)}
+.cl-im{display:flex;gap:26px;margin-top:26px}
+.cl-im .g3{flex:3 1 0;min-width:0}.cl-im .g2{flex:2 1 0;min-width:0}.cl-im .g8{flex:1;min-width:0}
+.cl-im p{margin:0 0 8px;font-size:17px;font-weight:900;line-height:1.4;padding-left:12px;border-left:5px solid var(--o2)}
+.cl-im ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.cl-im .g3 ul{grid-template-columns:repeat(3,minmax(0,1fr))}.cl-im .g2 ul{grid-template-columns:repeat(2,minmax(0,1fr))}.cl-im .g8 ul{grid-template-columns:repeat(8,minmax(0,1fr))}
+.cl-im li{border-radius:10px;overflow:hidden;box-shadow:0 8px 20px rgba(80,30,10,.16);background:#111}
+.cl-im img,.cl-im video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.cl-im .g8 img{aspect-ratio:3/4}
+@media (max-width:1180px){.cl-top{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}.cl-tx h2 b{font-size:72px}.cl-tx h2 em{font-size:32px}.cl-tx .d{font-size:16px}.cl-tx .fx small{font-size:14px}.cl-tx .fx b{font-size:15px}.cl-tx .fx em{font-size:20px}}
+@media (max-width:860px){.cl{padding:36px 0!important}.cl-top{grid-template-columns:minmax(0,1fr);gap:18px}.cl-tx{text-align:center}.cl-tx .cat{font-size:17px;padding:5px 20px}.cl-tx h2{margin-top:10px;font-size:20px}.cl-tx h2 b{font-size:66px}.cl-tx h2 em{font-size:30px}.cl-tx .d{font-size:15px;margin-top:8px}
+.cl-tx .fx{gap:8px;margin-top:14px}.cl-tx .fx li{padding:10px 2px}.cl-tx .fx small{font-size:13px}.cl-tx .fx b{font-size:13px;letter-spacing:-.03em}.cl-tx .fx em{font-size:19px}.cl-tx .nt{font-size:12px;text-align:left}
+.cl-im{flex-direction:column;gap:14px;margin-top:18px}.cl-im p{font-size:15px;margin-bottom:6px}.cl-im ul{gap:7px}.cl-im .g8 ul{grid-template-columns:repeat(4,minmax(0,1fr))}.cl-im li{border-radius:7px}}
+/* 12/29 お問い合わせ：項目を縦1列に（左に項目名、右に入力欄）・左の3点を大きく */
+.ct{grid-template-columns:.86fr 1.14fr;gap:48px}
+.ct .fields{grid-template-columns:minmax(0,1fr);gap:12px}
+.ct .field{display:grid;grid-template-columns:186px minmax(0,1fr);gap:14px;align-items:center}
+.ct .field>label,.ct .field>.lb{margin:0;justify-content:space-between;font-size:16px;gap:6px;white-space:nowrap}
+.ct .field .lb{align-self:start;padding-top:9px}.ct .field:has(textarea) label{align-self:start;padding-top:12px}
+.ct .checks{grid-template-columns:repeat(2,minmax(0,1fr))}.ct .checks label{justify-content:flex-start;font-size:15px;gap:9px}
+.ct .checks label:last-child{grid-column:1/-1}
+.ct .points{gap:14px;margin-top:26px}
+.ct .points div{font-size:22px;font-weight:900;padding:20px 22px;gap:16px;line-height:1.5}.ct .points b{font-size:26px}
+.ct .points .hi{border:3px solid var(--o2)}.ct .points .hi span{font-size:19px;white-space:nowrap}.ct .points .hi em{font-style:normal;font-size:25px;color:var(--o2)}
+.ct .side p{font-size:17px;line-height:1.8}
+@media (max-width:1180px){.ct{gap:26px}.ct .field{grid-template-columns:minmax(0,1fr);gap:7px}.ct .field>label,.ct .field>.lb{justify-content:flex-start;padding:0!important}.ct .points div{font-size:18px;padding:14px;gap:10px}.ct .points .hi span{font-size:15px}.ct .points .hi em{font-size:19px}}
+@media (max-width:860px){.ct{grid-template-columns:minmax(0,1fr)}.ct .field{gap:6px}.ct .points{gap:8px}.ct .points div{font-size:18px;padding:12px 14px}.ct .points b{font-size:20px}.ct .points .hi span{font-size:15.5px}.ct .points .hi em{font-size:20px}.ct .checks label{font-size:13px}}
+.cl .laptop .lid img[src*="ch-ad"]{object-fit:contain}
+.cl-tx .nt{text-align:left;max-width:none}
+.sec:has(>.ct){padding:38px 0}
+.ct .checks label{margin:0}
+@media (min-width:1181px){.ct .field{grid-template-columns:208px minmax(0,1fr);gap:12px}.ct .field input[type=text],.ct .field input[type=email],.ct .field input[type=tel]{padding:11px 16px}.ct .fields{gap:10px}.ct .form{padding:24px 28px}.ct .checks label{font-size:14px;padding:9px 8px}.ct .checks{gap:7px}.ct .side p{white-space:nowrap}}
+@media (max-width:1180px){.ct .checks label{padding:10px 9px}}
+@media (max-width:385px){.ct .checks label{font-size:11.5px;padding:10px 6px;gap:5px}.ct .checks input{width:15px;height:15px}}
+@media (min-width:861px) and (max-width:1180px){.cl-tx .nt{font-size:12.5px}}
