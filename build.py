@@ -26,8 +26,8 @@ def head(title, desc):
 <link rel="icon" href="assets/mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=1229i">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&family=M+PLUS+Rounded+1c:wght@900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=1229n">
 </head>
 <body>"""
 
@@ -42,7 +42,7 @@ def header(cur):
   <div class="wrap">
     <a href="index.html" class="logo"><img src="assets/mark.png" alt=""><span>NIKA</span></a>
     <nav class="gnav">{links}
-      <a href="contact.html" class="btn sm">無料診断を申し込む<span class="arw"></span></a>
+      <a href="contact.html" class="btn sm">無料診断に申し込む<span class="arw"></span></a>
     </nav>
     <button class="menu-btn" aria-label="メニュー"><span></span><span></span></button>
   </div>
@@ -58,7 +58,7 @@ CTA = """
       <li><small>STEP 2</small><b>日程を決める</b></li>
       <li><small>STEP 3</small><b>オンラインで30分</b></li>
     </ol>
-    <a href="contact.html" class="btn white">無料診断を申し込む<span class="arw"></span></a>
+    <a href="contact.html" class="btn white big"><span class="b2"><small>オンライン30分で終わる</small>無料診断に申し込む</span><span class="arw"></span></a>
   </div>
 </div></div>"""
 
@@ -82,7 +82,7 @@ FOOTER = """
     <p class="copy">© NIKA Inc. All Rights Reserved.</p>
   </div>
 </footer>
-<script src="assets/main.js?v=1229i"></script>
+<script src="assets/main.js?v=1229n"></script>
 </body>
 </html>
 """
@@ -149,7 +149,7 @@ def band(kind="a"):
     return f"""<div class="dx-sec"><div class="wrap"><div class="dx {kind} rv">
   <div class="ph">{pic(img, alt)}{name}</div>
   <div class="tx"><h2>{h}</h2><ul>{lis}</ul>
-    <a href="contact.html" class="btn">無料診断を申し込む<span class="arw"></span></a></div>
+    <a href="contact.html" class="btn big"><span class="b2"><small>オンライン30分で終わる</small>無料診断に申し込む</span><span class="arw"></span></a></div>
 </div></div></div>"""
 
 
@@ -178,10 +178,11 @@ def cases(full=False):
 def reel():
     # 実績の横動画がゆっくり流れる帯（同じ並びを2回つなげて切れ目をなくす）
     c, a = "医療クリニック様のYouTube横動画", "Web広告会社様のYouTube横動画"
+    s = "住宅業界向けコンサル会社様のYouTube横動画"
     # 検査の場面は胃カメラ(k1)と大腸カメラ(k4)の2本だけ。間に別の動画を4本はさみ、画面に同時に出ないようにする
-    items = [movie("k1", c), movie("v1", a), movie("m4", c), movie("m2", c), movie("v3", a),
-             movie("k4", c), movie("m6", c), movie("v2", a), movie("m5", c), movie("m7", c)]
-    thumbs = ["th1", "th3", "ad", "th2", "th5", "ad2", "th4"]
+    items = [movie("k1", c), movie("u1", s), movie("v1", a), movie("m4", c), movie("v3", a),
+             movie("k4", c), movie("u2", s), movie("m6", c), movie("v2", a), movie("m5", c)]
+    thumbs = ["th1", "th-su1", "ad", "th-bu2", "th3", "ad2", "th-bu1", "th2", "th5", "th4"]
     row = "".join(f"<li>{x}</li>" for x in items)
     row2 = "".join("<li>" + ('<img src="assets/movie/ad1.jpg" alt="YouTubeサムネイル">' if x == "ad" else
                              '<img src="assets/movie/ad3.jpg" alt="YouTubeサムネイル">' if x == "ad2" else pic(x, "YouTubeサムネイル")) + "</li>" for x in thumbs)
@@ -200,15 +201,14 @@ def index():
   <div class="wrap">
     <div>
       <div class="eyebrow fade-in">SUBSCRIPTION SNS SUPPORT</div>
-      <h1><span class="row"><span>SNSを<span class="ul grad-t">定額</span>で</span></span><span class="row"><span><span class="ul">丸ごと</span>任せる</span></span></h1>
-      <p class="lead fade-in" style="animation-delay:.5s">TikTok・Instagram・YouTubeの<br class="sp">企画から投稿まで<br>すべてNIKAが引き受けます</p>
+      <h1><span class="row"><span>SNSを<span class="ul grad-t">定額</span>で</span></span><span class="row"><span>丸ごと<span class="pop"><i>お</i><i>任</i><i>せ</i><i>！</i></span></span></span></h1>
+      <p class="lead fade-in" style="animation-delay:.5s">TikTok・Instagram・YouTubeの<br class="sp">企画から投稿まで<br>SNSマーケティングを<br class="sp">総合的に支援いたします。</p>
       <div class="price fade-in" style="animation-delay:.65s">
         <p class="from">月<b>5</b>万円から<span class="ul">運用可能</span><small>初月・税抜</small></p>
       </div>
       <div class="ctas fade-in" style="animation-delay:.8s">
-        <div class="cta-box"><span class="cta-note">事前準備なし・30分</span>
-          <a href="contact.html" class="btn">無料診断を申し込む<span class="arw"></span></a></div>
-        <a href="service.html#price" class="btn line">料金を見る<span class="arw"></span></a>
+        <div class="cta-box"><a href="contact.html" class="btn big"><span class="b2"><small>オンライン30分で終わる</small>無料診断に申し込む</span><span class="arw"></span></a></div>
+        <a href="service.html#price" class="btn line big">料金を見る<span class="arw"></span></a>
       </div>
     </div>
     {screens()}
@@ -304,30 +304,29 @@ def service():
     anchors = '<div class="anchor-nav fade-in">' + "".join(
         f'<a href="#{a}">{t}</a>' for a, t in [("sns", "SNS総合運用"), ("price", "料金"), ("other", "その他のサービス"), ("flow", "運用開始までの流れ")]) + "</div>"
     jobs = [("企画・台本", "kikaku"), ("撮影", "satsuei"), ("編集", "henshu"), ("投稿", "toiawase"), ("月1回の振り返り", "furikaeri")]
-    other = [("youtube", "YouTube運用代行", pic("th5", "制作したサムネイル"), "チャンネル設計から分析まで<br>本格的に運用します", "お見積り"),
-             ("aio", "AI検索対策", pic("kensaku", "検索で調べる様子"), "AIに聞かれたときに<br>貴社が紹介されやすくします", "月<b>1</b>万円"),
+    other = [("aio", "AI検索対策", pic("kensaku", "検索で調べる様子"), "AIに聞かれたときに<br>貴社が紹介されやすくします", "月<b>1</b>万円"),
              ("line", "LINE構築", pic("toiawase", "問い合わせが届いた様子"), "公式アカウントの構築から<br>配信の運用まで行います", "初期<b>10</b>万円＋月<b>1</b>万円"),
              ("video", "広告・採用動画の制作", pic("henshu", "動画編集の様子"), "SNS広告や採用で使う<br>動画を制作します", "お見積り")]
-    return head("サービス｜株式会社NIKA", "SNS総合運用（初月5万円から運用可能な定額制）、YouTube運用代行、AI検索対策、LINE構築、動画制作。") + header("service.html") + page_hero(
+    return head("サービス｜株式会社NIKA", "SNS総合運用（初月5万円から運用可能な定額制）、AI検索対策、LINE構築、動画制作。") + header("service.html") + page_hero(
         "SERVICE", "サービス",
         "集客に必要な発信を<br>ひとつの窓口でまとめて引き受けます。", anchors, pic("satsuei", "撮影の様子")) + f"""
 <main>
 <section class="sec" id="sns"><div class="wrap">
   {ttl('3つのSNSを<br class="sp"><span class="ul">定額で丸ごと</span>運用', "SNS")}
   <ul class="jobs rv">{"".join(f'<li>{pic(im, t)}<b>{t}</b></li>' for t, im in jobs)}</ul>
-  <p class="jobs-n rv">すべてNIKAが担当します</p>
+  <div class="onlyb rv"><span>貴社にやっていただくのは</span><b>撮影<em>のみ</em></b><p>企画から投稿・振り返りまで<br class="sp">すべてNIKAが担当します</p></div>
 </div></section>
 
 <section class="sec warm" id="price"><div class="wrap">
   {ttl('<span class="ul">初月5万円</span>から<br class="sp">運用できます', "Price")}
-  <div class="pr2 rv">
-    <div class="pc1 main"><span class="lb">初月お試しプラン</span><p class="yen"><b>5</b>万円〜</p>
-      <div class="or"><div>ショート動画<b>5<em>本</em></b></div><i>または</i><div>横動画<b>2<em>本</em></b></div></div></div>
-    <i class="ar"></i>
-    <div class="pc1"><span class="lb gr">2ヶ月目以降</span><p class="yen"><small>月</small><b>15</b>万円〜</p>
-      <div class="or"><div>YouTube主軸<b><em>毎月</em>28<em>投稿</em></b><small>横動画4本＋切り抜き8本</small></div><i>または</i><div>Instagram・TikTok<b><em>毎月</em>24<em>投稿</em></b><small>ショート動画8本</small></div></div></div>
-    <p class="inc">企画・台本・撮影・編集・投稿<br class="sp"> すべて込み</p>
-  </div>
+  <div class="ptb rv"><table>
+    <thead><tr><th></th><th><small>初月</small>お試しプラン</th><th><small>2ヶ月目以降</small>定額運用</th></tr></thead>
+    <tbody>
+      <tr class="y"><th>料金</th><td><b>5</b>万円〜</td><td>月<b>15</b>万円〜</td></tr>
+      <tr><th>YouTube<br class="sp">主軸</th><td>横動画<br class="sp"><b>2</b>本</td><td><span>毎月<b>28</b>投稿</span><small>横動画4本<br class="sp">＋切り抜き8本</small></td></tr>
+      <tr><th>Instagram<br>TikTok主軸</th><td>ショート動画<br class="sp"><b>5</b>本</td><td><span>毎月<b>24</b>投稿</span><small>ショート動画8本</small></td></tr>
+      <tr class="in"><th>含まれる<br class="sp">内容</th><td colspan="2">企画・台本・撮影・編集・投稿 <br class="sp">すべて込み</td></tr>
+    </tbody></table></div>
   <p class="pr-n rv"><span>※税抜。交通費は別途。</span><span>お試しは1社1回限り、1ヶ月だけでもOK。</span><span>初期構築費は継続時のみ</span></p>
   <dl class="cond rv">
     <div><dt>契約期間</dt><dd>最低契約期間なし<br>1ヶ月ごとの自動更新</dd></div>
@@ -353,7 +352,7 @@ def service():
 def faq_items():
     qa = [("解約はできますか？", "はい。最低契約期間はなく、1ヶ月ごとに解約できます。解約したい月の前月5日までにお申し出ください。"),
           ("どんな業種でも相談できますか？", "はい。医療・広告・美容など、業種を問わず支援しています。"),
-          ("SNSの知識がなくても大丈夫ですか？", "大丈夫です。お願いするのは、動画への出演と内容の確認だけです。")]
+          ("SNSの知識がなくても大丈夫ですか？", "大丈夫です。貴社にやっていただくのは撮影のみです。")]
     return "".join(f'<details><summary><span class="q">Q</span>{q}<span class="pm"></span></summary><div class="a">{a}</div></details>' for q, a in qa)
 
 
@@ -412,7 +411,7 @@ def company():
     <dl class="outline">
       <div><dt>会社名</dt><dd>株式会社NIKA（NIKA Inc.）<small>※2027年6月 設立予定</small></dd></div>
       <div><dt>代表</dt><dd>田中 勇士</dd></div>
-      <div><dt>事業内容</dt><dd>SNS総合運用<br class="sp">（TikTok・Instagram・YouTube）<br>YouTube運用代行<br>AI検索対策（AIO・LLMO対策）<br>LINE公式アカウント構築<br>広告・採用動画の制作</dd></div>
+      <div><dt>事業内容</dt><dd>SNS総合運用<br class="sp">（TikTok・Instagram・YouTube）<br>AI検索対策（AIO・LLMO対策）<br>LINE公式アカウント構築<br>広告・採用動画の制作</dd></div>
       <div><dt>制作実績</dt><dd>20社以上のSNS・YouTube制作</dd></div>
       <div><dt>お問い合わせ</dt><dd><a href="contact.html" style="color:var(--o2);font-weight:700">お問い合わせフォーム</a>より<br class="sp">ご連絡ください</dd></div>
     </dl>
@@ -423,7 +422,7 @@ def company():
 
 # ------------------------------------------------------------------ CONTACT
 def contact():
-    svcs = ["SNS総合運用", "YouTube運用代行", "AI検索対策", "動画制作", "サービス紹介映像", "LINE構築", "まだ決まっていない"]
+    svcs = ["SNS総合運用", "AI検索対策", "動画制作", "サービス紹介映像", "LINE構築", "まだ決まっていない"]
     checks = "".join(f'<label><input type="checkbox" name="service" value="{s}">{s}</label>' for s in svcs)
     return head("お問い合わせ｜株式会社NIKA", "30分の無料診断のお申し込み・お問い合わせはこちらから。") + header("contact.html") + page_hero(
         "CONTACT", "お問い合わせ", "無料診断のお申し込みやご質問は<br>こちらのフォームからお送りください。", "", pic("soudan", "オンライン相談の様子")) + f"""
