@@ -1313,3 +1313,8 @@ section{position:relative}
 .sp15 .a>div{align-items:center}.sp15 .a img{aspect-ratio:9/16;height:auto;box-shadow:0 0 0 1px #e9d9cf}
 @media (max-width:385px){.ptb td{letter-spacing:-.05em}.ptb td b{font-size:26px}.ptb .y td b{font-size:34px}.cmp td.me .nw{letter-spacing:-.04em}}
 @media (max-width:385px){.dx li{letter-spacing:-.06em}}
+.onlyb{padding:26px 24px}.onlyb>span{font-size:40px}.onlyb b{font-size:104px}
+.ba .new .chips span{font-size:30px}
+@media (max-width:1180px){.onlyb>span{font-size:32px}.onlyb b{font-size:84px}}
+@media (max-width:760px){.onlyb{padding:18px 8px 20px}.onlyb>span{font-size:23px}.onlyb b{font-size:72px}.ba .new .chips span{font-size:24px}}
+.phero.v2 .wrap{grid-template-columns:minmax(0,1fr)!important}

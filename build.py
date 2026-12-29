@@ -27,7 +27,7 @@ def head(title, desc):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=1229s">
+<link rel="stylesheet" href="assets/style.css?v=1229u">
 </head>
 <body>"""
 
@@ -82,7 +82,7 @@ FOOTER = """
     <p class="copy">© NIKA Inc. All Rights Reserved.</p>
   </div>
 </footer>
-<script src="assets/main.js?v=1229s"></script>
+<script src="assets/main.js?v=1229u"></script>
 </body>
 </html>
 """
@@ -229,10 +229,10 @@ def index():
 </div></section>
 
 <section class="s2 only"><div class="wrap">
-  <p class="answer rv">NIKAに任せると<br class="sp"><b>出演と確認だけ</b></p>
+  <p class="answer rv">貴社にやっていただくのは<br class="sp"><b>撮影のみ</b></p>
   <div class="ba rv">
     <div class="row old"><div class="lab">自社で<br>やると</div><div class="chips"><span>企画</span><span>台本</span><span>撮影</span><span>編集</span><span>投稿</span><span>分析</span></div></div>
-    <div class="row new"><div class="lab">NIKAに<br>任せると</div><div class="arrow">企画から分析まで<br class="sp">すべてNIKA</div><div class="chips"><span>動画に<br>出演</span><span>内容の<br>確認</span></div></div>
+    <div class="row new"><div class="lab">NIKAに<br>任せると</div><div class="arrow">企画から分析まで<br class="sp">すべてNIKA</div><div class="chips"><span>撮影のみ</span></div></div>
   </div>
 </div></section>
 
@@ -308,12 +308,12 @@ def service():
              ("video", "広告・採用動画の制作", pic("henshu", "動画編集の様子"), "SNS広告や採用で使う<br>動画を制作します", "お見積り")]
     return head("サービス｜株式会社NIKA", "SNS総合運用（初月5万円から運用可能な定額制）、AI検索対策、LINE構築、動画制作。") + header("service.html") + page_hero(
         "SERVICE", "サービス",
-        "集客に必要な発信を<br>ひとつの窓口でまとめて引き受けます。", anchors, pic("satsuei", "撮影の様子")) + f"""
+        "集客に必要な発信を<br>ひとつの窓口でまとめて引き受けます。", anchors) + f"""
 <main>
 <section class="sec" id="sns"><div class="wrap">
   {ttl('3つのSNSを<br class="sp"><span class="ul">定額で丸ごと</span>運用', "SNS")}
   <ul class="jobs rv">{"".join(f'<li>{pic(im, t)}<b>{t}</b></li>' for t, im in jobs)}</ul>
-  <div class="onlyb rv"><span>貴社にやっていただくのは</span><b>撮影<em>のみ</em></b><p>企画から投稿・振り返りまで<br class="sp">すべてNIKAが担当します</p></div>
+  <div class="onlyb rv"><span>貴社にやっていただくのは</span><b>撮影<em>のみ</em></b></div>
 </div></section>
 
 <section class="sec warm" id="price"><div class="wrap">
@@ -402,7 +402,7 @@ def works():
 # ------------------------------------------------------------------ COMPANY
 def company():
     return head("会社案内｜株式会社NIKA", "株式会社NIKAの会社概要。") + header("company.html") + page_hero(
-        "COMPANY", "会社案内", "株式会社NIKAの会社概要をご紹介します。", "", pic("kikaku", "企画会議の様子")) + f"""
+        "COMPANY", "会社案内", "株式会社NIKAの会社概要をご紹介します。") + f"""
 <main>
 <section class="sec" id="outline"><div class="wrap">
   {ttl('<span class="ul">会社概要</span>', "Company")}
@@ -424,7 +424,7 @@ def contact():
     svcs = ["SNS総合運用", "AI検索対策", "動画制作", "サービス紹介映像", "LINE構築", "まだ決まっていない"]
     checks = "".join(f'<label><input type="checkbox" name="service" value="{s}">{s}</label>' for s in svcs)
     return head("お問い合わせ｜株式会社NIKA", "30分の無料診断のお申し込み・お問い合わせはこちらから。") + header("contact.html") + page_hero(
-        "CONTACT", "お問い合わせ", "無料診断のお申し込みやご質問は<br>こちらのフォームからお送りください。", "", pic("soudan", "オンライン相談の様子")) + f"""
+        "CONTACT", "お問い合わせ", "無料診断のお申し込みやご質問は<br>こちらのフォームからお送りください。") + f"""
 <main>
 <section class="sec warm"><div class="wrap ct">
   <div class="side rv">
