@@ -27,7 +27,7 @@ def head(title, desc):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&family=M+PLUS+Rounded+1c:wght@900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=1229n">
+<link rel="stylesheet" href="assets/style.css?v=1229q">
 </head>
 <body>"""
 
@@ -82,7 +82,7 @@ FOOTER = """
     <p class="copy">© NIKA Inc. All Rights Reserved.</p>
   </div>
 </footer>
-<script src="assets/main.js?v=1229n"></script>
+<script src="assets/main.js?v=1229q"></script>
 </body>
 </html>
 """
@@ -144,7 +144,7 @@ def band(kind="a"):
               ["貴社とSNSの相性", "力を入れるべきSNS", "成果につながる発信の内容"]),
         "b": ("soudan", "オンライン相談の様子", "",
               '貴社なら<br class="sp">どんな動画で<br>集客できるか<br class="sp"><span class="ul">無料</span>でお伝えします',
-              ["オンラインで30分", "事前準備なし", "合わない場合も正直に回答"])}[kind]
+              ["オンラインで30分", "事前準備なし", "SNSが貴社に合わない場合は<br>無理におすすめせず<br class=\"sp\">はっきりお伝えします"])}[kind]
     lis = "".join(f"<li>{x}</li>" for x in li)
     return f"""<div class="dx-sec"><div class="wrap"><div class="dx {kind} rv">
   <div class="ph">{pic(img, alt)}{name}</div>
@@ -254,13 +254,11 @@ def index():
 {band("a")}
 
 <section class="s2 full" id="plan"><div class="wrap">
-  <div class="t2 rv"><h2 class="h28"><span><b>初月5万円〜</b></span><span>2ヶ月目から</span><span><b>最大28本</b>の投稿が可能</span></h2><span>Price</span></div>
-  <div class="spread2 rv">
-    <div class="src"><div class="shot">{movie("m6", "横動画")}</div><p>横動画 <b>4</b>本</p></div>
-    <i class="ar"></i>
-    <div class="src"><div class="kiri">{"".join(f'<img src="assets/movie/{m}.jpg?v=2" alt="" loading="lazy">' for m in ["m1", "m4", "m5", "m2", "m7", "m6", "hero", "m3"])}</div><p>切り抜き <b>8</b>本</p></div>
-    <i class="ar"></i>
-    <ul><li><img src="assets/pic/logo-youtube.png" alt="">YouTube<b>12</b></li><li><img src="assets/pic/logo-tiktok.png" alt="">TikTok<b>8</b></li><li><img src="assets/pic/logo-instagram.png" alt="">Instagram<b>8</b></li></ul>
+  <div class="t2 rv"><h2 class="h28"><span><b>初月5万円</b>から</span><span><b>最大15本</b>の投稿が可能</span></h2><span>Price</span></div>
+  <div class="sp15 rv">
+    <div class="a"><p>ショート動画を<b>5</b>本制作</p><div>{"".join(f'<img src="assets/pic/sh{m}.jpg" alt="" loading="lazy">' for m in range(1, 6))}</div></div>
+    <i></i>
+    <div class="b"><p>3つのSNSに投稿</p><ul><li><img src="assets/pic/logo-youtube.png" alt="">YouTube<b>5</b></li><li><img src="assets/pic/logo-tiktok.png" alt="">TikTok<b>5</b></li><li><img src="assets/pic/logo-instagram.png" alt="">Instagram<b>5</b></li></ul></div>
   </div>
 </div></section>
 
@@ -269,7 +267,7 @@ def index():
   <div class="cmp rv"><table>
     <thead><tr><th></th><th class="me"><img src="assets/mark-white.png" alt="">NIKA</th><th>一般的な相場</th></tr></thead>
     <tbody>
-      <tr><th>月額</th><td class="me"><span class="k1">初月</span><span class="nw"><b>5</b>万円〜</span></td><td><small>YouTubeだけで</small>月20万〜60万円<small class="m">Instagramだけで</small>月20万〜30万円</td></tr>
+      <tr><th>月額</th><td class="me"><span class="all">全SNSを<br class="sp">一括運用</span><span class="nw"><i>初月</i><b>5</b>万円〜</span></td><td><small>YouTubeだけで</small>月20万〜60万円<small class="m">Instagramだけで</small>月20万〜30万円</td></tr>
       <tr><th>最低契約期間</th><td class="me"><b class="jp">なし</b></td><td>6ヶ月〜1年の<br class="sp">場合あり</td></tr>
     </tbody></table>
     <p>※NIKAは税抜で、2ヶ月目からは月15万円〜です。交通費と初期構築費は別途。相場は公開情報をもとにした目安です（2026年12月 当社調べ）</p></div>
@@ -324,7 +322,7 @@ def service():
     <tbody>
       <tr class="y"><th>料金</th><td><b>5</b>万円〜</td><td>月<b>15</b>万円〜</td></tr>
       <tr><th>YouTube<br class="sp">主軸</th><td>横動画<br class="sp"><b>2</b>本</td><td><span>毎月<b>28</b>投稿</span><small>横動画4本<br class="sp">＋切り抜き8本</small></td></tr>
-      <tr><th>Instagram<br>TikTok主軸</th><td>ショート動画<br class="sp"><b>5</b>本</td><td><span>毎月<b>24</b>投稿</span><small>ショート動画8本</small></td></tr>
+      <tr><th>Instagram<br>TikTok主軸</th><td><span>最大<b>15</b>投稿</span><small>ショート動画5本</small></td><td><span>毎月<b>24</b>投稿</span><small>ショート動画8本</small></td></tr>
       <tr class="in"><th>含まれる<br class="sp">内容</th><td colspan="2">企画・台本・撮影・編集・投稿 <br class="sp">すべて込み</td></tr>
     </tbody></table></div>
   <p class="pr-n rv"><span>※税抜。交通費は別途。</span><span>お試しは1社1回限り、1ヶ月だけでもOK。</span><span>初期構築費は継続時のみ</span></p>
