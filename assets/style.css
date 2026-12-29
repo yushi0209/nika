@@ -1371,7 +1371,7 @@ section{position:relative}
 /* 幅の境目の微調整 */
 .faq p,.faq .a,.hero .lead,.phero p,figcaption{text-wrap:pretty}
 @media (max-width:359px){main,footer{zoom:.86}}
-@media (min-width:641px) and (max-width:730px){main{zoom:.87}}
+@media (min-width:641px) and (max-width:790px){main,footer{zoom:.87}}
 @media (min-width:641px) and (max-width:900px){
   .cl-tx li,.cl-tx dd,.cl-tx .nums div,.cl-tx .nums b{letter-spacing:-.05em}
   .steps2.f4 small,.steps2.f4 p{letter-spacing:-.05em}
@@ -1401,3 +1401,72 @@ section{position:relative}
 @media (max-width:640px){.oth article{align-items:stretch}.oth article img,.oth article:first-child img{height:100%!important;aspect-ratio:auto;object-fit:cover}}
 @media (min-width:641px){.cta.c3 ol b{white-space:nowrap;letter-spacing:-.03em}}
 @media (min-width:1081px){.cta.c3 ol{max-width:860px;margin-left:auto;margin-right:auto}}
+/* ===== 12/29 携帯の文字を大きく・余白を詰める ===== */
+@media (max-width:640px){
+  .hero .lead{font-size:16px}.hero .from small{font-size:15px}
+  .btn.big small{font-size:15px}.btn.line{font-size:17px}
+  .screens .proof span{font-size:clamp(13.5px,4cqw,20px);line-height:1.3;letter-spacing:0}
+  .screens .proof p{font-size:4.1cqw}.screens .proof b{font-size:8.2cqw}
+  .s2 .fuki{font-size:15px}
+  .cards3 .pc-card{grid-template-columns:36% minmax(0,1fr)}
+  .cards3 figcaption{font-size:17px;padding:10px 6px}.cards3 figcaption b{font-size:26px}
+  .ba .lab{font-size:15px}.ba .chips span{font-size:19px}
+  .st4 article{padding:44px 8px 14px!important}
+  .st4 h3{font-size:clamp(17px,4.7vw,26px);line-height:1.4;letter-spacing:-.03em}
+  .wk3 .cat{font-size:15px}
+  .cmp th{font-size:15px;letter-spacing:-.03em}.cmp td{font-size:15px;letter-spacing:-.06em}.cmp td small{font-size:13px}
+  .cmp thead th:first-child{width:25%}.cmp td.me .nw,.cmp td.me .nw i{font-size:15px}
+  .cmp p,.cmp+p,#hikaku .cmp>p{font-size:12.5px}
+  .faq summary{font-size:16px;letter-spacing:-.03em}.faq .a{font-size:16px}
+  .cta.c3 ol b{font-size:16px;letter-spacing:-.04em}
+  .ptb thead small{font-size:14px}.ptb tbody th{font-size:15px;letter-spacing:-.06em}
+  .ptb td{font-size:16px;letter-spacing:-.04em}.ptb td small{font-size:13px;letter-spacing:-.07em}.ptb .in td{font-size:17px}
+  .oth p{font-size:15px;letter-spacing:-.02em}.steps2.f4 p{font-size:16px}
+  .cl-tx .d{font-size:16px;letter-spacing:-.02em}.fx small{font-size:14px;letter-spacing:-.03em}.fx b{font-size:15px;letter-spacing:-.05em}.nt{font-size:13px}
+  .co .outline dt,.co .outline dd,.co .outline a{font-size:16px}.co .outline small{font-size:14px}
+  .ct .checks label{font-size:14px;letter-spacing:-.05em}.ct .agree{font-size:15px}.ct .req,.ct .opt-t{font-size:12.5px}
+  .ft .desc{font-size:14px}.ft nav a{font-size:16px}.ft nav a small{font-size:11px;letter-spacing:.08em}.ft .copy{font-size:12px}
+}
+@media (max-width:385px){.ptb td{font-size:15px;letter-spacing:-.07em}.ptb td small{font-size:12px}.ptb tbody th{font-size:13.5px}.cmp td,.cmp th{font-size:13.5px}.cta.c3 ol b{font-size:14.5px}.ct .checks label{font-size:12.5px}.fx b{font-size:14px}}
+@media (min-width:641px) and (max-width:900px){
+  .st4 article{grid-template-columns:minmax(0,1fr);padding:60px 18px 20px;gap:14px;align-content:start}
+  .st4 .im{aspect-ratio:16/9!important}.st4 h3{font-size:25px;text-align:center}.st4 h3 small{display:none}
+  .cards3 figcaption{font-size:18px;letter-spacing:-.03em}.cards3 figcaption b{font-size:27px}
+  .dx li{font-size:17px}
+}
+
+/* 契約の3つ：短い言葉を大きく */
+.cond.c2{margin-top:22px;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.cond.c2 div{display:block;padding:18px 8px 20px;text-align:center}
+.cond.c2 dt{font-size:18px;font-weight:700;color:var(--ink)}
+.cond.c2 dd{margin:4px 0 0;font-size:30px;font-weight:900;line-height:1.35;color:var(--o2);text-align:center;white-space:nowrap}
+.cond.c2+.pr-n{margin-top:18px}
+/* よくあるご質問の文字を大きく */
+.faq.f2{max-width:860px}
+.faq.f2 summary{font-size:23px;padding-top:24px;padding-bottom:24px}.faq.f2 summary .q{font-size:26px}.faq.f2 .a{font-size:19px;line-height:1.8}
+@media (max-width:900px){.cond.c2 dd{font-size:25px}.faq.f2 summary{font-size:21px}.faq.f2 .a{font-size:18px}}
+@media (max-width:640px){
+  .cond.c2{gap:8px;margin-top:16px}.cond.c2 div{padding:12px 2px 13px}.cond.c2 dt{font-size:15px}.cond.c2 dd{font-size:clamp(16px,4.9vw,26px);letter-spacing:-.05em}
+  .faq.f2 summary{font-size:clamp(15.5px,4.6vw,22px);letter-spacing:-.04em;grid-template-columns:28px 1fr 18px;padding:20px 14px}.faq.f2 summary .q{font-size:21px}.faq.f2 .a{font-size:16.5px}
+}
+/* 1文字だけの折り返しを防ぐ */
+.dx h2,.dx li,.cl-tx p,.cl-tx .d,.nt,.steps2.f4 p,.oth p,.cmp p,.ft .desc,.co .outline dd,.pr-n,.pr-n span,.ct p{text-wrap:balance}
+.ft nav a{white-space:nowrap}.co .outline dt{white-space:nowrap}
+@media (min-width:641px) and (max-width:900px){
+  .st4 .lg{grid-template-columns:repeat(3,25%)!important;gap:14px}.st4 .lg span:first-child{grid-column:auto!important;width:auto;justify-self:stretch}
+  .cmp td{letter-spacing:-.03em}
+}
+@media (max-width:640px){
+  .faq.f2 summary{font-size:clamp(14px,4.15vw,22px)}
+  .co .outline dt{letter-spacing:-.04em}
+  .steps2.f4 p{font-size:clamp(14px,3.9vw,18px);letter-spacing:-.03em}
+}
+.cmp p span{display:inline-block}
+@media (min-width:360px) and (max-width:374px){main,footer{zoom:.94}}
+@media (max-width:359px){main,footer{zoom:.82}}
+@media (min-width:641px) and (max-width:700px){main,footer{zoom:.79}}
+@media (min-width:641px) and (max-width:900px){.st4 .mv{grid-template-columns:2.05fr 1fr;align-content:stretch;gap:6px}.st4 .mv>img:first-child{grid-column:auto;grid-row:1/3;height:100%;aspect-ratio:auto;object-fit:cover}.st4 .mv>img{height:100%;aspect-ratio:auto;object-fit:cover;min-height:0}}
+@media (max-width:640px){.ct .checks label{font-size:13.5px}}
+@media (min-width:901px) and (max-width:1080px){.ct p{letter-spacing:-.04em}}
+@media (min-width:641px) and (max-width:900px){.st4 .mv{align-content:center;background:#fff1ea;border-radius:10px;padding:0 10px}.st4 .mv>img,.st4 .mv>img:first-child{height:auto;aspect-ratio:16/9;align-self:center}}
+@media (min-width:901px) and (max-width:1080px){.ct p{letter-spacing:-.07em}}

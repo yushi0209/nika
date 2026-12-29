@@ -27,7 +27,7 @@ def head(title, desc):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=1229y">
+<link rel="stylesheet" href="assets/style.css?v=1229zd">
 </head>
 <body>"""
 
@@ -82,7 +82,7 @@ FOOTER = """
     <p class="copy">© NIKA Inc. All Rights Reserved.</p>
   </div>
 </footer>
-<script src="assets/main.js?v=1229y"></script>
+<script src="assets/main.js?v=1229zd"></script>
 </body>
 </html>
 """
@@ -132,7 +132,7 @@ def screens():
         <div class="shot">{movie("v1", "Web広告会社様のYouTube横動画")}</div>
         <div class="shot">{movie("m4", "医療クリニック様のYouTube横動画")}</div>
       </div>
-      <ul class="proof"><li><span>制作を担当</span><p><b>20</b>社以上</p></li><li><span>横動画1本で</span><p><b>34</b>万回再生</p></li><li><span>YouTube経由の売上</span><p><b>4,000</b>万円</p></li></ul>
+      <ul class="proof"><li><span>制作を<br class="sp">担当</span><p><b>20</b>社以上</p></li><li><span>横動画<br class="sp">1本で</span><p><b>34</b>万回再生</p></li><li><span>YouTube<br class="sp">経由の売上</span><p><b>4,000</b>万円</p></li></ul>
     </div>"""
 
 
@@ -269,9 +269,9 @@ def index():
     <thead><tr><th></th><th class="me"><img src="assets/mark-white.png" alt="">NIKA</th><th>一般的な相場</th></tr></thead>
     <tbody>
       <tr><th>月額</th><td class="me"><span class="all">全SNSを<br class="sp">一括運用</span><span class="nw"><i>初月</i><b>5</b>万円〜</span></td><td><small>YouTubeだけで</small>月20万〜60万円<small class="m">Instagramだけで</small>月20万〜30万円</td></tr>
-      <tr><th>最低契約期間</th><td class="me"><b class="jp">なし</b></td><td>6ヶ月〜1年の<br class="sp">場合あり</td></tr>
+      <tr><th>最低<br class="sp">契約期間</th><td class="me"><b class="jp">なし</b></td><td>6ヶ月〜1年の<br class="sp">場合あり</td></tr>
     </tbody></table>
-    <p>※NIKAは税抜で、2ヶ月目からは月15万円〜です。交通費と初期構築費は別途。相場は公開情報をもとにした目安です（2026年12月 当社調べ）</p></div>
+    <p><span>※NIKAは税抜で、2ヶ月目からは月15万円〜。</span><span>交通費と初期構築費は別途。</span><span>相場は公開情報をもとにした目安（2026年12月 当社調べ）</span></p></div>
 </div></section>
 
 {band("b")}
@@ -326,12 +326,12 @@ def service():
       <tr><th>Instagram・<br>TikTokメイン</th><td><span>最大<b>15</b>投稿</span><small>（ショート動画5本）</small></td><td><span>毎月<b>24</b>投稿</span><small>（ショート動画8本）</small></td></tr>
       <tr class="in"><th>含まれる<br class="sp">内容</th><td colspan="2">企画・台本・撮影・編集・投稿 <br class="sp">すべて込み</td></tr>
     </tbody></table></div>
-  <p class="pr-n rv"><span>※税抜。交通費は別途。</span><span>お試しは1社1回限り、1ヶ月だけでもOK。</span><span>初期構築費は継続時のみ</span></p>
-  <dl class="cond rv">
-    <div><dt>契約期間</dt><dd>最低契約期間なし<br>1ヶ月ごとの自動更新</dd></div>
-    <div><dt>解約</dt><dd>解約したい月の<br>前月5日までにお申し出</dd></div>
-    <div><dt>お支払い</dt><dd>制作の有無にかかわらず<br>毎月定額</dd></div>
+  <dl class="cond c2 rv">
+    <div><dt>契約期間</dt><dd>1ヶ月から</dd></div>
+    <div><dt>解約</dt><dd>前月5日まで</dd></div>
+    <div><dt>お支払い</dt><dd>毎月定額</dd></div>
   </dl>
+  <p class="pr-n rv"><span>※税抜。交通費と、継続時の初期構築費は別途。</span><span>お試しは1社1回まで</span></p>
 </div></section>
 
 <section class="sec" id="other"><div class="wrap">
