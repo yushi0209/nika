@@ -27,7 +27,7 @@ def head(title, desc):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=1229u">
+<link rel="stylesheet" href="assets/style.css?v=1229y">
 </head>
 <body>"""
 
@@ -54,9 +54,9 @@ CTA = """
   <div class="cta c3 rv">
     <h2>無料診断の<br class="sp">お申し込みは<br class="sp">かんたん3ステップ</h2>
     <ol>
-      <li><small>STEP 1</small><b>フォームを送信</b></li>
-      <li><small>STEP 2</small><b>日程を決める</b></li>
-      <li><small>STEP 3</small><b>オンラインで30分</b></li>
+      <li><small>STEP 1</small><b>フォームを<br class="sp">送信</b></li>
+      <li><small>STEP 2</small><b>日程を<br class="sp">決める</b></li>
+      <li><small>STEP 3</small><b>オンラインで<br class="sp">30分</b></li>
     </ol>
     <a href="contact.html" class="btn white big"><span class="b2"><small>オンライン30分で終わる</small>無料診断に申し込む</span><span class="arw"></span></a>
   </div>
@@ -82,7 +82,7 @@ FOOTER = """
     <p class="copy">© NIKA Inc. All Rights Reserved.</p>
   </div>
 </footer>
-<script src="assets/main.js?v=1229u"></script>
+<script src="assets/main.js?v=1229y"></script>
 </body>
 </html>
 """
@@ -143,7 +143,7 @@ def band(kind="a"):
               '30分の<span class="ul">無料診断</span>で<br>ここまで分かります',
               ["貴社とSNSの相性", "力を入れるべきSNS", "成果につながる発信の内容"]),
         "b": ("soudan", "オンライン相談の様子", "",
-              '貴社なら<br class="sp">どんな動画で<br>集客できるか<br class="sp"><span class="ul">無料</span>でお伝えします',
+              '貴社ならどんな動画で<br>集客できるか<br class="sp"><span class="ul">無料</span>でお伝えします',
               ["オンラインで30分", "事前準備なし", "SNSが貴社に合わない場合は<br>無理におすすめせず<br class=\"sp\">はっきりお伝えします"])}[kind]
     lis = "".join(f"<li>{x}</li>" for x in li)
     return f"""<div class="dx-sec"><div class="wrap"><div class="dx {kind} rv">
@@ -203,7 +203,7 @@ def index():
     <div>
       <div class="eyebrow fade-in">SUBSCRIPTION SNS SUPPORT</div>
       <h1><span class="row"><span>SNSを<span class="ul grad-t">定額</span>で</span></span><span class="row"><span><span class="ul">丸ごと</span>お任せ！</span></span></h1>
-      <p class="lead fade-in" style="animation-delay:.5s">TikTok・Instagram・YouTubeの<br class="sp">企画から投稿まで<br>SNSマーケティングを<br class="sp">総合的に支援いたします。</p>
+      <p class="lead fade-in" style="animation-delay:.5s">TikTok・Instagram・YouTubeの<br class="sp">企画から投稿まで<br class="pc">SNSマーケティングを<br class="sp">総合的に支援いたします。</p>
       <div class="price fade-in" style="animation-delay:.65s">
         <p class="from">月<b>5</b>万円から<span class="ul">運用可能</span><small>初月・税抜</small></p>
       </div>
@@ -322,8 +322,8 @@ def service():
     <thead><tr><th></th><th><small>初月</small>お試しプラン</th><th><small>2ヶ月目以降</small>定額運用</th></tr></thead>
     <tbody>
       <tr class="y"><th>料金</th><td><b>5</b>万円〜</td><td>月<b>15</b>万円〜</td></tr>
-      <tr><th>YouTube<br class="sp">主軸</th><td>横動画<br class="sp"><b>2</b>本</td><td><span>毎月<b>28</b>投稿</span><small>横動画4本<br class="sp">＋切り抜き8本</small></td></tr>
-      <tr><th>Instagram<br>TikTok主軸</th><td><span>最大<b>15</b>投稿</span><small>ショート動画5本</small></td><td><span>毎月<b>24</b>投稿</span><small>ショート動画8本</small></td></tr>
+      <tr><th>YouTube<br class="sp">メイン</th><td>横動画<br class="sp"><b>2</b>本</td><td><span>毎月<b>28</b>投稿</span><small>（横動画4本、<br class="sp">切り抜き8本）</small></td></tr>
+      <tr><th>Instagram・<br>TikTokメイン</th><td><span>最大<b>15</b>投稿</span><small>（ショート動画5本）</small></td><td><span>毎月<b>24</b>投稿</span><small>（ショート動画8本）</small></td></tr>
       <tr class="in"><th>含まれる<br class="sp">内容</th><td colspan="2">企画・台本・撮影・編集・投稿 <br class="sp">すべて込み</td></tr>
     </tbody></table></div>
   <p class="pr-n rv"><span>※税抜。交通費は別途。</span><span>お試しは1社1回限り、1ヶ月だけでもOK。</span><span>初期構築費は継続時のみ</span></p>
@@ -337,7 +337,7 @@ def service():
 <section class="sec" id="other"><div class="wrap">
   {ttl('その他の<span class="ul">サービス</span>', "Other")}
   <div class="oth">{"".join(f'<article class="rv" id="{i}">{im}<div><h3>{n}</h3><p>{d}</p><span>{y}</span></div></article>' for i, n, im, d, y in other)}</div>
-  <p class="pr-n rv"><span>※税抜。<br class="sp">AI検索対策はSNS総合運用のオプションです</span></p>
+  <p class="pr-n rv"><span>※すべてSNS総合運用のオプションです（税抜）</span></p>
 </div></section>
 
 <section class="sec warm" id="flow"><div class="wrap">
