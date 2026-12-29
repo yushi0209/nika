@@ -27,7 +27,7 @@ def head(title, desc):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=1229a">
+<link rel="stylesheet" href="assets/style.css?v=1229d">
 </head>
 <body>"""
 
@@ -82,7 +82,7 @@ FOOTER = """
     <p class="copy">© NIKA Inc. All Rights Reserved.</p>
   </div>
 </footer>
-<script src="assets/main.js?v=1229a"></script>
+<script src="assets/main.js?v=1229d"></script>
 </body>
 </html>
 """
@@ -95,7 +95,7 @@ def page_hero(en, jp, lead, extra="", img=""):
   <div class="en-big fade-in">{en}</div>
   <h1 class="fade-in">{jp}</h1>
   <p class="fade-in">{lead}</p></div>
-  <div class="pimg fade-in">{img}</div>{extra}
+  {f'<div class="pimg fade-in">{img}</div>' if img else ""}{extra}
 </div></section>"""
 
 
@@ -254,7 +254,7 @@ def index():
 {band("a")}
 
 <section class="s2 full" id="plan"><div class="wrap">
-  <div class="t2 rv"><h2>横動画4本が<br class="sp">毎月<b>最大28投稿</b>に</h2><span>Price</span></div>
+  <div class="t2 rv"><h2><b>月5万円〜</b>で<br class="sp"><b>最大28本</b>の投稿が可能</h2><span>Price</span></div>
   <div class="spread2 rv">
     <div class="src"><div class="shot">{movie("m6", "横動画")}</div><p>横動画 <b>4</b>本</p></div>
     <i class="ar"></i>
@@ -269,22 +269,14 @@ def index():
   <div class="cmp rv"><table>
     <thead><tr><th></th><th class="me"><img src="assets/mark-white.png" alt="">NIKA</th><th>一般的な相場</th></tr></thead>
     <tbody>
-      <tr><th>月額</th><td class="me"><small>3つのSNSをまとめて</small>月<b>15</b>万円〜<span class="tri">初月は5万円〜</span></td><td><small>YouTubeだけで</small>月20万〜60万円<small class="m">Instagramだけで</small>月20万〜30万円</td></tr>
+      <tr><th>月額</th><td class="me">月<b>5</b>万円〜</td><td><small>YouTubeだけで</small>月20万〜60万円<small class="m">Instagramだけで</small>月20万〜30万円</td></tr>
       <tr><th>最低契約期間</th><td class="me"><b class="jp">なし</b></td><td>6ヶ月〜1年の<br class="sp">場合あり</td></tr>
     </tbody></table>
-    <p>※NIKAは税抜。交通費と初期構築費は別途。相場は公開情報をもとにした目安です（2026年12月 当社調べ）</p></div>
+    <p>※NIKAは税抜で、月5万円〜は初月の料金です。交通費と初期構築費は別途。相場は公開情報をもとにした目安です（2026年12月 当社調べ）</p></div>
 </div></section>
 
 {band("b")}
 
-<section class="s2 warm"><div class="wrap">
-  {ttl('集客に必要なことも<br class="sp"><span class="ul">まとめて</span>おまかせ', "Service")}
-  <div class="cards3 sv">
-    <a href="service.html#youtube" class="sv-card rv"><div class="vis2">{pic("th5", "YouTubeサムネイル")}</div><h3>YouTube運用代行</h3><p>企画から分析まで本格的に</p></a>
-    <a href="service.html#aio" class="sv-card rv d1"><div class="vis2 chat"><p class="q">おすすめの会社を教えて</p><p class="a"><img src="assets/mark.png" alt="">貴社の名前を<b>AIが紹介</b></p></div><h3>AI検索対策</h3><p>AIに選ばれる会社に</p></a>
-    <a href="service.html#video" class="sv-card rv d2"><div class="vis2">{pic("toiawase", "問い合わせが届いた様子")}</div><h3>動画制作・LINE構築</h3><p>問い合わせにつなげる</p></a>
-  </div>
-</div></section>
 <section class="s2"><div class="wrap">
   {ttl('よくある<span class="ul">ご質問</span>', "Q&amp;A")}
   <div class="faq f2 rv">{faq_items()}</div>
@@ -370,7 +362,7 @@ def works():
     def st(items):
         return '<div class="st3">' + "".join(f"<div><small>{k}</small><b>{v}</b></div>" for k, v in items) + "</div>"
     return head("実績｜株式会社NIKA", "BtoB集客チャンネルでYouTube経由の累計売上4,000万円、医療クリニックの横動画34万回再生、美容系TikTok 1本436万回再生。") + header("works.html") + page_hero(
-        "WORKS", "実績", "さまざまな業種の企業様の<br>SNS・YouTubeを支援してきました。", "", movie("hero", "YouTube横動画の実例")) + f"""
+        "WORKS", "実績", "さまざまな業種の企業様の<br>SNS・YouTubeを支援してきました。") + f"""
 <main>
 <section class="s2"><div class="wrap">
   {cases(True)}
@@ -389,9 +381,8 @@ def company():
 <section class="sec" id="outline"><div class="wrap">
   {ttl('<span class="ul">会社概要</span>', "Company")}
   <div class="co rv">
-    <figure><img src="assets/ceo.jpg" alt="代表 田中 勇士"></figure>
     <dl class="outline">
-      <div><dt>会社名</dt><dd>株式会社NIKA（NIKA Inc.）</dd></div>
+      <div><dt>会社名</dt><dd>株式会社NIKA（NIKA Inc.）<small>※2027年6月 設立予定</small></dd></div>
       <div><dt>代表</dt><dd>田中 勇士</dd></div>
       <div><dt>事業内容</dt><dd>SNS総合運用<br class="sp">（TikTok・Instagram・YouTube）<br>YouTube運用代行<br>AI検索対策（AIO・LLMO対策）<br>LINE公式アカウント構築<br>広告・採用動画の制作</dd></div>
       <div><dt>制作実績</dt><dd>20社以上のSNS・YouTube制作</dd></div>

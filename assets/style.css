@@ -1179,3 +1179,16 @@ section{position:relative}
 .screens .proof b{font-size:8.5cqw}
 @media (max-width:860px){.screens .proof b{font-size:40px}}
 @media (max-width:480px){.screens .proof{padding:4px 14px}.screens .proof span{font-size:15.5px;letter-spacing:-.02em}.screens .proof p{font-size:16px}.screens .proof b{font-size:34px}}
+
+/* 12/29 会社案内の顔写真をなくし、表を中央に大きく */
+.co{display:block;max-width:900px;margin:0 auto}
+.co .outline>div{grid-template-columns:200px minmax(0,1fr);padding:20px 12px}
+.co .outline dt,.co .outline dd{font-size:20px}
+@media (max-width:760px){.co .outline>div{grid-template-columns:92px minmax(0,1fr);padding:15px 0}.co .outline dt,.co .outline dd{font-size:15.5px}}
+.cmp td.me b{font-size:64px}.cmp td.me b.jp{font-size:44px}.cmp td.me{font-size:23px}
+@media (max-width:860px){.full .t2 h2{white-space:nowrap;font-size:clamp(20px,6.2vw,30px)}.full .t2 h2 b{font-size:clamp(28px,8.6vw,44px)}
+.cmp td.me b{font-size:42px}.cmp td.me b.jp{font-size:27px}.cmp td.me{font-size:14px}}
+@media (max-width:385px){.cmp td.me{font-size:13px}.cmp td.me b{font-size:36px}}
+.co .outline dd small{display:inline-block;font-size:15px;color:var(--ink2);margin-left:10px}
+@media (max-width:760px){.co .outline>div{grid-template-columns:104px minmax(0,1fr)}.co .outline dt,.co .outline dd{font-size:15px}.co .outline dd small{display:block;margin:2px 0 0;font-size:13px}}
+@media (max-width:385px){.co .outline>div{grid-template-columns:96px minmax(0,1fr)}.co .outline dt,.co .outline dd{font-size:14px}}
