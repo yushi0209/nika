@@ -411,7 +411,6 @@ def company():
       <div><dt>会社名</dt><dd>株式会社NIKA（NIKA Inc.）<small>※2027年6月 設立予定</small></dd></div>
       <div><dt>代表</dt><dd>田中 勇士</dd></div>
       <div><dt>事業内容</dt><dd>SNS総合運用<br class="sp">（TikTok・Instagram・YouTube）<br>AI検索対策（AIO・LLMO対策）<br>LINE公式アカウント構築<br>広告・採用動画の制作</dd></div>
-      <div><dt>制作実績</dt><dd>20社以上のSNS・YouTube制作</dd></div>
       <div><dt>お問い合わせ</dt><dd><a href="contact.html" style="color:var(--o2);font-weight:700">お問い合わせフォーム</a>より<br class="sp">ご連絡ください</dd></div>
     </dl>
   </div>
