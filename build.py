@@ -27,7 +27,7 @@ def head(title, desc):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=1224tu">
+<link rel="stylesheet" href="assets/style.css?v=1229a">
 </head>
 <body>"""
 
@@ -82,7 +82,7 @@ FOOTER = """
     <p class="copy">© NIKA Inc. All Rights Reserved.</p>
   </div>
 </footer>
-<script src="assets/main.js?v=1224tu"></script>
+<script src="assets/main.js?v=1229a"></script>
 </body>
 </html>
 """
@@ -126,7 +126,7 @@ def laurel(label, num, unit):
 def screens():
     # トップ右側：横動画を大きく、下に横動画3つ、その下に実績の数字3つ
     return f"""<div class="screens fade-in" style="animation-delay:.5s">
-      <div class="shot big">{movie("hero", "医療クリニック様のYouTube横動画")}</div>
+      <div class="laptop"><div class="lid">{movie("hero", "医療クリニック様のYouTube横動画")}</div><div class="base"></div></div>
       <div class="trio">
         <div class="shot">{movie("k4", "大腸カメラの検査に密着した横動画")}</div>
         <div class="shot">{movie("v1", "Web広告会社様のYouTube横動画")}</div>
@@ -139,7 +139,7 @@ def screens():
 def band(kind="a"):
     # 区画の間にはさむ、無料診断の申し込みカード（写真か絵＋何が分かるか＋大きなボタン）
     img, alt, name, h, li = {
-        "a": ("tanaka-band", "代表 田中 勇士", '<p class="nm"><small>診断の担当</small>代表 <b>田中 勇士</b></p>',
+        "a": ("furikaeri", "パソコンの画面を見ながら相談する様子", "",
               '30分の<span class="ul">無料診断</span>で<br>ここまで分かります',
               ["貴社とSNSの相性", "力を入れるべきSNS", "成果につながる発信の内容"]),
         "b": ("soudan", "オンライン相談の様子", "",
@@ -178,9 +178,9 @@ def cases(full=False):
 def reel():
     # 実績の横動画がゆっくり流れる帯（同じ並びを2回つなげて切れ目をなくす）
     c, a = "医療クリニック様のYouTube横動画", "Web広告会社様のYouTube横動画"
-    # k1・k2＝胃カメラ、k3・k4＝大腸カメラ、k5＝検査前の準備、v1〜v3＝広告会社様。似た絵が隣り合わない順
-    items = [movie("k1", c), movie("v1", a), movie("k4", c), movie("m4", c), movie("v2", a),
-             movie("k5", c), movie("k2", c), movie("v3", a), movie("k3", c), movie("m6", c)]
+    # 検査の場面は胃カメラ(k1)と大腸カメラ(k4)の2本だけ。間に別の動画を4本はさみ、画面に同時に出ないようにする
+    items = [movie("k1", c), movie("v1", a), movie("m4", c), movie("m2", c), movie("v3", a),
+             movie("k4", c), movie("m6", c), movie("v2", a), movie("m5", c), movie("m7", c)]
     thumbs = ["th1", "th3", "ad", "th2", "th5", "ad2", "th4"]
     row = "".join(f"<li>{x}</li>" for x in items)
     row2 = "".join("<li>" + ('<img src="assets/movie/ad1.jpg" alt="YouTubeサムネイル">' if x == "ad" else
@@ -194,7 +194,7 @@ def reel():
 
 def index():
     return head("株式会社NIKA｜定額制のSNS総合支援",
-                "株式会社NIKAは、TikTok・Instagram・YouTubeの運用を定額でまるごと引き受けます。初月は撮影まで込みで5万円〜、2ヶ月目以降は月15万円〜。") + header("index.html") + f"""
+                "株式会社NIKAは、TikTok・Instagram・YouTubeの運用を定額でまるごと引き受けます。月5万円から運用可能。") + header("index.html") + f"""
 <main>
 <section class="hero">
   <div class="wrap">
@@ -203,9 +203,7 @@ def index():
       <h1><span class="row"><span>SNSを<span class="ul grad-t">定額</span>で</span></span><span class="row"><span><span class="ul">丸ごと</span>任せる</span></span></h1>
       <p class="lead fade-in" style="animation-delay:.5s">TikTok・Instagram・YouTubeの<br class="sp">企画から投稿まで<br>すべてNIKAが引き受けます</p>
       <div class="price fade-in" style="animation-delay:.65s">
-        <div class="k">初月お試し<br>（税抜）</div>
-        <div class="v en">5<small>万円〜</small></div>
-        <div class="incl">企画から撮影・投稿まで込み<br>2ヶ月目からは月15万円〜</div>
+        <p class="from">月<b>5</b>万円から<span class="ul">運用可能</span><small>税抜</small></p>
       </div>
       <div class="ctas fade-in" style="animation-delay:.8s">
         <div class="cta-box"><span class="cta-note">事前準備なし・30分</span>
@@ -318,7 +316,7 @@ def service():
              ("aio", "AI検索対策", pic("kensaku", "検索で調べる様子"), "AIに聞かれたときに<br>貴社が紹介されやすくします", "月<b>1</b>万円"),
              ("line", "LINE構築", pic("toiawase", "問い合わせが届いた様子"), "公式アカウントの構築から<br>配信の運用まで行います", "初期<b>10</b>万円＋月<b>1</b>万円"),
              ("video", "広告・採用動画の制作", pic("henshu", "動画編集の様子"), "SNS広告や採用で使う<br>動画を制作します", "お見積り")]
-    return head("サービス｜株式会社NIKA", "SNS総合運用（初月お試し5万円〜・2ヶ月目以降は月15万円〜の定額制）、YouTube運用代行、AI検索対策、LINE構築、動画制作。") + header("service.html") + page_hero(
+    return head("サービス｜株式会社NIKA", "SNS総合運用（月5万円から運用可能な定額制）、YouTube運用代行、AI検索対策、LINE構築、動画制作。") + header("service.html") + page_hero(
         "SERVICE", "サービス",
         "集客に必要な発信を<br>ひとつの窓口でまとめて引き受けます。", anchors, pic("satsuei", "撮影の様子")) + f"""
 <main>
@@ -329,7 +327,7 @@ def service():
 </div></section>
 
 <section class="sec warm" id="price"><div class="wrap">
-  {ttl('初月<span class="ul">5万円〜</span><br class="sp">はじめられます', "Price")}
+  {ttl('<span class="ul">月5万円</span>から<br class="sp">運用できます', "Price")}
   <div class="pr2 rv">
     <div class="pc1 main"><span class="lb">初月お試しプラン</span><p class="yen"><b>5</b>万円〜</p>
       <div class="or"><div>ショート動画<b>5<em>本</em></b></div><i>または</i><div>横動画<b>2<em>本</em></b></div></div></div>

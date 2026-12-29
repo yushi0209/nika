@@ -1149,3 +1149,33 @@ section{position:relative}
 @media (min-width:861px) and (max-width:1180px){.wk3 .st3{gap:8px}.wk3 .st3>div{padding-left:2px;padding-right:2px}.wk3 .st3 b{font-size:20px;white-space:nowrap}.wk3 .st3 em{font-size:11px}
 .oth{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.oth h3{font-size:18px}.oth p{font-size:13.5px}.oth span{font-size:14.5px}.oth span b{font-size:25px}.oth article>div{padding:16px 4px}}
 @media (max-width:760px){.ct .checks label{gap:6px;padding:10px 5px;font-size:12px;letter-spacing:-.03em}.ct .checks input{width:16px;height:16px;margin:0}}
+
+/* 12/29 トップの料金を大きく1行に・実績3つの数字を1枚の白い枠にまとめて大きく */
+.hero .price{display:block;padding:18px 0;max-width:none}
+.hero .from{margin:0;font-size:38px;font-weight:900;line-height:1;white-space:nowrap;color:var(--ink)}
+.hero .from b{font-family:var(--en);font-size:104px;font-weight:800;line-height:.86;color:var(--o2);margin:0 4px}
+.hero .from small{font-size:15px;font-weight:700;color:var(--ink2);margin-left:8px}
+.screens{container-type:inline-size}
+.screens .proof{display:flex;justify-content:space-between;gap:0;background:#fff;border-radius:18px;box-shadow:0 14px 34px rgba(80,30,10,.12);padding:18px 0;margin-top:16px}
+.screens .proof li{flex:1 1 auto;background:none;box-shadow:none;border-radius:0;padding:0 1.6cqw;margin:0;text-align:center;display:block}
+.screens .proof li+li{border-left:2px solid var(--line)}
+.screens .proof span{display:block;font-size:3.35cqw;font-weight:700;line-height:1.4;white-space:nowrap;color:var(--ink)}
+.screens .proof p{margin:6px 0 0;font-size:3.9cqw;font-weight:900;line-height:1;white-space:nowrap;color:var(--ink)}
+.screens .proof b{font-size:9cqw;line-height:1;margin-right:2px;letter-spacing:-.02em}
+@media (max-width:1200px){.hero .from{font-size:30px}.hero .from b{font-size:84px}}
+@media (max-width:1080px){.hero .from{font-size:25px}.hero .from b{font-size:72px}.hero .from small{font-size:13px;margin-left:5px}}
+@media (max-width:860px){.hero .from{font-size:clamp(26px,7.9vw,40px)}.hero .from b{font-size:clamp(70px,21vw,104px)}.hero .from small{display:block;margin:12px 0 0;font-size:14px}
+.screens .proof{flex-direction:column;padding:4px 18px}
+.screens .proof li{display:flex;justify-content:space-between;align-items:center;padding:12px 0}
+.screens .proof li+li{border-left:0;border-top:2px solid var(--line)}
+.screens .proof span{font-size:17px}.screens .proof p{font-size:18px;margin:0}.screens .proof b{font-size:40px}}
+/* 12/29 トップの大きな動画をノートパソコンの枠に入れる（アプローチ資料と同じ見せ方） */
+.laptop{filter:drop-shadow(0 22px 26px rgba(80,30,10,.2))}
+.laptop .lid{width:90%;margin:0 auto;background:#1b1b1b;border-radius:18px 18px 0 0;padding:11px 11px 13px}
+.laptop .lid video,.laptop .lid img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:7px}
+.laptop .base{position:relative;height:19px;background:linear-gradient(#d5dad9,#b9c1bf);border-radius:3px 3px 14px 14px}
+.laptop .base::after{content:"";position:absolute;left:50%;top:0;width:17%;height:8px;transform:translateX(-50%);background:#98a29f;border-radius:0 0 7px 7px}
+@media (max-width:860px){.laptop{margin-top:30px}.laptop .lid{border-radius:12px 12px 0 0;padding:7px 7px 9px}.laptop .base{height:13px}.laptop .base::after{height:5px}}
+.screens .proof b{font-size:8.5cqw}
+@media (max-width:860px){.screens .proof b{font-size:40px}}
+@media (max-width:480px){.screens .proof{padding:4px 14px}.screens .proof span{font-size:15.5px;letter-spacing:-.02em}.screens .proof p{font-size:16px}.screens .proof b{font-size:34px}}
