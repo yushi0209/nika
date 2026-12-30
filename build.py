@@ -14,7 +14,7 @@ NAV = [("service.html", "サービス", "SERVICE"), ("works.html", "実績", "WO
        ("company.html", "会社案内", "COMPANY")]
 
 
-BASE = "https://yushi0209.github.io/nika/"  # 独自のアドレスにしたら、ここだけ変える
+BASE = "https://nika-sns.com/"  # ホームページのアドレス（2026-12-30に独自のアドレスへ変更）
 
 
 def url(page):
@@ -510,3 +510,5 @@ if __name__ == "__main__":
     day = datetime.date.today().isoformat()
     urls = "".join(f"<url><loc>{url(p)}</loc><lastmod>{day}</lastmod></url>" for p in ["index.html", "service.html", "works.html", "company.html", "contact.html"])
     (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n', encoding="utf-8")
+    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n", encoding="utf-8")
+    (ROOT / "CNAME").write_text("nika-sns.com\n", encoding="utf-8")  # GitHub Pages の独自アドレス設定。消すと元のアドレスに戻る
